@@ -94,7 +94,8 @@ export function langName(code: string | null | undefined, ui = "en"): string | n
 }
 
 /** Station paint from data; New Talent is not a row yet. */
-export const NEW_TALENT = { slug: "new-talent", name: "New Talent", tagline: "Brand new artists, submitted to GeekFon Radio", color: "#3EBFEE", ink: "#0B0B0C" };
+// New Finds (Sean, 2026-12-02, Decision 3): the GeekFon Radio channel of outside AI artists. Was "New Talent".
+export const NEW_TALENT = { slug: "new-finds", name: "New Finds", tagline: "Outside AI artists, picked by a person for GeekFon Radio", color: "#3EBFEE", ink: "#0B0B0C" };
 export const stColor = (s?: { color?: string | null } | null) => s?.color || "#3a3a3a";
 export const stInk = (s?: { ink?: string | null } | null) => s?.ink || "#ffffff";
 
