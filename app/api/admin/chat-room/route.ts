@@ -63,11 +63,21 @@ export async function GET(req: NextRequest) {
     loadChatCast(sb),
   ]);
   const dayIds = (days ?? []).map((d: { id: string }) => d.id);
-  const { data: lines } = dayIds.length
-    ? await sb.from("gfs_chat_messages").select("id, day_id, from_slug, body, original, original_lang, posted_at, published, media_url, media_kind, media_poster, photo_prompt, tagged").in("day_id", dayIds).order("posted_at")
-    : { data: [] };
+  // Page through every line: the API returns at most 1000 rows per request, and
+  // the window holds more than that (2026-11-29: lines stopped mid Dec 5, so
+  // Dec 6 onward showed empty in the Writers' Room).
+  const lines: Record<string, unknown>[] = [];
+  const PAGE = 1000;
+  for (let at = 0; dayIds.length; at += PAGE) {
+    const { data: page, error } = await sb.from("gfs_chat_messages")
+      .select("id, day_id, from_slug, body, original, original_lang, posted_at, published, media_url, media_kind, media_poster, photo_prompt, tagged")
+      .in("day_id", dayIds).order("posted_at").order("id").range(at, at + PAGE - 1);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500, headers: noStore });
+    lines.push(...(page ?? []));
+    if (!page || page.length < PAGE) break;
+  }
 
-  return NextResponse.json({ today, story, days: days ?? [], lines: lines ?? [], cast }, { headers: noStore });
+  return NextResponse.json({ today, story, days: days ?? [], lines, cast }, { headers: noStore });
 }
 
 export async function POST(req: NextRequest) {

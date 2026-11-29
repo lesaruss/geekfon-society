@@ -82,10 +82,17 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
 
   const now = new Date().toISOString();
   // Staff also see what is scheduled, so they can check a day before it airs.
-  let daysQ = sb.from("gfs_chat_messages").select("posted_at").eq("room", ROOM).eq("published", true).order("posted_at", { ascending: true }).limit(5000);
-  if (!g.staff) daysQ = daysQ.lte("posted_at", now);
-  const { data: allTimes } = await daysQ;
-  const days = [...new Set((allTimes ?? []).map((r: { posted_at: string }) => nyDay(r.posted_at)))];
+  // Page through every published line: the API caps a request at 1000 rows,
+  // which would silently drop the newest days from the picker (2026-11-29).
+  const allTimes: { posted_at: string }[] = [];
+  for (let at = 0; ; at += 1000) {
+    let daysQ = sb.from("gfs_chat_messages").select("posted_at").eq("room", ROOM).eq("published", true).order("posted_at", { ascending: true }).order("id").range(at, at + 999);
+    if (!g.staff) daysQ = daysQ.lte("posted_at", now);
+    const { data: page } = await daysQ;
+    allTimes.push(...((page ?? []) as { posted_at: string }[]));
+    if (!page || page.length < 1000) break;
+  }
+  const days = [...new Set(allTimes.map(r => nyDay(r.posted_at)))];
 
   // Before the story has started, tell visitors when it begins instead of
   // showing a bare empty chat (2026-11-04: the story opens Nov 5).
