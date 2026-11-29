@@ -2,14 +2,16 @@
 
 Plan (Sean, 2026-11-29): finish every shot as a STILL first, store them as the music video, animate later closer to launch. One stills-first video per artist. Stills are cut to the song as an animatic (pan, zoom, beat cuts; no AI motion) so the video exists and can be shown now.
 
+Original console (locked look for the den): a cream pill-shaped top-loader with a wide teal stripe and one big purple button, a bone-shaped cream controller with a teal pad, chunky bright cartridges with blank labels. Never a real console's shape.
+
 Framing: Logan in his current form, in a retro den, plays the game; the game scenes are original 16-bit games starring Logan and the GeekFon crew. No real game characters, consoles, logos or screens (legal question 7e717f00). Lord Zorlot held back.
 
 Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 
 | # | Lyric | Shot | Style | Status |
 |---|---|---|---|---|
-| 1 | Intro: Super Nintendo, Super Nintendo | Present-day Logan sits down in a retro den, CRT glow on his face | GeekFon cel | TODO |
-| 2 | Sega Genesis | Over the shoulder: the TV shows the character select screen, cursor scrolling the tiles | pixel on CRT | TODO (screen DRAFT) |
+| 1 | Intro: Super Nintendo, Super Nintendo | Present-day Logan sits down in a retro den, CRT glow on his face | GeekFon cel | DRAFT (den wide v2) |
+| 2 | Sega Genesis | Over the shoulder: the TV shows the character select screen, cursor scrolling the tiles | pixel on CRT | DRAFT (select screen composited on the den TV) |
 | 3 | Sega Genesis | Cursor lands on Logan Russell, flash | pixel | DRAFT (select v1) |
 | 4 | Up, up, down, down... start | Button icons pop on screen; pixel Logan raps and dances on the preview platform | pixel | TODO |
 | 5 | Super Nintendo, Sega Genesis | Loading screen, Logan sprite loading in | pixel | TODO |
