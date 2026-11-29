@@ -1,0 +1,45 @@
+# Back in the Day: shot list v1 (Sean, 2026-11-29)
+
+Plan (Sean, 2026-11-29): finish every shot as a STILL first, store them as the music video, animate later closer to launch. One stills-first video per artist. Stills are cut to the song as an animatic (pan, zoom, beat cuts; no AI motion) so the video exists and can be shown now.
+
+Framing: Logan in his current form, in a retro den, plays the game; the game scenes are original 16-bit games starring Logan and the GeekFon crew. No real game characters, consoles, logos or screens (legal question 7e717f00). Lord Zorlot held back.
+
+Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
+
+| # | Lyric | Shot | Style | Status |
+|---|---|---|---|---|
+| 1 | Intro: Super Nintendo, Super Nintendo | Present-day Logan sits down in a retro den, CRT glow on his face | GeekFon cel | TODO |
+| 2 | Sega Genesis | Over the shoulder: the TV shows the character select screen, cursor scrolling the tiles | pixel on CRT | TODO (screen DRAFT) |
+| 3 | Sega Genesis | Cursor lands on Logan Russell, flash | pixel | DRAFT (select v1) |
+| 4 | Up, up, down, down... start | Button icons pop on screen; pixel Logan raps and dances on the preview platform | pixel | TODO |
+| 5 | Super Nintendo, Sega Genesis | Loading screen, Logan sprite loading in | pixel | TODO |
+| 6 | Back in the days when my dad was just a kid | Close-up: blowing on the cartridge | cel | TODO |
+| 7 | Then you double stack it | Cartridge pushed into an original console, a second cart stacked on top | cel | TODO |
+| 8 | Stay up all night | 3 AM, strained red eyes, empty snack bowl, CRT glow | cel | TODO |
+| 9 | Double Dragon line | Side-scrolling street brawler, Logan and a crew member back to back | pixel | TODO |
+| 10 | Tecmo Bowl line (part 1) | Logan running like a football player | cel | TODO |
+| 11 | Tecmo Bowl line (part 2) | 16-bit gridiron, crew teams charging at each other | pixel | TODO |
+| 12 | Storming through the castle | Logan running the castle wall to rescue LoLA | pixel | LOCKED (castle B) |
+| 13 | Punch-Out line | Logan loses to the blue beast | pixel | LOCKED (boxing B) |
+| 14 | Free throw line | 2-on-2 jump shot with Likkle Sis, Likkle Bro, Lex | pixel | LOCKED (basketball A) |
+| 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | TODO |
+| 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | TODO |
+| 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | TODO |
+| 18 | Chorus: DANCE BREAK | Logan's dance emote, full screen | pixel | TODO |
+| 19 | Chorus: DANCE BREAK | LoLA's dance emote | pixel | TODO |
+| 20 | Chorus: DANCE BREAK | Crew dance line (Roxanne, Riku, Likkles, Lex, Vuka, Nilo Wave) | pixel | TODO |
+| 21 | Earthworm Jim and Streets of Rage | Logan on stage, game visuals on the screens behind him | cel | TODO |
+| 22 | Sega Genesis had all the games / sleek black console wearing the crown | An ORIGINAL sleek black console with a crown motif; sprites shift to a second, edgier 16-bit look | cel + pixel v2 | TODO |
+| 23 | Golden Axe | Fantasy sword side-scroller with the crew, second-console look | pixel v2 | TODO |
+| 24 | Road Rash | Motorcycle race, Roxanne and Riku | pixel | LOCKED (motorcycle B) |
+| 25 | 1991, pink, purple and the gray | An ORIGINAL gray console with pink and purple buttons | cel | TODO |
+| 26 | Mario sucker punched Sonic | Console war as two ORIGINAL GeekFon mascots trading a cartoon punch | pixel | TODO (careful shot) |
+| 27 | Street Fighter / Mortal Kombat lines | Crew vs crew fighting game bout, an original special move | pixel | TODO |
+| 28 | He spent his spare time in someone else's home | Young Logan at a friend's house, watching then joining | cel | TODO |
+| 29 | Mario Kart line | Crew kart race, bananas dropped | pixel | TODO |
+| 30 | Star Fox line | Shamanic Resin flying through the cosmos | pixel | TODO |
+| 31 | Now he's gotten older and he doesn't wanna play | Older dad on the couch, controller on the table | cel | TODO (who plays Pops: open) |
+| 32 | Wish I knew Pops back in the day | Kid and dad on the same couch with newer consoles; sprites dissolve to cel | cel | TODO |
+| 33 | Outro: Genesis, the Super Nintendo | Select screen again, second player joins, end card | pixel | TODO |
+
+Done: 5 locked or drafted (12, 13, 14, 24, select screen). To make: 28 stills.
