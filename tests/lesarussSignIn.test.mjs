@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import * as L from "../lib/lesarussSignIn.ts";
 
 const CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-const base = { hasSession: false, pathname: "/", quietFlag: null, userAgent: CHROME, hostname: "geekfon.ai", inFrame: false };
+const base = { hasSession: false, hasMarker: true, pathname: "/", quietFlag: null, userAgent: CHROME, hostname: "geekfon.ai", inFrame: false };
 
 test("state: matches only the saved, valid value", () => {
   const s = L.newState();
@@ -52,6 +52,7 @@ test("quiet check conditions", () => {
   assert.ok(L.shouldQuietCheck({ ...base, hostname: "www.geekfon.ai", pathname: "/roxanne" }));
   assert.ok(!L.shouldQuietCheck({ ...base, hasSession: true }));
   assert.ok(!L.shouldQuietCheck({ ...base, quietFlag: "1" }));
+  assert.ok(!L.shouldQuietCheck({ ...base, hasMarker: false }), "new visitor: no hop");
   assert.ok(!L.shouldQuietCheck({ ...base, inFrame: true }));
   assert.ok(!L.shouldQuietCheck({ ...base, pathname: "/auth/lesaruss" }));
   assert.ok(!L.shouldQuietCheck({ ...base, pathname: "/auth/sso" }));
@@ -67,4 +68,13 @@ test("safeBack keeps same-site paths, never /auth", () => {
   assert.equal(L.safeBack("https://evil.com"), null);
   assert.equal(L.safeBack("/auth/lesaruss"), null);
   assert.equal(L.safeBack(null), null);
+});
+
+test("marker: only gf_lr_seen=1 counts", () => {
+  assert.ok(L.hasMarker("a=1; gf_lr_seen=1; b=2"));
+  assert.ok(L.hasMarker("gf_lr_seen=1"));
+  assert.ok(!L.hasMarker(""));
+  assert.ok(!L.hasMarker(null));
+  assert.ok(!L.hasMarker("gf_lr_seen=0; x_gf_lr_seen=1"));
+  assert.match(L.markerCookie(), /^gf_lr_seen=1; Max-Age=31536000; Path=\/; SameSite=Lax; Secure$/);
 });

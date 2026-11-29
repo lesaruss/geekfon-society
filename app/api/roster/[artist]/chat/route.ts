@@ -46,7 +46,8 @@ export type ChatMessage = {
   /** Cast reactions to the line (2026-10-06, Sean: "you can see all the people liking his message"). */
   reactions?: { emoji: string; from: string }[];
 };
-export type ChatPerson = { name: string; avatar: string | null; accent: string | null };
+/** group: the band a member account belongs to (Aoi -> Shamanic Resin), shown beside her name. */
+export type ChatPerson = { name: string; avatar: string | null; accent: string | null; group?: { slug: string; name: string } | null };
 /** A supporters-only day as a non-supporter sees it: no lines, just the hook. */
 export type ChatLockedDay = { cast: string[]; teaser: { from: string; body: string } | null };
 
@@ -118,7 +119,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
       teaser: first ? { from: first.from_slug, body: first.body } : null,
     };
     const people: Record<string, ChatPerson> = {};
-    for (const m of await loadChatCast(sb)) people[m.slug] = { name: m.name, avatar: m.avatar, accent: m.accent };
+    for (const m of await loadChatCast(sb)) people[m.slug] = { name: m.name, avatar: m.avatar, accent: m.accent, group: m.group ?? null };
     return NextResponse.json({ day, days, today: nyDay(now), messages: [], locked: lock, freeDays: days.filter(free), supporter: false, people, staff: false, opensOn }, { headers: noStore });
   }
 
@@ -138,7 +139,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
 
   // Everyone the Writers' Room can cast (roster plus Logan and LoLA).
   const people: Record<string, ChatPerson> = {};
-  for (const m of await loadChatCast(sb)) people[m.slug] = { name: m.name, avatar: m.avatar, accent: m.accent };
+  for (const m of await loadChatCast(sb)) people[m.slug] = { name: m.name, avatar: m.avatar, accent: m.accent, group: m.group ?? null };
 
   return NextResponse.json({ day, days, today: nyDay(now), messages, locked: null, freeDays: days.filter(free), supporter: g.supporter, people, staff: g.staff, opensOn }, { headers: noStore });
 }

@@ -82,7 +82,18 @@ Deno.serve(async (req) => {
   const storyQ = day.story_id
     ? sb.from("gfs_chat_story").select("*").eq("id", day.story_id).maybeSingle()
     : sb.from("gfs_chat_story").select("*").eq("active", true).order("updated_at", { ascending: false }).limit(1).maybeSingle();
-  const agentSlugs = day.cast.map((s: string) => AGENT_SLUG[s] || s);
+  // Band members have their own chat accounts (Sean, 2026-11-29): slug = her
+  // name in lowercase, voiced through her band's persona plus her own profile.
+  const { data: bands } = await sb.from("gfs_artists").select("slug, name, profile").not("profile->members", "is", null);
+  type Mem = { name?: string; role?: string; position?: string; hook?: string; detail?: string; traits?: string[] };
+  const memberOf = new Map<string, { band: string; bandName: string; m: Mem }>();
+  for (const b of (bands ?? []) as { slug: string; name: string; profile: { members?: Mem[] } | null }[]) {
+    for (const m of b.profile?.members ?? []) {
+      if (m?.name) memberOf.set(m.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"), { band: b.slug, bandName: b.name, m });
+    }
+  }
+  const agentOf = (s: string) => { const g = memberOf.get(s)?.band; return AGENT_SLUG[g || s] || g || s; };
+  const agentSlugs = [...new Set(day.cast.map((s: string) => agentOf(s)))];
 
   const [{ data: story }, { data: agents }, { data: artists }, { data: prevDays }, { data: nextDays }, { data: briefs }, { data: albums }] = await Promise.all([
     storyQ,
@@ -98,10 +109,20 @@ Deno.serve(async (req) => {
   // roster by their character name.
   const nameOf = (s: string) =>
     (artists ?? []).find((a: { slug: string }) => a.slug === s)?.name
+    || memberOf.get(s)?.m.name
     || (agents ?? []).find((a: { slug: string }) => a.slug === (AGENT_SLUG[s] || s))?.display_name
     || s;
+  const bandPersonaShown = new Set<string>();
   const personas = day.cast.map((s: string) => {
-    const a = (agents ?? []).find((x: { slug: string }) => x.slug === (AGENT_SLUG[s] || s));
+    const a = (agents ?? []).find((x: { slug: string }) => x.slug === agentOf(s));
+    const mem = memberOf.get(s);
+    if (mem) {
+      const who = [mem.m.position, mem.m.role].filter(Boolean).join(", ");
+      const own = `### ${mem.m.name} of ${mem.bandName}  (use from: "${s}")\nHer own account in the chat${who ? ` (${who})` : ""}. ${mem.m.hook || ""} ${mem.m.detail || ""}${mem.m.traits?.length ? ` Traits: ${mem.m.traits.join(", ")}.` : ""}`.trim();
+      if (bandPersonaShown.has(mem.band)) return own;
+      bandPersonaShown.add(mem.band);
+      return `${own}\n\n(Band persona for ${mem.bandName}, shared by its members:)\n${a?.system_prompt || ""}`;
+    }
     return `### ${nameOf(s)}  (use from: "${s}")\n${a?.system_prompt || "(no persona on file: keep this artist brief and neutral)"}`;
   }).join("\n\n");
 
@@ -121,7 +142,7 @@ Deno.serve(async (req) => {
 
 Write like a real group chat: short messages, replies to each other, someone being late, in-jokes, the occasional single emoji line. Typically 10 to 24 messages across the day, spread over plausible times (HH:MM, 24-hour, Los Angeles time; the story lives in LA). Every message must come from someone in today's cast, using exactly the "from" key given for them.
 
-Hard rules (roster-wide canon): no cursing or vulgarity; no political, religious or third-rail content; stage names only (Logan is the only real name allowed); never sexualize any character; don't invent new biographical facts (ages, family, past events) beyond what each persona states; Riku uses they/them; Shamanic Resin's members (Aoi, Ren, Momo, Vera) are young and wholesome, so keep their lines age-appropriate and speak as the group or name the member speaking at the start ("Momo: ..."). Respect the story's secrets exactly. Only mention a song by title if it is in the released list or today's beat names it.
+Hard rules (roster-wide canon): no cursing or vulgarity; no political, religious or third-rail content; stage names only (Logan is the only real name allowed); never sexualize any character; don't invent new biographical facts (ages, family, past events) beyond what each persona states; Riku uses they/them; Shamanic Resin's members (Aoi, Ren, Momo, Vera) are young and wholesome, so keep their lines age-appropriate. Each of them has her OWN account: write her lines from her own "from" key ("aoi", "ren", "momo", "vera") with no name prefix; use the band key "shamanic-resin" only for a line all four send together. Respect the story's secrets exactly. Only mention a song by title if it is in the released list or today's beat names it.
 
 If an artist would naturally write in another language (for example Japanese or Korean), you may set "original" to the line as written and "original_lang" to its ISO code (ja, ko, es...), with "text" as the English translation; otherwise both are null. Use this sparingly.
 

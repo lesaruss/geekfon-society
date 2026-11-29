@@ -118,9 +118,19 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
   const avatar = (s: string, cls = "mav") => {
     const p = person(s);
     const img = p.avatar ? <img className={cls} src={p.avatar} alt="" /> : <span className={cls + " mph"} style={{ background: p.accent || "#444" }}>{p.name.charAt(0)}</span>;
-    return ROSTER.has(s) ? <Link href={`/${s}`} aria-label={p.name} className="mavl">{img}</Link> : img;
+    const href = ROSTER.has(s) ? s : p.group?.slug && ROSTER.has(p.group.slug) ? p.group.slug : null;
+    return href ? <Link href={`/${href}`} aria-label={p.name} className="mavl">{img}</Link> : img;
   };
-  const nameOf = (s: string) => ROSTER.has(s) ? <Link href={`/${s}`}>{person(s).name}</Link> : <b>{person(s).name}</b>;
+  // A band member's name carries her band beside it (Sean, 2026-11-29), except
+  // on her own band's page, where every line on that side is the band's.
+  const nameOf = (s: string) => {
+    const p = person(s);
+    const href = ROSTER.has(s) ? s : p.group?.slug && ROSTER.has(p.group.slug) ? p.group.slug : null;
+    const nm = href ? <Link href={`/${href}`}>{p.name}</Link> : <b>{p.name}</b>;
+    return p.group && p.group.slug !== slug ? <>{nm}<span className="mgrp">{p.group.name}</span></> : nm;
+  };
+  // Lines on this artist's side: the artist, or a member of this band.
+  const mine = (s: string) => s === slug || person(s).group?.slug === slug;
   const can = engage?.can;
 
   return (
@@ -154,7 +164,7 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
       ) : (
         <ol className="msgs">
           {data.messages.map((m, i) => {
-            const me = m.from === slug;
+            const me = mine(m.from);
             const grouped = i > 0 && data.messages[i - 1].from === m.from && data.messages[i - 1].kind !== "drop";
             const showOriginal = !!m.original && !translated.has(m.id);
             if (m.kind === "drop") {
@@ -175,7 +185,7 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
               <li key={m.id} className={"msg" + (me ? " me" : "") + (grouped ? " grouped" : "")}>
                 {!me ? (grouped ? <span className="mav gap" /> : avatar(m.from)) : null}
                 <div className="mb">
-                  {!grouped ? <span className="mw">{me ? null : nameOf(m.from)}<time>{timeLabel(locale, m.postedAt)}{m.scheduled ? ` · ${t("chat.scheduled")}` : ""}</time></span> : null}
+                  {!grouped ? <span className="mw">{me && m.from === slug ? null : nameOf(m.from)}<time>{timeLabel(locale, m.postedAt)}{m.scheduled ? ` · ${t("chat.scheduled")}` : ""}</time></span> : null}
                   {m.media?.kind === "image" ? (
                     <button type="button" className="bub bph" onClick={() => setViewing(m)} aria-label={mediaFrom(t, "image", person(m.from).name)}>
                       <img src={m.media.url} alt="" loading="lazy" />

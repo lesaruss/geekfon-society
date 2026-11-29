@@ -18,7 +18,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SUPABASE_URL } from "./supabaseAdmin";
 
-export type ChatCastMember = { slug: string; name: string; avatar: string | null; accent: string | null; hasVoice: boolean };
+export type ChatCastMember = {
+  slug: string; name: string; avatar: string | null; accent: string | null; hasVoice: boolean;
+  /** The band a member account belongs to, shown next to her name. */
+  group?: { slug: string; name: string } | null;
+};
+type Member = { name?: string; color?: string; chatAvatar?: string; img?: string };
+
+/** Chat slug of a band member: her name in lowercase (Aoi -> aoi). */
+export const memberSlug = (name: string) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const LEAVE_OUT = new Set(["v", "mr-russell"]);
 // Non-roster figures who take part in the chat: slug -> character_agents slug.
@@ -52,6 +60,21 @@ export async function loadChatCast(sb: SupabaseClient): Promise<ChatCastMember[]
       hasVoice: voice.has(AGENT_SLUG[a.slug] || a.slug),
     }));
 
+  const members: ChatCastMember[] = (artists ?? [])
+    .filter((a: { slug: string }) => !LEAVE_OUT.has(a.slug))
+    .flatMap((a: { slug: string; name: string; profile: Record<string, unknown> | null }) =>
+      ((Array.isArray(a.profile?.members) ? a.profile!.members : []) as Member[])
+        .filter(m => m?.name)
+        .map(m => ({
+          slug: memberSlug(m.name!),
+          name: m.name!,
+          avatar: m.chatAvatar || m.img || null,
+          accent: m.color || (a.profile?.accent as string) || null,
+          // Members speak through the band's persona until they get their own.
+          hasVoice: voice.has(AGENT_SLUG[a.slug] || a.slug),
+          group: { slug: a.slug, name: a.name },
+        })));
+
   const extra: ChatCastMember[] = FIGURES.map(slug => {
     const f = (figures ?? []).find((x: { slug: string }) => x.slug === slug) as { name: string; hero_art_path: string | null; color: string | null; meta: Record<string, unknown> | null } | undefined;
     return {
@@ -63,5 +86,5 @@ export async function loadChatCast(sb: SupabaseClient): Promise<ChatCastMember[]
     };
   });
 
-  return [...extra, ...roster];
+  return [...extra, ...roster, ...members];
 }

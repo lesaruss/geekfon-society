@@ -327,7 +327,8 @@ export default function Chat({ slug, artistName, onSupport }: { slug: string; ar
         )}
         {data.messages.map((m, i) => {
           const p = person(m.from);
-          const me = m.from === slug;
+          // This artist's side: the artist, or a member of this band (Sean, 2026-11-29).
+          const me = m.from === slug || p.group?.slug === slug;
           const grouped = i > 0 && data.messages[i - 1].from === m.from;
           const showOriginal = !!m.original && !translated.has(m.id);
           return (
@@ -338,7 +339,7 @@ export default function Chat({ slug, artistName, onSupport }: { slug: string; ar
               <div className="ch-col">
                 {!grouped && (
                   <div className="ch-meta">
-                    {!me && <span className="ch-name" style={{ color: p.accent || undefined }}>{p.name}</span>}
+                    {!(me && m.from === slug) && <span className="ch-name" style={{ color: p.accent || undefined }}>{p.name}{p.group && p.group.slug !== slug && <span className="ch-grp">{p.group.name}</span>}</span>}
                     <span className="ch-time">{timeLabel(m.postedAt)}{m.scheduled ? " · scheduled" : ""}</span>
                   </div>
                 )}
