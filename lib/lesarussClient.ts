@@ -2,7 +2,7 @@
 // Browser side of Continue with LESARUSS (lib/lesarussSignIn has the pure
 // rules). startLesaruss saves a random state, the page to come back to and
 // the mode in this tab, then leaves for HQ; /auth/lesaruss finishes.
-import { BACK_KEY, MODE_KEY, QUIET_KEY, STATE_KEY, connectUrl, newState, safeBack, shouldQuietCheck, silentUrl } from "@/lib/lesarussSignIn";
+import { BACK_KEY, MODE_KEY, QUIET_KEY, STATE_KEY, connectUrl, hasMarker, markerCookie, newState, safeBack, shouldQuietCheck, silentUrl } from "@/lib/lesarussSignIn";
 
 export type LesarussMode = "quiet" | "explicit";
 
@@ -27,6 +27,7 @@ export function quietCheck(hasSession: boolean): boolean {
   try {
     const ok = shouldQuietCheck({
       hasSession,
+      hasMarker: hasMarker(document.cookie),
       pathname: window.location.pathname,
       quietFlag: sessionStorage.getItem(QUIET_KEY),
       userAgent: navigator.userAgent,
@@ -41,4 +42,9 @@ export function quietCheck(hasSession: boolean): boolean {
   } catch {
     return false;
   }
+}
+
+/** After a LESARUSS sign-in succeeds: mark this browser so later visits run the quiet check. */
+export function markLesarussMember(): void {
+  try { document.cookie = markerCookie(); } catch { /* cookies blocked: the button still works */ }
 }

@@ -4,7 +4,8 @@
 // them under plain node.
 //
 // HQ -> geekfon.ai: the quiet check. Once per browser tab session, a visitor
-// with no Supabase session hops to hq.lesaruss.ai/connect/silent; signed in at
+// with no Supabase session whose browser carries the gf_lr_seen marker (set at
+// an earlier successful LESARUSS sign-in, 2026-11-29) hops to hq.lesaruss.ai/connect/silent; signed in at
 // HQ, they come back to /auth/lesaruss with a one-time code (traded by
 // app/api/auth/lesaruss); signed out, they come straight back with
 // error=login_required and nothing changes. Same pattern as Vegans Explore
@@ -21,6 +22,23 @@ export const STATE_KEY = "gf_lesaruss_state";
 export const BACK_KEY = "gf_lesaruss_back";
 export const MODE_KEY = "gf_lesaruss_mode";
 export const QUIET_KEY = "gf_lesaruss_quiet";
+
+// Returning-member marker (Sean, 2026-11-29, owner ask geekfon-quiet-signin-hop-speed):
+// the quiet hop to HQ cost a first-time visitor ~12.7s of redirects. It now
+// runs only in a browser that has finished a LESARUSS sign-in here before,
+// marked by this first-party cookie (one year, refreshed on every success).
+export const MARKER_COOKIE = "gf_lr_seen";
+export const MARKER_MAX_AGE = 60 * 60 * 24 * 365;
+
+/** The Set-Cookie / document.cookie string for the marker. */
+export function markerCookie(): string {
+  return `${MARKER_COOKIE}=1; Max-Age=${MARKER_MAX_AGE}; Path=/; SameSite=Lax; Secure`;
+}
+
+/** True when a cookie header string carries the marker. */
+export function hasMarker(cookie: string | null | undefined): boolean {
+  return !!cookie && cookie.split(";").some(c => c.trim() === `${MARKER_COOKIE}=1`);
+}
 
 /** Same shape HQ accepts (lib/sso.ts validState). */
 export function validState(s: unknown): s is string {
@@ -82,6 +100,7 @@ export function isBotAgent(ua: string | null | undefined): boolean {
 /** Every condition for the quiet hop, so it can be tested without a browser. */
 export function shouldQuietCheck(o: {
   hasSession: boolean;
+  hasMarker: boolean;
   pathname: string;
   quietFlag: string | null;
   userAgent: string | null | undefined;
@@ -89,6 +108,8 @@ export function shouldQuietCheck(o: {
   inFrame: boolean;
 }): boolean {
   if (o.hasSession || o.quietFlag || o.inFrame) return false;
+  // New visitors and bots never carry the marker: one load, no bounce.
+  if (!o.hasMarker) return false;
   if (o.pathname === "/auth" || o.pathname.startsWith("/auth/")) return false;
   if (!isRegisteredHost(o.hostname)) return false;
   return !isBotAgent(o.userAgent);

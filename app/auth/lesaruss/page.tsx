@@ -8,9 +8,12 @@
 // an explicit sign-in goes on through lib/postAuth (staff to BrandDesk, fans to
 // /you or the saved page), or to /complete-profile for a first-time member.
 // error=login_required (nobody signed in at HQ) goes back quietly.
+// A successful sign-in sets the gf_lr_seen marker (lib/lesarussClient), the
+// only browsers the quiet check runs for (2026-11-29).
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { goAfterSignIn } from "@/lib/postAuth";
+import { markLesarussMember } from "@/lib/lesarussClient";
 import { BACK_KEY, MODE_KEY, STATE_KEY, redirectUriFor, safeBack, stateMatches } from "@/lib/lesarussSignIn";
 
 function take(key: string): string | null {
@@ -52,6 +55,7 @@ export default function LesarussLanding() {
         if (!res.ok || !body.token_hash) throw new Error("failed");
         const { data, error: vErr } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: body.token_hash });
         if (vErr) throw vErr;
+        markLesarussMember();
         let needsProfile = false;
         const s = data.session;
         if (s) {
