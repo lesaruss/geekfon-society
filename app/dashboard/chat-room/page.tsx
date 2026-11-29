@@ -14,10 +14,12 @@ import { supabase } from "@/lib/supabase";
 type Story = { id: string; title: string; premise: string; secrets: string; tone: string; starts_on: string | null; ends_on: string | null };
 type Day = { id: string; day: string; beat: string; cast: string[]; direction: string | null; status: "planned" | "draft" | "approved"; notes: string | null; generated_at: string | null; approved_at: string | null };
 type Line = { id: string; day_id: string; from_slug: string; body: string; original: string | null; original_lang: string | null; posted_at: string; published: boolean; media_url: string | null; media_kind: "image" | "video" | "audio" | null; media_poster: string | null; photo_prompt: string | null; tagged: string[] | null };
-type CastMember = { slug: string; name: string; avatar: string | null; accent: string | null; hasVoice: boolean };
+type CastMember = { slug: string; name: string; avatar: string | null; accent: string | null; hasVoice: boolean; group?: { slug: string; name: string } | null };
 type Data = { today: string; story: Story | null; days: Day[]; lines: Line[]; cast: CastMember[] };
 
-const DEFAULT_CAST = ["lex-from-brixton", "roxanne", "riku", "shamanic-resin"];
+// Shamanic Resin speak as Aoi, Ren, Momo and Vera, each on her own account (Sean, 2026-11-29).
+const DEFAULT_CAST = ["lex-from-brixton", "roxanne", "riku", "aoi", "ren", "momo", "vera"];
+const label = (c: CastMember | undefined, s: string) => c ? (c.group ? `${c.name} (${c.group.name})` : c.name) : s;
 
 async function api(method: "GET" | "POST", body?: unknown) {
   const { data: { session } } = await supabase.auth.getSession();
@@ -248,7 +250,7 @@ function DayEditor({ date, today, row, lines, cast, onChange, say }: { date: str
             title={c.hasVoice ? undefined : `${c.name} has no character voice yet, so their lines will be brief and neutral`}
             onClick={() => setWho(w => w.includes(c.slug) ? w.filter(x => x !== c.slug) : [...w, c.slug])}>
             {c.avatar ? <img src={c.avatar} alt="" /> : <span className="cw-chip-ph" style={{ background: c.accent || "#555" }} />}
-            {c.name}{!c.hasVoice && <span className="cw-novoice">no voice yet</span>}
+            {c.name}{c.group && <span className="cw-novoice">{c.group.name}</span>}{!c.hasVoice && <span className="cw-novoice">no voice yet</span>}
           </button>
         ))}
       </div>
@@ -306,7 +308,7 @@ function LineRow({ line, date, people, who, onChange }: { line: Line; date: stri
     <div className="cw-line" style={p?.accent ? { borderLeftColor: p.accent } : undefined}>
       <input className="cw-time" value={time} onChange={e => setTime(e.target.value)} aria-label="Time (LA)" />
       <select value={from} onChange={e => setFrom(e.target.value)} aria-label="Speaker">
-        {[...new Set([...who, from])].map(s => <option key={s} value={s}>{people[s]?.name || s}</option>)}
+        {[...new Set([...who, from])].map(s => <option key={s} value={s}>{label(people[s], s)}</option>)}
       </select>
       <div className="cw-line-text">
         <textarea rows={1} value={body} onChange={e => setBody(e.target.value)} aria-label="Line" />
@@ -338,7 +340,7 @@ function AddLine({ dayId, who, people, onChange }: { dayId: string; who: string[
     <form className="cw-line cw-add" onSubmit={async e => { e.preventDefault(); if (!body.trim()) return; await api("POST", { action: "add_line", day_id: dayId, from, time, body }); setBody(""); await onChange(); }}>
       <input className="cw-time" value={time} onChange={e => setTime(e.target.value)} aria-label="Time (LA)" />
       <select value={from} onChange={e => setFrom(e.target.value)} aria-label="Speaker">
-        {who.map(s => <option key={s} value={s}>{people[s]?.name || s}</option>)}
+        {who.map(s => <option key={s} value={s}>{label(people[s], s)}</option>)}
       </select>
       <div className="cw-line-text"><textarea rows={1} value={body} onChange={e => setBody(e.target.value)} placeholder="Add a line by hand" /></div>
       <button type="submit" className="cw-mini">Add</button>

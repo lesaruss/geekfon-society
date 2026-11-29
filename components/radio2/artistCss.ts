@@ -112,6 +112,7 @@ export const ARTIST_CSS = `
 .gfr .mw{font-size:12px;color:var(--muted);margin:0 4px 4px;display:flex;gap:8px}
 .gfr .mw a,.gfr .mw b{color:var(--text);font-weight:700}
 .gfr .mw a:hover{text-decoration:underline}
+.gfr .mw .mgrp{margin-left:6px;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .gfr .brow{display:flex;align-items:center;gap:6px;max-width:100%}
 .gfr .msg.me .brow{flex-direction:row-reverse}
 .gfr .bub{margin:0;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--surface-3);font-size:15px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
