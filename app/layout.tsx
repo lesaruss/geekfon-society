@@ -43,13 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 2026-07-27: GA4 property "geekfon.ai" (G-5YTJ0CZLJY) created per Sean's
             request to see real Google Analytics for GeekFon - see command-center
             route for the Data API pull that surfaces this in the dashboard. */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-5YTJ0CZLJY" strategy="afterInteractive" />
-        <Script id="ga4-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-5YTJ0CZLJY');`}
-        </Script>
+        {/* 2026-11-30: GA4 and the Meta pixel through /measure.js, the LESARUSS measurement standard (canon-analytics-standard v2):
+            consent by region, Global Privacy Control, "Your privacy choices" on /privacy#choices, pixel only on the pages it lists. */}
+        <Script src="/measure.js" strategy="afterInteractive" />
         <EmbedBridge />
         <RegisterSW />
         <RevenueCatBootstrap />

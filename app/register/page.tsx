@@ -199,6 +199,8 @@ function RegisterPageInner() {
         await supabase.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token });
       }
 
+      // Meta pixel (public/measure.js): a new account is CompleteRegistration.
+      try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'CompleteRegistration'); } catch { /* never breaks sign-up */ }
       // New members go to Your GeekFon, not the retired /welcome tour (2026-11-12).
       await goAfterSignIn(takeReturn());
     } catch (err) {

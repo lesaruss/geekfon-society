@@ -259,7 +259,7 @@ export default function PrivacyPolicy() {
       <main>
         <div>
           <h1>Privacy Policy</h1>
-          <p className="subtitle">Last updated: July 2026</p>
+          <p className="subtitle">Last updated: November 30, 2026</p>
 
           <div className="content">
             <section>
@@ -319,10 +319,22 @@ export default function PrivacyPolicy() {
                 <li><strong>Stripe:</strong> For payment processing</li>
                 <li><strong>Vercel:</strong> For hosting and content delivery</li>
                 <li><strong>Supabase:</strong> For database and authentication services</li>
+                <li><strong>Google Analytics:</strong> To count visits to the website (data kept 14 months)</li>
+                <li><strong>Meta pixel:</strong> On a few website pages (home, roster, join, register and Pro) to see which of our own Facebook and Instagram ads bring people here, and to show our ads to people who have visited. It never runs on artist, radio or story pages, never in the iOS or Android app, and we never send your name, email or what you played.</li>
               </ul>
               <p>
                 These providers have their own privacy policies governing their use of your data. We encourage you to review their privacy practices.
               </p>
+            </section>
+
+            <section id="choices">
+              <h2>Your Privacy Choices</h2>
+              <p>
+                We don't sell your personal information. Under California law, sharing website visits with ad platforms can count as "sharing," and you can turn it off for this browser here at any time. A Global Privacy Control signal from your browser does the same. In the European Union, the UK and Switzerland we ask first, and nothing is measured until you say yes.
+              </p>
+              <p id="adsState" style={{ fontWeight: 700 }}></p>
+              <p><button type="button" id="adsToggle" style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: 15, padding: '12px 18px', borderRadius: 6, border: '2px solid currentColor', background: 'transparent', color: 'inherit', cursor: 'pointer' }}>Turn off ad measurement</button></p>
+              <script dangerouslySetInnerHTML={{ __html: `(function(){var st=document.getElementById('adsState'),bt=document.getElementById('adsToggle');function draw(){var a=window.gfAdsState?window.gfAdsState():null,off=!a||a.adsOff||a.gpc||a.native||(a.zone&&a.consent!=='granted');st.textContent=!a?'Ad measurement is not running on this browser.':a.gpc?'Your browser sends Global Privacy Control, so ad measurement is off.':off?'Ad measurement is off on this browser.':'Ad measurement is on for this browser.';bt.hidden=!a||a.gpc||a.native;bt.textContent=off?'Turn ad measurement back on':'Turn off ad measurement';bt.dataset.off=off?'1':'';}bt.addEventListener('click',function(){if(!window.gfAdsChoice)return;var a=window.gfAdsState();if(a.zone&&a.consent!=='granted'&&bt.dataset.off)window.gfConsent('granted');window.gfAdsChoice(!!bt.dataset.off);draw();});var n=0;(function w(){if(window.gfAdsState||n++>20)draw();else setTimeout(w,250);})();})();` }} />
             </section>
 
             <section>
