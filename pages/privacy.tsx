@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Script from "next/script";
 
 export default function PrivacyPolicy() {
   return (
@@ -334,6 +335,8 @@ export default function PrivacyPolicy() {
               </p>
               <p id="adsState" style={{ fontWeight: 700 }}></p>
               <p><button type="button" id="adsToggle" style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: 15, padding: '12px 18px', borderRadius: 6, border: '2px solid currentColor', background: 'transparent', color: 'inherit', cursor: 'pointer' }}>Turn off ad measurement</button></p>
+              {/* This page is on the pages router, outside app/layout.tsx, so it loads the measurement script itself. */}
+              <Script src="/measure.js" strategy="afterInteractive" />
               <script dangerouslySetInnerHTML={{ __html: `(function(){var st=document.getElementById('adsState'),bt=document.getElementById('adsToggle');function draw(){var a=window.gfAdsState?window.gfAdsState():null,off=!a||a.adsOff||a.gpc||a.native||(a.zone&&a.consent!=='granted');st.textContent=!a?'Ad measurement is not running on this browser.':a.gpc?'Your browser sends Global Privacy Control, so ad measurement is off.':off?'Ad measurement is off on this browser.':'Ad measurement is on for this browser.';bt.hidden=!a||a.gpc||a.native;bt.textContent=off?'Turn ad measurement back on':'Turn off ad measurement';bt.dataset.off=off?'1':'';}bt.addEventListener('click',function(){if(!window.gfAdsChoice)return;var a=window.gfAdsState();if(a.zone&&a.consent!=='granted'&&bt.dataset.off)window.gfConsent('granted');window.gfAdsChoice(!!bt.dataset.off);draw();});var n=0;(function w(){if(window.gfAdsState||n++>20)draw();else setTimeout(w,250);})();})();` }} />
             </section>
 
