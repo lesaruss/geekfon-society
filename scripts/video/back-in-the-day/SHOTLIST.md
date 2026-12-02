@@ -4,6 +4,8 @@ Plan (Sean, 2026-11-29): finish every shot as a STILL first, store them as the m
 
 Original console (locked look for the den): a cream pill-shaped top-loader with a wide teal stripe and one big purple button, a bone-shaped cream controller with a teal pad, chunky bright cartridges with blank labels. Never a real console's shape.
 
+Roster rule (Sean, 2026-12-02): Logan's content showcases the whole GeekFon roster wherever possible, even as cameos. The House crew (Logan, LoLA, Lex, Likkle Bro, Likkle Sis, Roxanne, Shamanic Resin) leads; Riku, Nilo Wave, Vuka, Straight and Narrow and Rustblood Prophets appear as cameos. Dance moves are original game-style victory dances (no copied emotes).
+
 Framing: Logan in his current form, in a retro den, plays the game; the game scenes are original 16-bit games starring Logan and the GeekFon crew. No real game characters, consoles, logos or screens (legal question 7e717f00). Lord Zorlot held back.
 
 Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
@@ -27,9 +29,9 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | DRAFT (job ffe9a2bf: Logan, Likkle Sis, Nilo Wave, Vuka) |
 | 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | DRAFT (job e305a3fd: Logan and Lex) |
 | 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | DRAFT (job 6e2cd7ff: with Roxanne) |
-| 18 | Chorus: DANCE BREAK | Logan's dance emote, full screen | pixel | TODO |
-| 19 | Chorus: DANCE BREAK | LoLA's dance emote | pixel | TODO |
-| 20 | Chorus: DANCE BREAK | Crew dance line (Roxanne, Riku, Likkles, Lex, Vuka, Nilo Wave) | pixel | TODO |
+| 18 | Chorus: DANCE BREAK | Logan's dance (the Cartridge Blow), crew cheering | pixel + house cel | DRAFT (pixel ad83c814, house be45cd21) |
+| 19 | Chorus: DANCE BREAK | LoLA's dance (the Rainbow Roll), crew joining in | pixel + house cel | DRAFT (pixel d6436106, house d28fbcbb) |
+| 20 | Chorus: DANCE BREAK | Whole crew dance line, each with their own move | pixel + house cel | DRAFT (pixel 4cfd5b3a, house ae1e5b3e) |
 | 21 | Earthworm Jim and Streets of Rage | Logan on stage, game visuals on the screens behind him | cel | TODO |
 | 22 | Sega Genesis had all the games / sleek black console wearing the crown | An ORIGINAL sleek black console with a crown motif; sprites shift to a second, edgier 16-bit look | cel + pixel v2 | TODO |
 | 23 | Golden Axe | Fantasy sword side-scroller with the crew, second-console look | pixel v2 | TODO |
