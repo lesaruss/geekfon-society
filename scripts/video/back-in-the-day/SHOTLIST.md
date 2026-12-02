@@ -4,6 +4,8 @@ Plan (Sean, 2026-11-29): finish every shot as a STILL first, store them as the m
 
 Original console (locked look for the den): a cream pill-shaped top-loader with a wide teal stripe and one big purple button, a bone-shaped cream controller with a teal pad, chunky bright cartridges with blank labels. Never a real console's shape.
 
+Cast and looks (Sean, 2026-12-02, second pass): the House cast in their PROFILE (avatar) looks so viewers connect them to their pages, since the video is a game; Logan in the cover look (purple and teal color-block windbreaker, black graphic tee, light jeans, red cap, gold glasses). Cast: LoLA, Lex, Likkle Sis, Likkle Bro, Roxanne, Riku, Shamanic Resin (Aoi, Ren, Momo, Vera), Straight and Narrow, Nilo Wave (tease), Vuka (light cameos, less screen time). Rustblood Prophets held for the New Year storyboard (tone does not fit the dance break). Lookbook: cast-lookbook-v1.jpg. New shots paused until the lookbook is locked.
+
 Roster rule (Sean, 2026-12-02): Logan's content showcases the whole GeekFon roster wherever possible, even as cameos. The House crew (Logan, LoLA, Lex, Likkle Bro, Likkle Sis, Roxanne, Shamanic Resin) leads; Riku, Nilo Wave, Vuka, Straight and Narrow and Rustblood Prophets appear as cameos. Dance moves are original game-style victory dances (no copied emotes).
 
 Framing: Logan in his current form, in a retro den, plays the game; the game scenes are original 16-bit games starring Logan and the GeekFon crew. No real game characters, consoles, logos or screens (legal question 7e717f00). Lord Zorlot held back.
