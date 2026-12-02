@@ -18,9 +18,9 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 6 | Back in the days when my dad was just a kid | Close-up: blowing on the cartridge | cel | DRAFT (job 49938b52) |
 | 7 | Then you double stack it | Cartridge pushed into an original console, a second cart stacked on top | cel | DRAFT (job 0492efbc; v1 cc836332 had an off-model ring) |
 | 8 | Stay up all night | 3 AM, strained red eyes, empty snack bowl, CRT glow | cel | DRAFT (job a7905115; v1 5c2b195d had clock numerals) |
-| 9 | Double Dragon line | Side-scrolling street brawler, Logan and a crew member back to back | pixel | TODO |
-| 10 | Tecmo Bowl line (part 1) | Logan running like a football player | cel | TODO |
-| 11 | Tecmo Bowl line (part 2) | 16-bit gridiron, crew teams charging at each other | pixel | TODO |
+| 9 | Double Dragon line | Side-scrolling street brawler, Logan and a crew member back to back | pixel | DRAFT (job 89472861, Logan and Lex vs robot punks) |
+| 10 | Tecmo Bowl line (part 1) | Logan running like a football player | cel | DRAFT (job 21b00636) |
+| 11 | Tecmo Bowl line (part 2) | 16-bit gridiron, crew teams charging at each other | pixel | DRAFT (job ff061233) |
 | 12 | Storming through the castle | Logan running the castle wall to rescue LoLA | pixel | LOCKED (castle B) |
 | 13 | Punch-Out line | Logan loses to the blue beast | pixel | LOCKED (boxing B) |
 | 14 | Free throw line | 2-on-2 jump shot with Likkle Sis, Likkle Bro, Lex | pixel | LOCKED (basketball A) |
@@ -46,6 +46,6 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 
 Done: 5 locked or drafted (12, 13, 14, 24, select screen). To make: 28 stills.
 
-## Storage sync pending
+## Storage sync
 
-Shots 6 to 8 (2026-12-01) are in `shots/` here and on Higgsfield under the job ids above. The Supabase connector failed to load in that session, so they still need `gfs_art_imports` rows to `geekfon-media/artists/mr-russell/video/back-in-the-day/shots/` and the concept note update on `gfs_video_concepts` 0fab2c07.
+Shots 6 to 8 (2026-12-01) are in `shots/` here and on Higgsfield under the job ids above. The Supabase connector failed to load in that session, so they were synced to storage on 2026-12-02.
