@@ -58,8 +58,6 @@ export type ArtistPageData = {
   portrait: string | null;
   avatar: string | null;
   videoThumb: string | null;
-  /** 16-bit sprite sheets (Sean, 2026-12-02): profile.spriteSheet for a solo artist, or each band member's profile.members[i].spriteSheet (name set). Empty when none. */
-  sprites: { name: string | null; url: string }[];
   songs: ArtistSong[];
   /** Every station the artist is heard on (GeekFon Radio first). */
   stations: StationChip[];

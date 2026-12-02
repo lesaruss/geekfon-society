@@ -130,7 +130,7 @@ export type ArtistContent = {
   skyscraperUrl?: string; skyscraperLink?: string; skyscraperPlacementId?: string; skyscraperCampaignId?: string;
   primaryAdUrl?: string; primaryAdLink?: string; primaryAdPlacementId?: string; primaryAdCampaignId?: string;
   featureAdUrl?: string; featureAdLink?: string; featureAdPlacementId?: string; featureAdCampaignId?: string;
-  members?: { name: string; initial?: string; color?: string; img?: string; spriteSheet?: string; role?: string; position?: string; hook?: string; traits?: string[]; quote?: string; detail?: string }[];
+  members?: { name: string; initial?: string; color?: string; img?: string; role?: string; position?: string; hook?: string; traits?: string[]; quote?: string; detail?: string }[];
 };
 
 // 2026-07-27 per Sean/V: Brief removed from the profile nav entirely (moving
@@ -2303,9 +2303,6 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                               )}
                               {m.quote && <p className="mcb-quote">&quot;{m.quote}&quot;</p>}
                               {m.detail && <p className="mcb-detail">{m.detail}</p>}
-                              {m.spriteSheet && (
-                                <img src={m.spriteSheet} alt={`${m.name}, 16-bit model`} loading="lazy" style={{ width: "100%", height: "auto", imageRendering: "pixelated", borderRadius: 6, background: "#fff", marginTop: 8 }} onError={e => { e.currentTarget.style.display = "none"; }} />
-                              )}
                               <p className="mcb-tapcue">&larr; Tap to flip back</p>
                             </div>
                           </div>

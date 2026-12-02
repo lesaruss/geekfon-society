@@ -48,7 +48,6 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
   const { R, tuneTo, openLyrics, heart, openUnlock, showToast, setBaseTitle, setPageFocus } = useShell();
   const [A, setA] = useState<ArtistPageData>(initial);
   const [tab, setTab] = useState<Tab>("music");
-  const [badSprites, setBadSprites] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState(false);
   const access = useRosterAccess(A.slug);
   const supporter = access.supporter;
@@ -413,8 +412,6 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
 
   /* ---------- About ---------- */
   const spotImg = A.videoThumb || A.portrait || A.cutout;
-  // 16-bit sprite sheets: a sheet that fails to load (not made yet) drops out, and the section hides when none are left.
-  const shownSprites = (A.sprites ?? []).filter(s => !badSprites.has(s.url));
   const catalog = originals.length;
   const tabAbout = () => (
     <>
@@ -444,19 +441,6 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
         </div>
         {art ? <div className="ab-art"><img src={art} alt="" loading="lazy" /></div> : null}
       </div>
-      {shownSprites.length ? (
-        <section className="sprites" aria-label={t("artist.sprite16")}>
-          <h2 className="ab-h">{t("artist.sprite16")}</h2>
-          <div className={"spr-grid" + (shownSprites.length > 1 ? " band" : "")}>
-            {shownSprites.map(s => (
-              <figure key={s.url} className="spr">
-                <a href={s.url} target="_blank" rel="noopener"><img src={s.url} alt={s.name ? t("artist.sprite16Member", { name: s.name }) : t("artist.sprite16Caption")} loading="lazy" onError={() => setBadSprites(prev => new Set(prev).add(s.url))} /></a>
-                <figcaption>{s.name ? t("artist.sprite16Member", { name: s.name }) : t("artist.sprite16Caption")}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      ) : null}
     </>
   );
 

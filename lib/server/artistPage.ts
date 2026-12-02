@@ -21,7 +21,7 @@ import { plainDashes, type ArtistPageData, type RosterArtist, type RosterData, t
 type Profile = {
   name?: string; tagline?: string; bio?: string | string[]; shortBio?: string; quote?: string; genre?: string; location?: string;
   pills?: ({ label?: string } | string)[]; accent?: string; cutoutUrl?: string; profileUrl?: string; heroUrl?: string;
-  chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; spriteSheet?: string; members?: { name: string; img?: string; spriteSheet?: string }[];
+  chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
   news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null }[];
 };
 type ArtistRow = { slug: string; name: string | null; profile: Profile | null; updated_at?: string | null };
@@ -189,9 +189,6 @@ export async function loadArtistPage(rawSlug: string): Promise<ArtistPageData | 
     portrait,
     avatar: p.chatAvatar || portrait,
     videoThumb: p.videoThumbUrl || null,
-    sprites: (p.members ?? []).some(m => m?.spriteSheet)
-      ? (p.members ?? []).filter(m => m?.spriteSheet).map(m => ({ name: m.name || null, url: m.spriteSheet as string }))
-      : p.spriteSheet ? [{ name: null, url: p.spriteSheet }] : [],
     songs: depot.songs.map(s => ({
       id: s.id, title: s.title, durationSeconds: s.durationSeconds, coverUrl: s.coverUrl, thumbUrl: s.thumbUrl,
       isRemix: s.isRemix, single: s.access === "single", publicUrl: s.access === "single" ? s.playUrl : null,
