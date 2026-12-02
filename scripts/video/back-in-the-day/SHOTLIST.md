@@ -24,9 +24,9 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 12 | Storming through the castle | Logan running the castle wall to rescue LoLA | pixel | LOCKED (castle B) |
 | 13 | Punch-Out line | Logan loses to the blue beast | pixel | LOCKED (boxing B) |
 | 14 | Free throw line | 2-on-2 jump shot with Likkle Sis, Likkle Bro, Lex | pixel | LOCKED (basketball A) |
-| 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | TODO |
-| 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | TODO |
-| 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | TODO |
+| 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | DRAFT (job ffe9a2bf: Logan, Likkle Sis, Nilo Wave, Vuka) |
+| 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | DRAFT (job e305a3fd: Logan and Lex) |
+| 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | DRAFT (job 6e2cd7ff: with Roxanne) |
 | 18 | Chorus: DANCE BREAK | Logan's dance emote, full screen | pixel | TODO |
 | 19 | Chorus: DANCE BREAK | LoLA's dance emote | pixel | TODO |
 | 20 | Chorus: DANCE BREAK | Crew dance line (Roxanne, Riku, Likkles, Lex, Vuka, Nilo Wave) | pixel | TODO |
