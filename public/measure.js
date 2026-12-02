@@ -44,6 +44,9 @@
     var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
     if (!window._fbq) window._fbq = f;
     f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+    // Meta's own script also sends a PageView on every history change; this file sends them itself (one per allowed page), so turn
+    // Meta's off or each client-side move counts twice (found on lesaruss.com /entry/join, 2026-12-02).
+    f.disablePushState = true;
     var m = document.createElement('script'); m.async = true; m.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(m);
     fbq('init', PIXEL);
     pageView();
