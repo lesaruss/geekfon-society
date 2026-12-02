@@ -228,6 +228,12 @@ export const ARTIST_CSS = `
 .gfr .facts2 dd button{font-size:13px;font-weight:700;padding:4px 9px;border-radius:5px;background:var(--surface-3)}
 .gfr .facts2 dd button:hover{background:color-mix(in srgb, var(--ac) 30%, var(--surface-3))}
 .gfr .ab-art img{width:100%;height:auto}
+.gfr .sprites{margin:32px 0 0}
+.gfr .spr-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.gfr .spr-grid.band{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.gfr .spr{margin:0;background:var(--surface-2);border-radius:10px;padding:12px}
+.gfr .spr img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px;background:#fff}
+.gfr .spr figcaption{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
 
 /* Sheet: Unlock */
 .gfr .sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px}
