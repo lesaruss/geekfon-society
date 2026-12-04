@@ -31,9 +31,9 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | DRAFT v2 (job ffe9a2bf + jacket recolor) |
 | 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | DRAFT v2 (job e305a3fd + jacket recolor) |
 | 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | DRAFT v2 (job c9721e88: Roxanne in Downtown Rock) |
-| 18 | Chorus: DANCE BREAK | Logan's dance (the Cartridge Blow), crew cheering | pixel + house cel | DRAFT (pixel v2 46c4d28c; house rebuilding from locked singles) |
-| 19 | Chorus: DANCE BREAK | LoLA's dance (the Rainbow Roll), crew joining in | pixel + house cel | DRAFT (pixel v2 ba5119d6, Shamanic Resin covered; house rebuilding) |
-| 20 | Chorus: DANCE BREAK | Whole crew dance line, each with their own move | pixel + house cel | DRAFT (pixel v3 7345be19, Roxanne in Downtown Rock; house rebuilding) |
+| 18 | Chorus: DANCE BREAK | Logan's dance (the Cartridge Blow), crew cheering | pixel + house cel | DRAFT (pixel v2 46c4d28c; house v5 composited from locked singles) |
+| 19 | Chorus: DANCE BREAK | LoLA's dance (the Rainbow Roll), crew joining in | pixel + house cel | DRAFT (pixel v2 ba5119d6, Shamanic Resin covered; house v5 composited) |
+| 20 | Chorus: DANCE BREAK | Whole crew dance line, each with their own move | pixel + house cel | DRAFT (pixel v3 7345be19, Roxanne in Downtown Rock; house v4 composited, 15 cast) |
 | 21 | Earthworm Jim and Streets of Rage | Logan on stage, game visuals on the screens behind him | cel | TODO |
 | 22 | Sega Genesis had all the games / sleek black console wearing the crown | An ORIGINAL sleek black console with a crown motif; sprites shift to a second, edgier 16-bit look | cel + pixel v2 | TODO |
 | 23 | Golden Axe | Fantasy sword side-scroller with the crew, second-console look | pixel v2 | TODO |
@@ -60,5 +60,5 @@ After Sean locked every base look and 16-bit model in the Model Room, the shots 
 - Recolor only (no credits): 09, 12, 13, 14, 15, 16. Logan's maroon jacket panels moved to the locked purple; rope, gloves and cap untouched.
 - Select screen v2 from the locked 16-bit models only (`cut_sprite_front.py` cuts each sheet's front view, `compose_select_v2.py` builds the screen); shot 02 is that screen on the den v3 TV (`compose_tv.py`).
 - Targeted edits (job + locked ref): 01, 06, 07, 08, 10 (cover look); 17, 24, 20P (Roxanne in Downtown Rock); 18P (Likkle Sis in jeans, Logan cover look); 19P (Shamanic Resin covered).
-- House dances 18H, 19H, 20H: rebuilt from an empty set plus locked singles, at most 3 characters per generation.
+- House dances 18H, 19H, 20H: rebuilt with `compose_house.py` from empty sets (jobs a79aec9c, 30a244b4) plus singles made against the locked base looks, at most 3 characters per generation: Logan 28a16e83, LoLA 25e85003, Lex + Likkle Bro + Likkle Sis 24c2a4a5, Roxanne + Riku + Nilo Wave ca3641e3, Aoi + Ren + Momo 34ba3067, Vera + Straight + Narrow 81a808d7.
 Files: `shots/*-v2.jpg` and later; full size in storage under `artists/mr-russell/video/back-in-the-day/shots/`.
