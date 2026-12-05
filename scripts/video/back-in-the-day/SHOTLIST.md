@@ -10,6 +10,14 @@ Roster rule (Sean, 2026-12-02): Logan's content showcases the whole GeekFon rost
 
 Framing: Logan in his current form, in a retro den, plays the game; the game scenes are original 16-bit games starring Logan and the GeekFon crew. No real game characters, consoles, logos or screens (legal question 7e717f00). Lord Zorlot held back.
 
+## Direction rules (Sean; apply to every shot and every prompt)
+
+- No jumping. Characters keep their feet on the ground; no mid-air or leaping poses (Sean, 2026-12-05: "I've told you I don't like jumping").
+- Logan is clean-shaven: no beard, no stubble (Sean, 2026-12-05).
+- Keep it close. Wide shots expose the cheapness of the animation; use one wide to set the scene, then close-ups of one dancer with two cheering (Sean, 2026-12-05).
+- Every character matches their locked base look in face, hair and build, not just the outfit (Sean, 2026-12-05: Lex has to read as big even behind someone).
+- Physical actions are done right: you blow into the open bottom of a cartridge (the contacts), not on the label (Sean, 2026-12-05).
+
 Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 
 | # | Lyric | Shot | Style | Status |
@@ -19,7 +27,7 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 3 | Sega Genesis | Cursor lands on Logan Russell, flash | pixel | SEAN LIKES (v2, built from the 15 locked 16-bit models; compose_select_v2.py) |
 | 4 | Up, up, down, down... start | Button icons pop on screen; pixel Logan raps and dances on the preview platform | pixel | TODO |
 | 5 | Super Nintendo, Sega Genesis | Loading screen, Logan sprite loading in | pixel | TODO |
-| 6 | Back in the days when my dad was just a kid | Close-up: blowing on the cartridge | cel | DRAFT v3 (job cc8bade6, clean-shaven) |
+| 6 | Back in the days when my dad was just a kid | Close-up: blowing on the cartridge | cel | DRAFT v4 (job 602d8b48: blows into the open bottom, contacts toward his mouth) |
 | 7 | Then you double stack it | Cartridge pushed into an original console, a second cart stacked on top | cel | DRAFT v4 (job fd394b3f, clean-shaven) |
 | 8 | Stay up all night | 3 AM, strained red eyes, empty snack bowl, CRT glow | cel | DRAFT v4 (job 3eb5fc3e, clean-shaven) |
 | 9 | Double Dragon line | Side-scrolling street brawler, Logan and a crew member back to back | pixel | DRAFT v2 (job 89472861 + jacket recolor to the locked purple) |
@@ -31,9 +39,9 @@ Status key: LOCKED (Sean picked), DRAFT (made, not picked), TODO.
 | 15 | Multiplayer action, Ninja Turtles | Four-player co-op in a sewer, original crew team | pixel | DRAFT v2 (job ffe9a2bf + jacket recolor) |
 | 16 | Contra | Run-and-gun look without guns: crew sprinting a jungle side-scroller | pixel | DRAFT v2 (job e305a3fd + jacket recolor) |
 | 17 | Guerrilla War, nothing could hurt you | Top-down jungle level, Logan flashing invincible | pixel | DRAFT v2 (job c9721e88: Roxanne in Downtown Rock) |
-| 18 | Chorus: DANCE BREAK | Logan's dance (the Cartridge Blow), crew cheering | pixel + house cel | DRAFT (pixel v2 46c4d28c; house close-up v1 95069aee: Logan dancing, Lex and Likkle Bro cheering) |
+| 18 | Chorus: DANCE BREAK | Logan's dance (the Cartridge Blow), crew cheering | pixel + house cel | DRAFT (pixel v2 46c4d28c; house close-up v2 1c6d9167: Logan dancing, Lex bigger behind him, Likkle Bro cheering) |
 | 19 | Chorus: DANCE BREAK | LoLA's dance (the Rainbow Roll), crew joining in | pixel + house cel | DRAFT (pixel v2 ba5119d6; house close-up v1 7a2ba4bd: LoLA dancing, Roxanne and Likkle Sis cheering) |
-| 20 | Chorus: DANCE BREAK | Whole crew dance line, each with their own move | pixel + house cel | DRAFT (pixel v3 7345be19; house wide v5 36a3bed4 on Sean's favorite layout; 20b Nilo Wave jumps in 4b5df0eb; 20c Shamanic Resin cheer 0aade777) |
+| 20 | Chorus: DANCE BREAK | Whole crew dance line, each with their own move | pixel + house cel | DRAFT (pixel v3 7345be19; house wide v6 1cf24c12 on Sean's favorite layout, every off character redone to the locks; 20b Nilo Wave dances, Likkle Sis and Likkle Bro cheer a5153d73; 20c Shamanic Resin cheer 0aade777, approved) |
 | 21 | Earthworm Jim and Streets of Rage | Logan on stage, game visuals on the screens behind him | cel | TODO |
 | 22 | Sega Genesis had all the games / sleek black console wearing the crown | An ORIGINAL sleek black console with a crown motif; sprites shift to a second, edgier 16-bit look | cel + pixel v2 | TODO |
 | 23 | Golden Axe | Fantasy sword side-scroller with the crew, second-console look | pixel v2 | TODO |
