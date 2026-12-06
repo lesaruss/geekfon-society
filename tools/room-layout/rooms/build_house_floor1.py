@@ -1,0 +1,158 @@
+"""House first floor, proposed plan v1 (2026-12-06). Writes rooms/house-floor1.json.
+x east, y north, metres. Each room keeps its approved interior; rooms are placed to match
+approved connections: foyer front door west, foyer opens south into the kitchen, foyer east door
+to the studio corridor, Studio A door on its north wall, Studio C door on its west wall with the
+control room behind its south wall and the control room's own back door. Kitchen/living is the
+approved room turned 180 degrees so its opening faces the foyer. Studio B turned 180 so its door
+faces the corridor."""
+import json
+O = []; LABELS = []
+def box(name, mn, mx, color, **k):
+    d = dict(name=name, min=list(mn), max=list(mx), color=color, report=False); d.update(k); O.append(d)
+WALL = '#e8e6ea'; EXT = '#cfcbd3'; T = 0.15; TE = 0.3; H = 3.0
+def wall_x(y, x0, x1, gaps=(), t=T, color=WALL, h=H):   # wall running east-west at y
+    xs = [x0] + [v for g in gaps for v in g] + [x1]
+    for a, b in zip(xs[0::2], xs[1::2]):
+        if b > a: box('wall', [a, y - t/2, 0], [b, y + t/2, h], color, wall=True)
+def wall_y(x, y0, y1, gaps=(), t=T, color=WALL, h=H):   # wall running north-south at x
+    ys = [y0] + [v for g in gaps for v in g] + [y1]
+    for a, b in zip(ys[0::2], ys[1::2]):
+        if b > a: box('wall', [x - t/2, a, 0], [x + t/2, b, h], color, wall=True)
+def floor(name, x0, y0, x1, y1, color, label=None):
+    box(name, [x0, y0, -0.1], [x1, y1, 0], color)
+    if label: LABELS.append((label, (x0 + x1) / 2, (y0 + y1) / 2))
+def door(x0, y0, x1, y1, color='#a8642e'):
+    box('door', [x0, y0, 0], [x1, y1, 2.1], color, wall=True)
+def win(x0, y0, x1, y1):
+    box('window', [x0, y0, 0.9], [x1, y1, 2.2], '#9fd3f0', wall=True)
+
+# ---------- outdoor ----------
+box('lawn', [-4, -4.5, -0.3], [32, 23, -0.05], '#5f8f4e')
+floor('deck', 0, -3.2, 12, 0, '#9a6b45', 'DECK')
+floor('front walk', -4, 8.6, 0, 10.1, '#cfc6b8')
+box('deck rail S', [0, -3.3, 0], [12, -3.15, 1.0], '#6b4a30', wall=True)
+box('deck rail W', [-0.15, -3.3, 0], [0, 0, 1.0], '#6b4a30', wall=True)
+box('deck rail E', [12, -3.3, 0], [12.15, 0, 1.0], '#6b4a30', wall=True)
+for (px, py) in [(-2.5, -2.5), (14, -2.5), (-2.8, 4), (30, 3), (30, 18), (-2.5, 14)]:
+    box('palm', [px-0.6, py-0.6, 0], [px+0.6, py+0.6, 4], '#3f7a3a')
+
+# ---------- floors ----------
+floor('kitchen floor', 0, 0, 12, 7, '#b9773f', 'KITCHEN + LIVING')
+floor('foyer floor', 0, 7, 9, 13, '#c98d4f', 'FOYER')
+floor('corridor floor', 9, 11, 19, 13, '#c98d4f', 'HALL')
+floor('hall leg floor', 17, 7, 19, 19, '#c98d4f')
+floor('back hall floor', 19, 7, 23.5, 10.5, '#c98d4f', 'LAUNDRY + MUDROOM')
+floor('studio a floor', 9.0, 7, 15.5, 11, '#3a3346', 'STUDIO A')
+floor('booth floor', 15.5, 7.5, 17, 10.5, '#332d3f')
+floor('studio b floor', 9, 13, 15, 19, '#5c4a3e', 'STUDIO B')
+floor('confessional floor', 15, 13, 17, 16, '#8a5a3a', 'CONFESSIONAL')
+floor('bath floor', 15, 16, 17, 19, '#d9dde2', 'BATH')
+floor('studio c floor', 19, 14, 28, 21, '#f4f4f6', 'STUDIO C')
+floor('control room floor', 19, 10.5, 23.5, 14.5, '#3a3048', 'CONTROL ROOM')
+floor('garage floor', 23.5, 7, 28, 14, '#8d8d92', 'GARAGE')
+
+# ---------- exterior walls ----------
+wall_y(0, 0, 13, gaps=[(1.0, 4.5), (8.6, 10.1)], t=TE, color=EXT)      # west: living windows gap, front door gap
+win(-0.15, 1.0, 0.15, 4.5)
+box('front door', [-0.15, 8.6, 0], [0.15, 10.1, 2.3], '#7a4520', wall=True)
+wall_x(0, 0, 12, gaps=[(2, 5)], t=TE, color=EXT)                         # kitchen south: slider to deck
+box('deck slider', [2, -0.1, 0], [5, 0.1, 2.3], '#9fd3f0', wall=True)
+wall_y(12, 0, 7, gaps=[(2.6, 4.4)], t=TE, color=EXT); win(11.85, 2.6, 12.15, 4.4)   # sink window
+wall_x(7, 12, 17, t=TE, color=EXT)          # south face of studio A strip
+wall_x(7, 17, 28, gaps=[(24.2, 27.3)], t=TE, color=EXT)   # back hall + garage south (garage door)
+box('garage door', [24.2, 6.85, 0], [27.3, 7.15, 2.4], '#b8b8bd', wall=True)
+wall_y(28, 7, 21, t=TE, color=EXT)
+wall_x(21, 19, 28, t=TE, color=EXT)
+wall_x(19, 9, 19, t=TE, color=EXT)
+wall_y(9, 13, 19, t=TE, color=EXT)
+wall_x(13, 0, 9, t=TE, color=EXT)            # north of foyer is the side yard
+wall_y(19, 19, 21, t=TE, color=EXT)
+
+# ---------- foyer ----------
+wall_x(7, 0, 12, gaps=[(3.5, 6.5)])          # foyer/kitchen opening (wide)
+wall_y(9, 7, 11)                              # foyer east wall below the corridor
+box('foyer east door', [8.95, 11.15, 0], [9.05, 12.85, 2.1], '#a8642e', wall=True)   # door frame stub
+for i in range(11):
+    x = 1.6 + i * 0.55
+    box('stair tread', [x, 12.0, 0], [x + 0.5, 12.95, 0.18 * (i + 1)], '#c07a3e')
+box('stair glass', [1.6, 11.9, 0], [7.7, 11.97, 2.6], '#bfe3f2', wall=True)
+box('coat hooks', [0.15, 7.5, 1.4], [0.3, 8.4, 1.9], '#5c3a22')
+for k, c in enumerate(['#5a6b3a', '#b07a45', '#2f2f36']):
+    box('jacket', [0.15, 7.55 + k * 0.28, 0.9], [0.45, 7.8 + k * 0.28, 1.8], c)
+
+# ---------- kitchen + living (approved room turned 180 deg) ----------
+box('counter E', [11.3, 0.4, 0], [11.85, 6.4, 0.95], '#a8683a'); box('counter E top', [11.3, 0.4, 0.95], [11.85, 6.4, 1.0], '#f2efe8')
+box('sink', [11.4, 3.1, 1.0], [11.75, 3.9, 1.02], '#9aa3ad')
+box('counter S', [7.0, 0.15, 0], [11.85, 0.7, 0.95], '#a8683a'); box('counter S top', [7.0, 0.15, 0.95], [11.85, 0.7, 1.0], '#f2efe8')
+box('stove', [8.9, 0.15, 0], [9.8, 0.75, 1.0], '#c9ccd2')
+box('island', [7.4, 2.8, 0], [9.9, 4.2, 0.95], '#d7b07a', label='island')
+for sx in (8.0, 9.2): box('stool', [sx - 0.22, 4.5, 0], [sx + 0.22, 4.94, 0.7], '#7a4a2a')
+box('rug', [0.8, 0.8, 0], [5.2, 5.2, 0.02], '#d9c9a8')
+box('sectional long', [1.2, 1.2, 0], [2.1, 5.0, 0.8], '#c99a5e')
+box('sectional short', [2.1, 1.2, 0], [4.6, 2.1, 0.8], '#c99a5e')
+box('tv', [0.16, 2.0, 1.0], [0.3, 4.0, 1.7], '#1d1d22')
+box('lamp 1', [0.9, 5.3, 0], [1.3, 5.7, 1.6], '#f3e2b0'); box('lamp 2', [4.8, 0.6, 0], [5.2, 1.0, 1.6], '#f3e2b0')
+box('easel', [0.5, 0.4, 0], [1.2, 0.6, 1.7], '#f8f8f8')
+
+# ---------- corridor walls ----------
+wall_x(11, 9, 19, gaps=[(12.4, 13.6), (17, 19)])     # corridor south (Studio A door at 12.4-13.6)
+wall_x(13, 9, 17, gaps=[(11.4, 12.6)])               # corridor north (Studio B door)
+wall_y(17, 7, 11)                                     # booth / back hall divider
+wall_y(17, 13, 19, gaps=[(14.0, 14.9), (17.1, 18.0)]) # confessional + bath doors onto the hall leg
+wall_x(16, 15, 17)
+wall_y(15, 13, 19)
+wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 14.5, 15.0); wall_y(19, 16.1, 19)   # Studio C door 15.0-16.1
+
+# ---------- Studio A (door north, console west, booth east, bench south) ----------
+wall_y(15.5, 7, 11, gaps=[(8.0, 10.0)]); win(15.45, 8.0, 15.55, 10.0)
+wall_x(7.5, 15.5, 17); wall_x(10.5, 15.5, 17)
+box('studio a door', [12.4, 10.9, 0], [13.6, 11.0, 2.1], '#4a3a52', wall=True)
+box('red light', [12.85, 10.85, 2.2], [13.15, 11.0, 2.4], '#ff3344')
+box('console A', [9.65, 7.9, 0], [10.6, 10.1, 0.95], '#3c3f4a', label='console')
+box('console A top', [9.7, 8.0, 0.95], [10.55, 10.0, 1.0], '#2fb7a8')
+box('chair A', [10.9, 8.75, 0], [11.4, 9.25, 0.95], '#18181c')
+box('bench A', [11.0, 7.15, 0], [14.5, 7.7, 0.75], '#b07a50')
+box('mic', [16.1, 8.8, 0], [16.4, 9.1, 1.6], '#111114'); 
+for i in range(5): box('frame', [11.2 + i * 0.65, 7.1, 1.5], [11.7 + i * 0.65, 7.18, 1.9], '#e8d3a8', wall=True)
+
+# ---------- Studio B (turned 180: door + window south onto the corridor) ----------
+box('studio b door', [11.4, 13.0, 0], [12.6, 13.1, 2.1], '#4a3a52', wall=True)
+box('producer desk', [14.0, 14.2, 0], [14.8, 16.8, 0.8], '#6a4a35')
+box('sofa B', [9.2, 14.0, 0], [10.1, 16.6, 0.8], '#6d5f8a')
+box('writing desk', [10.8, 18.1, 0], [13.2, 18.8, 0.8], '#7a5a40')
+box('armchair', [9.3, 17.6, 0], [10.2, 18.6, 0.8], '#8a6f9a')
+
+# ---------- confessional, bath ----------
+box('backdrop', [15.08, 13.2, 0], [15.2, 15.8, 2.4], '#f08a2c')
+box('cream sofa', [15.25, 13.8, 0], [16.0, 15.2, 0.75], '#efe2c8')
+box('conf camera', [16.4, 14.3, 0], [16.7, 14.6, 1.4], '#151518')
+box('tub', [15.1, 18.1, 0], [16.9, 18.9, 0.55], '#ffffff'); box('vanity', [15.1, 16.1, 0], [16.0, 16.6, 0.85], '#cfd5db')
+box('toilet', [16.3, 16.1, 0], [16.8, 16.8, 0.45], '#ffffff')
+
+# ---------- Studio C + control room (from the locked studio-c layout, offset 19,14) ----------
+SC = json.load(open('rooms/studio-c.json'))
+skip = ('hallway floor', 'hallway wall', 'studio floor', 'control room floor', 'west wall a', 'west wall b',
+        'west wall lintel', 'cyc north', 'black acoustic wall east', 'control room ceiling', 'ceiling grid')
+for o in SC['objects']:
+    if o['name'] in skip or o['name'].startswith('light'): continue
+    d = dict(o); d['min'] = [o['min'][0] + 19, o['min'][1] + 14, o['min'][2]]; d['max'] = [o['max'][0] + 19, o['max'][1] + 14, o['max'][2]]
+    d['report'] = False; O.append(d)
+wall_y(28 - 0.4, 14, 16.5, t=0.1, color='#26232b')   # black acoustic on east wall south part
+box('cyc N', [19, 20.85, 0], [28, 20.9, H], '#ffffff', wall=True)
+
+# ---------- back hall, garage ----------
+wall_x(10.5, 17, 19)
+wall_y(23.5, 7, 14, gaps=[(8.6, 9.6)])     # garage door into back hall
+# laundry / mudroom (Sean 2026-12-06: where do they do laundry)
+box('washer', [19.2, 7.2, 0], [19.9, 7.9, 0.9], '#f4f5f7'); box('washer door', [19.35, 7.35, 0.9], [19.75, 7.75, 0.92], '#9fb8d0')
+box('dryer', [20.0, 7.2, 0], [20.7, 7.9, 0.9], '#f4f5f7'); box('dryer door', [20.15, 7.35, 0.9], [20.55, 7.75, 0.92], '#9fb8d0')
+box('folding counter', [20.8, 7.2, 0], [22.5, 7.85, 0.9], '#d9c9a8')
+box('utility sink', [22.6, 7.2, 0], [23.3, 7.85, 0.9], '#cfd5db'); box('sink basin', [22.7, 7.3, 0.9], [23.2, 7.75, 0.91], '#8f9aa5')
+box('laundry baskets', [19.3, 9.6, 0], [20.0, 10.2, 0.55], '#c99a5e')
+box('car', [24.3, 8.0, 0], [27.2, 12.6, 1.4], '#3b5a8a')
+wall_x(14, 23.5, 28)
+
+cams = [{"name": "floor1_overhead", "type": "ortho_top", "bounds": [-4, -4.5, 32, 23], "cut_height": 1.15, "size": [2000, 1528]}]
+json.dump({"room": "house-floor1", "version": 1, "background": "#5f8f4e", "objects": O, "labels": LABELS, "cameras": cams},
+          open('rooms/house-floor1.json', 'w'), indent=1)
+print(len(O), 'boxes')
