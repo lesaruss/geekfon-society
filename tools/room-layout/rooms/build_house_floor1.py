@@ -118,7 +118,7 @@ wall_y(17, 7, 11)                                     # booth / back hall divide
 wall_y(17, 13, 19, gaps=[(14.0, 14.9), (17.1, 18.0)]) # confessional + bath doors onto the hall leg
 wall_x(16, 15, 17)
 wall_y(15, 13, 19)
-wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 14.5, 17.0); wall_y(19, 18.1, 19)
+wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 10.5, 14.5, gaps=[(11.5, 12.5)]); wall_y(19, 14.5, 17.0); wall_y(19, 18.1, 19)
 box('studio c door', [18.95, 17.0, 0], [19.05, 18.1, 2.1], '#a8642e', wall=True)
 box('bath door', [16.95, 17.1, 0], [17.05, 18.0, 2.1], '#a8642e', wall=True)
 box('confessional door', [16.95, 14.0, 0], [17.05, 14.9, 2.1], '#a8642e', wall=True)   # Studio C door 15.0-16.1

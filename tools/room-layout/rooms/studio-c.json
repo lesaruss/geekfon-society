@@ -1,6 +1,6 @@
 {
  "room": "studio-c",
- "version": 3,
+ "version": 4,
  "style": {
   "room_name": "Studio C, the white room",
   "materials": "Studio: bright clean white light, white floor, black ceiling lighting grid with white panel lights. Control room interior: dim purple light with teal screen glow.",
@@ -148,11 +148,44 @@
    ],
    "max": [
     0,
+    -2.5,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall a2",
+   "min": [
+    -0.15,
+    -1.5,
+    0
+   ],
+   "max": [
+    0,
     1.0,
     3.5
    ],
    "color": "#e6e6ea",
    "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall cr lintel",
+   "min": [
+    -0.15,
+    -2.5,
+    2.1
+   ],
+   "max": [
+    0,
+    -1.5,
+    3.5
+   ],
+   "color": "#e6e6ea",
    "report": false,
    "wall": true
   },
@@ -378,39 +411,7 @@
     0
    ],
    "max": [
-    3.2,
-    -3.5,
-    2.75
-   ],
-   "color": "#5a4c6a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "control room back wall b",
-   "min": [
-    4.1,
-    -3.65,
-    0
-   ],
-   "max": [
     4.5,
-    -3.5,
-    2.75
-   ],
-   "color": "#5a4c6a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "control room back lintel",
-   "min": [
-    3.2,
-    -3.65,
-    2.1
-   ],
-   "max": [
-    4.1,
     -3.5,
     2.75
    ],
@@ -421,25 +422,41 @@
   {
    "name": "control room door",
    "min": [
-    3.2,
-    -3.6,
+    -0.16999999999999998,
+    -2.5,
     0
    ],
    "max": [
-    4.1,
-    -3.54,
+    0.03,
+    -1.5,
     2.1
    ],
    "color": "#8a5530",
-   "label": "CR BACK DOOR",
+   "label": "CR DOOR",
    "wall": true,
-   "desc": "the control room's own wooden door in its back wall, closed"
+   "desc": "the control room's own wooden door in its left side wall, opening onto the hallway, closed"
   },
   {
    "name": "control room west lining",
    "min": [
     0,
     -3.5,
+    0
+   ],
+   "max": [
+    0.04,
+    -2.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room west lining 2",
+   "min": [
+    0,
+    -1.5,
     0
    ],
    "max": [

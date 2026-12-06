@@ -1858,6 +1858,38 @@
    "name": "wall",
    "min": [
     18.925,
+    10.5,
+    0
+   ],
+   "max": [
+    19.075,
+    11.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    12.5,
+    0
+   ],
+   "max": [
+    19.075,
+    14.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
     14.5,
     0
    ],
@@ -2713,6 +2745,39 @@
    "report": false
   },
   {
+   "name": "west wall a2",
+   "min": [
+    18.85,
+    12.5,
+    0
+   ],
+   "max": [
+    19,
+    15.0,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall cr lintel",
+   "min": [
+    18.85,
+    11.5,
+    2.1
+   ],
+   "max": [
+    19,
+    12.5,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
    "name": "control room front L",
    "min": [
     19,
@@ -2822,39 +2887,7 @@
     0
    ],
    "max": [
-    22.2,
-    10.5,
-    2.75
-   ],
-   "color": "#5a4c6a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "control room back wall b",
-   "min": [
-    23.1,
-    10.35,
-    0
-   ],
-   "max": [
     23.5,
-    10.5,
-    2.75
-   ],
-   "color": "#5a4c6a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "control room back lintel",
-   "min": [
-    22.2,
-    10.35,
-    2.1
-   ],
-   "max": [
-    23.1,
     10.5,
     2.75
    ],
@@ -2865,19 +2898,19 @@
   {
    "name": "control room door",
    "min": [
-    22.2,
-    10.4,
+    18.83,
+    11.5,
     0
    ],
    "max": [
-    23.1,
-    10.46,
+    19.03,
+    12.5,
     2.1
    ],
    "color": "#8a5530",
-   "label": "CR BACK DOOR",
+   "label": "CR DOOR",
    "wall": true,
-   "desc": "the control room's own wooden door in its back wall, closed",
+   "desc": "the control room's own wooden door in its left side wall, opening onto the hallway, closed",
    "report": false
   },
   {
@@ -2885,6 +2918,22 @@
    "min": [
     19,
     10.5,
+    0
+   ],
+   "max": [
+    19.04,
+    11.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room west lining 2",
+   "min": [
+    19,
+    12.5,
     0
    ],
    "max": [

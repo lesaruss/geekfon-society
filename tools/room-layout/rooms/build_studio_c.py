@@ -20,7 +20,9 @@ box('black acoustic wall east', [9,0,0], [9+T,2.5,H], '#26232b', label='black ac
 box('south wall', [4.5,-T,0], [9+T,0,H], '#d9d9de', report=False, **W_)
 box('black acoustic panels', [4.6,0,0], [9,0.08,2.7], '#2b2830', label='black acoustic panels', **W_)
 # west wall with studio door opening y 1.0..2.1
-box('west wall a', [-T,-3.5,0], [0,1.0,H], '#e6e6ea', label='west wall', report=False, **W_)
+box('west wall a', [-T,-3.5,0], [0,-2.5,H], '#e6e6ea', label='west wall', report=False, **W_)
+box('west wall a2', [-T,-1.5,0], [0,1.0,H], '#e6e6ea', label='west wall', report=False, **W_)
+box('west wall cr lintel', [-T,-2.5,2.1], [0,-1.5,H], '#e6e6ea', report=False, **W_)
 box('west wall b', [-T,2.1,0], [0,7,H], '#e6e6ea', label='west wall', report=False, **W_)
 box('west wall lintel', [-T,1.0,2.2], [0,2.1,H], '#e6e6ea', report=False, **W_)
 box('studio door frame L', [-T-0.02,0.94,0], [0.03,1.0,2.25], '#9a5a2a', report=False, **W_)
@@ -35,11 +37,11 @@ box('control room front sill', [0.6,0.35,0], [3.9,0.5,0.9], '#f4f4f6', report=Fa
 box('control room front head', [0.6,0.35,2.2], [3.9,0.5,2.75], '#f4f4f6', report=False, **W_)
 box('control window frame', [0.55,0.47,0.85], [3.95,0.53,0.9], '#2a2a30', label='WINDOW', **W_)
 box('control room east wall', [4.35,-3.5,0], [4.5,0.35,2.75], '#f4f4f6', report=False, **W_)
-box('control room back wall a', [0,-3.65,0], [3.2,-3.5,2.75], '#5a4c6a', report=False, **W_)
-box('control room back wall b', [4.1,-3.65,0], [4.5,-3.5,2.75], '#5a4c6a', report=False, **W_)
-box('control room back lintel', [3.2,-3.65,2.1], [4.1,-3.5,2.75], '#5a4c6a', report=False, **W_)
-box('control room door', [3.2,-3.6,0], [4.1,-3.54,2.1], '#8a5530', label='CR BACK DOOR', **W_)
-box('control room west lining', [0,-3.5,0], [0.04,0.35,2.75], '#5a4c6a', report=False, **W_)
+box('control room back wall a', [0,-3.65,0], [4.5,-3.5,2.75], '#5a4c6a', report=False, **W_)
+# control room door moved to its west wall, onto the hall (Sean 2026-12-06: no door through the laundry)
+box('control room door', [-T-0.02,-2.5,0], [0.03,-1.5,2.1], '#8a5530', label='CR DOOR', **W_)
+box('control room west lining', [0,-3.5,0], [0.04,-2.5,2.75], '#5a4c6a', report=False, **W_)
+box('control room west lining 2', [0,-1.5,0], [0.04,0.35,2.75], '#5a4c6a', report=False, **W_)
 box('control room ceiling', [0,-3.65,2.75], [4.5,0.5,2.9], '#f4f4f6', ceiling=True, report=False)
 # control room contents
 box('console', [1.25,-0.45,0], [3.25,0.2,0.85], '#3c3f4a', label='CONSOLE')
@@ -72,7 +74,7 @@ DESC = {
  'CONSOLE': 'ONE mixing console centered right behind the window, facing the window, glowing teal faders and one screen, a monitor speaker at each end',
  'chair': 'an office chair behind the console',
  '3-SEAT COUCH': 'a three-seat sofa against the control room back wall, facing the window',
- 'CR BACK DOOR': 'the control room\'s own wooden door in its back wall, closed',
+ 'CR DOOR': 'the control room\'s own wooden door in its left side wall, opening onto the hallway, closed',
  'tripod camera': 'a camera on a tripod',
 }
 for o in O:
@@ -84,4 +86,4 @@ cams = [
  {"name":"west","type":"persp","pos":[8.0,4.4,1.6],"look":[0,1.6,1.35],"fov":72},
  {"name":"east","type":"persp","pos":[1.2,4.2,1.6],"look":[9,3.6,1.4],"fov":72},
 ]
-json.dump({"room":"studio-c","version":3,"style":{"room_name":"Studio C, the white room","materials":"Studio: bright clean white light, white floor, black ceiling lighting grid with white panel lights. Control room interior: dim purple light with teal screen glow.","look":"hard-cel anime comic illustration, thick uniform black outlines, flat color fills, crisp two-tone shadows."},"background":"#2a2630","objects":O,"cameras":cams}, open('rooms/studio-c.json','w'), indent=1)
+json.dump({"room":"studio-c","version":4,"style":{"room_name":"Studio C, the white room","materials":"Studio: bright clean white light, white floor, black ceiling lighting grid with white panel lights. Control room interior: dim purple light with teal screen glow.","look":"hard-cel anime comic illustration, thick uniform black outlines, flat color fills, crisp two-tone shadows."},"background":"#2a2630","objects":O,"cameras":cams}, open('rooms/studio-c.json','w'), indent=1)
