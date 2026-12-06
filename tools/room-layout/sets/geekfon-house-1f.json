@@ -120,25 +120,15 @@
           11,
           17,
           13
-        ],
-        [
-          17,
-          7,
-          19,
-          19
         ]
       ],
       "links": [
         "foyer",
         "studio-a",
         "studio-b",
-        "confessional",
-        "bath",
-        "control-room",
-        "studio-c",
-        "laundry"
+        "back-hall"
       ],
-      "blurb": "Runs east from the foyer, then a north-south leg that reaches every studio, the confessional, the bath and the laundry."
+      "blurb": "Runs east from the foyer past Studio A and Studio B to the back hall."
     },
     {
       "key": "studio-a",
@@ -213,6 +203,27 @@
       "blurb": "Corner vocal booth with a window to the producer desk."
     },
     {
+      "key": "back-hall",
+      "name": "Back hall",
+      "rects": [
+        [
+          17,
+          7,
+          19,
+          19
+        ]
+      ],
+      "links": [
+        "hall",
+        "confessional",
+        "bath",
+        "control-room",
+        "studio-c",
+        "laundry"
+      ],
+      "blurb": "The north-south leg at the end of the hall: the confessional, the bath, the control room door facing the stairs, the white room door and the laundry."
+    },
+    {
       "key": "confessional",
       "name": "Confessional",
       "rects": [
@@ -224,7 +235,7 @@
         ]
       ],
       "links": [
-        "hall"
+        "back-hall"
       ],
       "blurb": "One chair, one camera, the amber backdrop. Where everyone tells the truth."
     },
@@ -240,7 +251,7 @@
         ]
       ],
       "links": [
-        "hall"
+        "back-hall"
       ],
       "facings": [
         "north",
@@ -260,7 +271,7 @@
         ]
       ],
       "links": [
-        "hall"
+        "back-hall"
       ],
       "blurb": "Console, monitors, chairs and a small sofa behind the wide window into the white room. Its own door at the end of the hall, facing the stairs."
     },
@@ -276,7 +287,7 @@
         ]
       ],
       "links": [
-        "hall"
+        "back-hall"
       ],
       "blurb": "The big studio. Seamless white cyc, lighting grid, camera. Performances, showcases, interviews."
     },
@@ -292,7 +303,7 @@
         ]
       ],
       "links": [
-        "hall",
+        "back-hall",
         "guest-room"
       ],
       "blurb": "Washer, dryer and folding counter off the back hall. No door to the control room."
@@ -346,6 +357,7 @@
     "booth-a",
     "studio-b",
     "booth-b",
+    "back-hall",
     "confessional",
     "bath",
     "control-room",
@@ -620,6 +632,20 @@
       "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-west.png",
       "status": "legacy",
       "label": "Episode 1 foyer west: stair glass (look reference)"
+    }
+  ],
+  "actions": [
+    {
+      "room": "foyer",
+      "kind": "stairs",
+      "label": "Upstairs",
+      "at": [
+        7.0,
+        12.45,
+        2.3
+      ],
+      "to": null,
+      "note": "Floor 2 is next to lay out"
     }
   ]
 }
