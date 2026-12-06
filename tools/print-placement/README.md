@@ -35,3 +35,5 @@ carries shirt shading and folds through the ink (multiply against the shirt's ba
 ## Locked specs
 - Roxanne Face Tee on LoLA pink tee: width_frac 0.75, top_frac 0.068
   (print file: geekfon-media/humble-cabbage/print/roxanne-face-line-cream-v1.png)
+- Roxanne Face Tee black on Logan (Mr. Russell): width_frac 0.55, top_frac 0.15, garment black
+  (print file: geekfon-media/artists/geekfon-society/merch/prints/roxanne-face-front-v2c.png, matches garment card v4)
