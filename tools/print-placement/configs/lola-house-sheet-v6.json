@@ -1,0 +1,6 @@
+{"sheet":"../lola-house-sheet-v4.png","print":"roxanne-face-line-cream-v1.png","out":"../lola-house-sheet-v6.png",
+ "spec":{"width_frac":0.75,"top_frac":0.068,"garment":"pink"},
+ "views":[
+  {"name":"front","origin":[206,584],"neck_cf":[397,232],"waist_cf":[395,700],"edge_y":550,"edge_l_x":209,"edge_r_x":589},
+  {"name":"three-quarter","origin":[1135,584],"neck_cf":[425,228],"waist_cf":[500,700],"edge_y":550,"edge_l_x":229,"edge_r_x":614}
+ ]}
