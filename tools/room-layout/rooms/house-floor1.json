@@ -1,6 +1,6 @@
 {
  "room": "house-floor1",
- "version": 1,
+ "version": 2,
  "background": "#5f8f4e",
  "objects": [
   {
@@ -175,12 +175,12 @@
    "name": "palm",
    "min": [
     -3.1,
-    13.4,
+    20.9,
     0
    ],
    "max": [
     -1.9,
-    14.6,
+    22.1,
     4
    ],
    "color": "#3f7a3a",
@@ -369,8 +369,53 @@
   {
    "name": "garage floor",
    "min": [
+    1,
+    13,
+    -0.1
+   ],
+   "max": [
+    9,
+    19.5,
+    0
+   ],
+   "color": "#8d8d92",
+   "report": false
+  },
+  {
+   "name": "driveway",
+   "min": [
+    -4,
+    13.3,
+    -0.1
+   ],
+   "max": [
+    1,
+    19.2,
+    0
+   ],
+   "color": "#bdb6aa",
+   "report": false
+  },
+  {
+   "name": "guest floor",
+   "min": [
     23.5,
     7,
+    -0.1
+   ],
+   "max": [
+    28,
+    12,
+    0
+   ],
+   "color": "#c9a27a",
+   "report": false
+  },
+  {
+   "name": "guest bath floor",
+   "min": [
+    23.5,
+    12,
     -0.1
    ],
    "max": [
@@ -378,7 +423,7 @@
     14,
     0
    ],
-   "color": "#8d8d92",
+   "color": "#d9dde2",
    "report": false
   },
   {
@@ -581,7 +626,7 @@
     0
    ],
    "max": [
-    24.2,
+    26.6,
     7.15,
     3.0
    ],
@@ -592,7 +637,7 @@
   {
    "name": "wall",
    "min": [
-    27.3,
+    27.6,
     6.85,
     0
    ],
@@ -606,20 +651,35 @@
    "wall": true
   },
   {
-   "name": "garage door",
+   "name": "guest back door",
    "min": [
-    24.2,
-    6.85,
+    26.6,
+    6.88,
     0
    ],
    "max": [
-    27.3,
-    7.15,
-    2.4
+    27.6,
+    7.12,
+    2.1
    ],
-   "color": "#b8b8bd",
+   "color": "#8a5530",
    "report": false,
    "wall": true
+  },
+  {
+   "name": "guest stoop",
+   "min": [
+    26.3,
+    5.6,
+    -0.1
+   ],
+   "max": [
+    27.9,
+    7,
+    0
+   ],
+   "color": "#cfc6b8",
+   "report": false
   },
   {
    "name": "wall",
@@ -689,17 +749,236 @@
    "name": "wall",
    "min": [
     0,
-    12.85,
+    12.925,
+    0
+   ],
+   "max": [
+    1.4,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    2.4,
+    12.925,
     0
    ],
    "max": [
     9,
-    13.15,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage entry door",
+   "min": [
+    1.4,
+    12.95,
+    0
+   ],
+   "max": [
+    2.4,
+    13.05,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    13,
+    0
+   ],
+   "max": [
+    1.15,
+    13.6,
     3.0
    ],
    "color": "#cfcbd3",
    "report": false,
    "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    16.0,
+    0
+   ],
+   "max": [
+    1.15,
+    16.6,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    19.0,
+    0
+   ],
+   "max": [
+    1.15,
+    19.5,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage door",
+   "min": [
+    0.85,
+    13.6,
+    0
+   ],
+   "max": [
+    1.15,
+    16.0,
+    2.4
+   ],
+   "color": "#b8b8bd",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage door",
+   "min": [
+    0.85,
+    16.6,
+    0
+   ],
+   "max": [
+    1.15,
+    19.0,
+    2.4
+   ],
+   "color": "#b8b8bd",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    1,
+    19.35,
+    0
+   ],
+   "max": [
+    9,
+    19.65,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    8.85,
+    19,
+    0
+   ],
+   "max": [
+    9.15,
+    19.5,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "car",
+   "min": [
+    2.4,
+    13.95,
+    0
+   ],
+   "max": [
+    7.1,
+    15.799999999999999,
+    1.45
+   ],
+   "color": "#8a2f3a",
+   "report": false
+  },
+  {
+   "name": "car roof",
+   "min": [
+    3.8,
+    14.149999999999999,
+    1.45
+   ],
+   "max": [
+    5.9,
+    15.6,
+    1.5
+   ],
+   "color": "#2a2e36",
+   "report": false
+  },
+  {
+   "name": "car",
+   "min": [
+    2.4,
+    16.95,
+    0
+   ],
+   "max": [
+    7.1,
+    18.8,
+    1.45
+   ],
+   "color": "#e8e4dc",
+   "report": false
+  },
+  {
+   "name": "car roof",
+   "min": [
+    3.8,
+    17.15,
+    1.45
+   ],
+   "max": [
+    5.9,
+    18.599999999999998,
+    1.5
+   ],
+   "color": "#2a2e36",
+   "report": false
+  },
+  {
+   "name": "garage shelves",
+   "min": [
+    8.3,
+    13.4,
+    0
+   ],
+   "max": [
+    8.85,
+    19.1,
+    2.0
+   ],
+   "color": "#7a6a58",
+   "report": false
   },
   {
    "name": "wall",
@@ -784,13 +1063,13 @@
   {
    "name": "stair tread",
    "min": [
-    1.6,
-    12.0,
-    0
+    3.0,
+    11.95,
+    0.13
    ],
    "max": [
-    2.1,
-    12.95,
+    3.26,
+    12.93,
     0.18
    ],
    "color": "#c07a3e",
@@ -799,13 +1078,13 @@
   {
    "name": "stair tread",
    "min": [
-    2.1500000000000004,
-    12.0,
-    0
+    3.3,
+    11.95,
+    0.31
    ],
    "max": [
-    2.6500000000000004,
-    12.95,
+    3.5599999999999996,
+    12.93,
     0.36
    ],
    "color": "#c07a3e",
@@ -814,13 +1093,13 @@
   {
    "name": "stair tread",
    "min": [
-    2.7,
-    12.0,
-    0
+    3.6,
+    11.95,
+    0.49000000000000005
    ],
    "max": [
-    3.2,
-    12.95,
+    3.8600000000000003,
+    12.93,
     0.54
    ],
    "color": "#c07a3e",
@@ -829,13 +1108,13 @@
   {
    "name": "stair tread",
    "min": [
-    3.25,
-    12.0,
-    0
+    3.9,
+    11.95,
+    0.6699999999999999
    ],
    "max": [
-    3.75,
-    12.95,
+    4.16,
+    12.93,
     0.72
    ],
    "color": "#c07a3e",
@@ -844,13 +1123,13 @@
   {
    "name": "stair tread",
    "min": [
-    3.8000000000000003,
-    12.0,
-    0
+    4.2,
+    11.95,
+    0.8499999999999999
    ],
    "max": [
-    4.300000000000001,
-    12.95,
+    4.46,
+    12.93,
     0.8999999999999999
    ],
    "color": "#c07a3e",
@@ -859,13 +1138,13 @@
   {
    "name": "stair tread",
    "min": [
-    4.35,
-    12.0,
-    0
+    4.5,
+    11.95,
+    1.03
    ],
    "max": [
-    4.85,
-    12.95,
+    4.76,
+    12.93,
     1.08
    ],
    "color": "#c07a3e",
@@ -874,13 +1153,13 @@
   {
    "name": "stair tread",
    "min": [
-    4.9,
-    12.0,
-    0
+    4.8,
+    11.95,
+    1.21
    ],
    "max": [
-    5.4,
-    12.95,
+    5.06,
+    12.93,
     1.26
    ],
    "color": "#c07a3e",
@@ -889,13 +1168,13 @@
   {
    "name": "stair tread",
    "min": [
-    5.450000000000001,
-    12.0,
-    0
+    5.1,
+    11.95,
+    1.39
    ],
    "max": [
-    5.950000000000001,
-    12.95,
+    5.359999999999999,
+    12.93,
     1.44
    ],
    "color": "#c07a3e",
@@ -904,13 +1183,13 @@
   {
    "name": "stair tread",
    "min": [
-    6.0,
-    12.0,
-    0
+    5.4,
+    11.95,
+    1.5699999999999998
    ],
    "max": [
-    6.5,
-    12.95,
+    5.66,
+    12.93,
     1.6199999999999999
    ],
    "color": "#c07a3e",
@@ -919,13 +1198,13 @@
   {
    "name": "stair tread",
    "min": [
-    6.550000000000001,
-    12.0,
-    0
+    5.699999999999999,
+    11.95,
+    1.7499999999999998
    ],
    "max": [
-    7.050000000000001,
-    12.95,
+    5.959999999999999,
+    12.93,
     1.7999999999999998
    ],
    "color": "#c07a3e",
@@ -934,33 +1213,138 @@
   {
    "name": "stair tread",
    "min": [
-    7.1,
-    12.0,
-    0
+    6.0,
+    11.95,
+    1.93
    ],
    "max": [
-    7.6,
-    12.95,
+    6.26,
+    12.93,
     1.98
    ],
    "color": "#c07a3e",
    "report": false
   },
   {
-   "name": "stair glass",
+   "name": "stair tread",
    "min": [
-    1.6,
-    11.9,
+    6.3,
+    11.95,
+    2.1100000000000003
+   ],
+   "max": [
+    6.56,
+    12.93,
+    2.16
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.6,
+    11.95,
+    2.29
+   ],
+   "max": [
+    6.859999999999999,
+    12.93,
+    2.34
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.9,
+    11.95,
+    2.47
+   ],
+   "max": [
+    7.16,
+    12.93,
+    2.52
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    7.2,
+    11.95,
+    2.65
+   ],
+   "max": [
+    7.46,
+    12.93,
+    2.6999999999999997
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair landing",
+   "min": [
+    7.5,
+    11.0,
+    2.75
+   ],
+   "max": [
+    8.93,
+    12.93,
+    2.85
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "closet under landing",
+   "min": [
+    7.55,
+    11.05,
     0
    ],
    "max": [
-    7.7,
-    11.97,
-    2.6
+    8.9,
+    11.85,
+    2.7
+   ],
+   "color": "#f2f0f4",
+   "report": false
+  },
+  {
+   "name": "stair glass",
+   "min": [
+    3.0,
+    11.88,
+    0
+   ],
+   "max": [
+    7.5,
+    11.94,
+    1.1
    ],
    "color": "#bfe3f2",
    "report": false,
    "wall": true
+  },
+  {
+   "name": "stair handrail",
+   "min": [
+    3.0,
+    11.86,
+    1.1
+   ],
+   "max": [
+    7.5,
+    11.96,
+    1.16
+   ],
+   "color": "#8a5530",
+   "report": false
   },
   {
    "name": "coat hooks",
@@ -2485,22 +2869,6 @@
    ],
    "max": [
     23.575,
-    8.6,
-    3.0
-   ],
-   "color": "#e8e6ea",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "wall",
-   "min": [
-    23.425,
-    9.6,
-    0
-   ],
-   "max": [
-    23.575,
     14,
     3.0
    ],
@@ -2629,21 +2997,6 @@
    "report": false
   },
   {
-   "name": "car",
-   "min": [
-    24.3,
-    8.0,
-    0
-   ],
-   "max": [
-    27.2,
-    12.6,
-    1.4
-   ],
-   "color": "#3b5a8a",
-   "report": false
-  },
-  {
    "name": "wall",
    "min": [
     23.5,
@@ -2658,6 +3011,204 @@
    "color": "#e8e6ea",
    "report": false,
    "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.5,
+    11.925,
+    0
+   ],
+   "max": [
+    24.0,
+    12.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    24.8,
+    11.925,
+    0
+   ],
+   "max": [
+    28,
+    12.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest bed",
+   "min": [
+    25.8,
+    8.9,
+    0
+   ],
+   "max": [
+    27.85,
+    10.6,
+    0.55
+   ],
+   "color": "#efe6d8",
+   "report": false
+  },
+  {
+   "name": "guest blanket",
+   "min": [
+    25.8,
+    8.9,
+    0.55
+   ],
+   "max": [
+    27.0,
+    10.6,
+    0.6
+   ],
+   "color": "#6d8fb0",
+   "report": false
+  },
+  {
+   "name": "pillows",
+   "min": [
+    27.35,
+    9.05,
+    0.55
+   ],
+   "max": [
+    27.8,
+    10.45,
+    0.68
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "nightstand",
+   "min": [
+    27.3,
+    8.35,
+    0
+   ],
+   "max": [
+    27.85,
+    8.8,
+    0.55
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "nightstand",
+   "min": [
+    27.3,
+    10.7,
+    0
+   ],
+   "max": [
+    27.85,
+    11.15,
+    0.55
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "dresser",
+   "min": [
+    23.6,
+    8.4,
+    0
+   ],
+   "max": [
+    24.15,
+    10.0,
+    0.9
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "guest rug",
+   "min": [
+    24.6,
+    8.4,
+    0
+   ],
+   "max": [
+    25.7,
+    11.2,
+    0.01
+   ],
+   "color": "#d9c9a8",
+   "report": false
+  },
+  {
+   "name": "shower",
+   "min": [
+    26.6,
+    12.1,
+    0
+   ],
+   "max": [
+    27.85,
+    13.85,
+    0.1
+   ],
+   "color": "#bcd6e6",
+   "report": false
+  },
+  {
+   "name": "shower glass",
+   "min": [
+    26.55,
+    12.1,
+    0
+   ],
+   "max": [
+    26.6,
+    13.85,
+    2.0
+   ],
+   "color": "#bfe3f2",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest toilet",
+   "min": [
+    25.6,
+    13.3,
+    0
+   ],
+   "max": [
+    26.05,
+    13.85,
+    0.45
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "guest vanity",
+   "min": [
+    24.9,
+    13.3,
+    0
+   ],
+   "max": [
+    25.5,
+    13.85,
+    0.85
+   ],
+   "color": "#cfd5db",
+   "report": false
   }
  ],
  "labels": [
@@ -2682,7 +3233,7 @@
    12.0
   ],
   [
-   "LAUNDRY + MUDROOM",
+   "LAUNDRY",
    21.25,
    8.75
   ],
@@ -2717,9 +3268,19 @@
    12.5
   ],
   [
-   "GARAGE",
+   "DOUBLE GARAGE",
+   5.0,
+   16.25
+  ],
+  [
+   "GUEST ROOM",
    25.75,
-   10.5
+   9.5
+  ],
+  [
+   "GUEST BATH",
+   25.75,
+   13.0
   ]
  ],
  "cameras": [

@@ -1,4 +1,4 @@
-"""House first floor, proposed plan v1 (2026-12-06). Writes rooms/house-floor1.json.
+"""House first floor, plan v2 (Sean adjustments: double garage north of foyer, guest room with own back entrance, on-model stair) (2026-12-06). Writes rooms/house-floor1.json.
 x east, y north, metres. Each room keeps its approved interior; rooms are placed to match
 approved connections: foyer front door west, foyer opens south into the kitchen, foyer east door
 to the studio corridor, Studio A door on its north wall, Studio C door on its west wall with the
@@ -33,7 +33,7 @@ floor('front walk', -4, 8.6, 0, 10.1, '#cfc6b8')
 box('deck rail S', [0, -3.3, 0], [12, -3.15, 1.0], '#6b4a30', wall=True)
 box('deck rail W', [-0.15, -3.3, 0], [0, 0, 1.0], '#6b4a30', wall=True)
 box('deck rail E', [12, -3.3, 0], [12.15, 0, 1.0], '#6b4a30', wall=True)
-for (px, py) in [(-2.5, -2.5), (14, -2.5), (-2.8, 4), (30, 3), (30, 18), (-2.5, 14)]:
+for (px, py) in [(-2.5, -2.5), (14, -2.5), (-2.8, 4), (30, 3), (30, 18), (-2.5, 21.5)]:
     box('palm', [px-0.6, py-0.6, 0], [px+0.6, py+0.6, 4], '#3f7a3a')
 
 # ---------- floors ----------
@@ -41,7 +41,7 @@ floor('kitchen floor', 0, 0, 12, 7, '#b9773f', 'KITCHEN + LIVING')
 floor('foyer floor', 0, 7, 9, 13, '#c98d4f', 'FOYER')
 floor('corridor floor', 9, 11, 19, 13, '#c98d4f', 'HALL')
 floor('hall leg floor', 17, 7, 19, 19, '#c98d4f')
-floor('back hall floor', 19, 7, 23.5, 10.5, '#c98d4f', 'LAUNDRY + MUDROOM')
+floor('back hall floor', 19, 7, 23.5, 10.5, '#c98d4f', 'LAUNDRY')
 floor('studio a floor', 9.0, 7, 15.5, 11, '#3a3346', 'STUDIO A')
 floor('booth floor', 15.5, 7.5, 17, 10.5, '#332d3f')
 floor('studio b floor', 9, 13, 15, 19, '#5c4a3e', 'STUDIO B')
@@ -49,7 +49,10 @@ floor('confessional floor', 15, 13, 17, 16, '#8a5a3a', 'CONFESSIONAL')
 floor('bath floor', 15, 16, 17, 19, '#d9dde2', 'BATH')
 floor('studio c floor', 19, 14, 28, 21, '#f4f4f6', 'STUDIO C')
 floor('control room floor', 19, 10.5, 23.5, 14.5, '#3a3048', 'CONTROL ROOM')
-floor('garage floor', 23.5, 7, 28, 14, '#8d8d92', 'GARAGE')
+floor('garage floor', 1, 13, 9, 19.5, '#8d8d92', 'DOUBLE GARAGE')
+floor('driveway', -4, 13.3, 1, 19.2, '#bdb6aa')
+floor('guest floor', 23.5, 7, 28, 12, '#c9a27a', 'GUEST ROOM')
+floor('guest bath floor', 23.5, 12, 28, 14, '#d9dde2', 'GUEST BATH')
 
 # ---------- exterior walls ----------
 wall_y(0, 0, 13, gaps=[(1.0, 4.5), (8.6, 10.1)], t=TE, color=EXT)      # west: living windows gap, front door gap
@@ -59,23 +62,36 @@ wall_x(0, 0, 12, gaps=[(2, 5)], t=TE, color=EXT)                         # kitch
 box('deck slider', [2, -0.1, 0], [5, 0.1, 2.3], '#9fd3f0', wall=True)
 wall_y(12, 0, 7, gaps=[(2.6, 4.4)], t=TE, color=EXT); win(11.85, 2.6, 12.15, 4.4)   # sink window
 wall_x(7, 12, 17, t=TE, color=EXT)          # south face of studio A strip
-wall_x(7, 17, 28, gaps=[(24.2, 27.3)], t=TE, color=EXT)   # back hall + garage south (garage door)
-box('garage door', [24.2, 6.85, 0], [27.3, 7.15, 2.4], '#b8b8bd', wall=True)
+wall_x(7, 17, 28, gaps=[(26.6, 27.6)], t=TE, color=EXT)   # back hall + guest room south (guest room's own back door)
+box('guest back door', [26.6, 6.88, 0], [27.6, 7.12, 2.1], '#8a5530', wall=True)
+floor('guest stoop', 26.3, 5.6, 27.9, 7, '#cfc6b8')
 wall_y(28, 7, 21, t=TE, color=EXT)
 wall_x(21, 19, 28, t=TE, color=EXT)
 wall_x(19, 9, 19, t=TE, color=EXT)
 wall_y(9, 13, 19, t=TE, color=EXT)
-wall_x(13, 0, 9, t=TE, color=EXT)            # north of foyer is the side yard
+wall_x(13, 0, 9, gaps=[(1.4, 2.4)])          # foyer north wall: door to the garage west of the stair foot
+box('garage entry door', [1.4, 12.95, 0], [2.4, 13.05, 2.1], '#a8642e', wall=True)
+wall_y(1, 13, 19.5, gaps=[(13.6, 16.0), (16.6, 19.0)], t=TE, color=EXT)   # garage west wall, two garage doors
+for gy in ((13.6, 16.0), (16.6, 19.0)): box('garage door', [0.85, gy[0], 0], [1.15, gy[1], 2.4], '#b8b8bd', wall=True)
+wall_x(19.5, 1, 9, t=TE, color=EXT)
+wall_y(9, 19, 19.5, t=TE, color=EXT)
+for cy0, col in ((13.95, '#8a2f3a'), (16.95, '#e8e4dc')):
+    box('car', [2.4, cy0, 0], [7.1, cy0 + 1.85, 1.45], col)
+    box('car roof', [3.8, cy0 + 0.2, 1.45], [5.9, cy0 + 1.65, 1.5], '#2a2e36')
+box('garage shelves', [8.3, 13.4, 0], [8.85, 19.1, 2.0], '#7a6a58')
 wall_y(19, 19, 21, t=TE, color=EXT)
 
 # ---------- foyer ----------
 wall_x(7, 0, 12, gaps=[(3.5, 6.5)])          # foyer/kitchen opening (wide)
 wall_y(9, 7, 11)                              # foyer east wall below the corridor
 box('foyer east door', [8.95, 11.15, 0], [9.05, 12.85, 2.1], '#a8642e', wall=True)   # door frame stub
-for i in range(11):
-    x = 1.6 + i * 0.55
-    box('stair tread', [x, 12.0, 0], [x + 0.5, 12.95, 0.18 * (i + 1)], '#c07a3e')
-box('stair glass', [1.6, 11.9, 0], [7.7, 11.97, 2.6], '#bfe3f2', wall=True)
+for i in range(15):
+    x = 3.0 + i * 0.3
+    box('stair tread', [x, 11.95, 0.18 * (i + 1) - 0.05], [x + 0.26, 12.93, 0.18 * (i + 1)], '#c07a3e')
+box('stair landing', [7.5, 11.0, 2.75], [8.93, 12.93, 2.85], '#c07a3e')
+box('closet under landing', [7.55, 11.05, 0], [8.9, 11.85, 2.7], '#f2f0f4')
+box('stair glass', [3.0, 11.88, 0], [7.5, 11.94, 1.1], '#bfe3f2', wall=True)
+box('stair handrail', [3.0, 11.86, 1.1], [7.5, 11.96, 1.16], '#8a5530')
 box('coat hooks', [0.15, 7.5, 1.4], [0.3, 8.4, 1.9], '#5c3a22')
 for k, c in enumerate(['#5a6b3a', '#b07a45', '#2f2f36']):
     box('jacket', [0.15, 7.55 + k * 0.28, 0.9], [0.45, 7.8 + k * 0.28, 1.8], c)
@@ -142,17 +158,25 @@ box('cyc N', [19, 20.85, 0], [28, 20.9, H], '#ffffff', wall=True)
 
 # ---------- back hall, garage ----------
 wall_x(10.5, 17, 19)
-wall_y(23.5, 7, 14, gaps=[(8.6, 9.6)])     # garage door into back hall
+wall_y(23.5, 7, 14)     # guest suite is private: no door to the laundry
 # laundry / mudroom (Sean 2026-12-06: where do they do laundry)
 box('washer', [19.2, 7.2, 0], [19.9, 7.9, 0.9], '#f4f5f7'); box('washer door', [19.35, 7.35, 0.9], [19.75, 7.75, 0.92], '#9fb8d0')
 box('dryer', [20.0, 7.2, 0], [20.7, 7.9, 0.9], '#f4f5f7'); box('dryer door', [20.15, 7.35, 0.9], [20.55, 7.75, 0.92], '#9fb8d0')
 box('folding counter', [20.8, 7.2, 0], [22.5, 7.85, 0.9], '#d9c9a8')
 box('utility sink', [22.6, 7.2, 0], [23.3, 7.85, 0.9], '#cfd5db'); box('sink basin', [22.7, 7.3, 0.9], [23.2, 7.75, 0.91], '#8f9aa5')
 box('laundry baskets', [19.3, 9.6, 0], [20.0, 10.2, 0.55], '#c99a5e')
-box('car', [24.3, 8.0, 0], [27.2, 12.6, 1.4], '#3b5a8a')
 wall_x(14, 23.5, 28)
+wall_x(12, 23.5, 28, gaps=[(24.0, 24.8)])
+box('guest bed', [25.8, 8.9, 0], [27.85, 10.6, 0.55], '#efe6d8'); box('guest blanket', [25.8, 8.9, 0.55], [27.0, 10.6, 0.6], '#6d8fb0')
+box('pillows', [27.35, 9.05, 0.55], [27.8, 10.45, 0.68], '#ffffff')
+box('nightstand', [27.3, 8.35, 0], [27.85, 8.8, 0.55], '#8a6a4a'); box('nightstand', [27.3, 10.7, 0], [27.85, 11.15, 0.55], '#8a6a4a')
+box('dresser', [23.6, 8.4, 0], [24.15, 10.0, 0.9], '#8a6a4a')
+box('guest rug', [24.6, 8.4, 0], [25.7, 11.2, 0.01], '#d9c9a8')
+box('shower', [26.6, 12.1, 0], [27.85, 13.85, 0.1], '#bcd6e6'); box('shower glass', [26.55, 12.1, 0], [26.6, 13.85, 2.0], '#bfe3f2', wall=True)
+box('guest toilet', [25.6, 13.3, 0], [26.05, 13.85, 0.45], '#ffffff')
+box('guest vanity', [24.9, 13.3, 0], [25.5, 13.85, 0.85], '#cfd5db')
 
 cams = [{"name": "floor1_overhead", "type": "ortho_top", "bounds": [-4, -4.5, 32, 23], "cut_height": 1.15, "size": [2000, 1528]}]
-json.dump({"room": "house-floor1", "version": 1, "background": "#5f8f4e", "objects": O, "labels": LABELS, "cameras": cams},
+json.dump({"room": "house-floor1", "version": 2, "background": "#5f8f4e", "objects": O, "labels": LABELS, "cameras": cams},
           open('rooms/house-floor1.json', 'w'), indent=1)
 print(len(O), 'boxes')
