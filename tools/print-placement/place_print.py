@@ -8,7 +8,7 @@ anchors on the sheet (read off a grid overlay, see grid.py):
   neck_cf   (x, y)  x = MIDDLE OF THE NECK (halfway between the two neck outlines,
                     just above the collar); y = bottom of the collar seam
   waist_cf  (x, y)  optional. Omit it (the default, Sean 2026-12-06): the CF line
-                    runs straight down from the middle of the neck. Give it only
+                    runs straight down from the center of the chin. Give it only
                     for a body that visibly leans.
   edge_l_x, edge_r_x  torso silhouette at row edge_y (below the sleeves)
 
@@ -44,7 +44,7 @@ def place(A, P, view, spec):
         wx, wy = view['waist_cf']
         slope = (wx - nx) / (wy - ny)          # CF x drift per pixel down
     else:
-        slope = 0.0                            # default: vertical line from the middle of the neck
+        slope = 0.0                            # default: vertical line from the center of the chin
     R = (er - el) / 2
     c_at = lambda y: (el + er) / 2 + slope * (y - ey)   # silhouette center follows the slant
     cf_at = lambda y: nx + slope * (y - ny)
