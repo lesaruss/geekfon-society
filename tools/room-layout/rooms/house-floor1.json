@@ -1,6 +1,6 @@
 {
  "room": "house-floor1",
- "version": 2,
+ "version": 3,
  "background": "#5f8f4e",
  "objects": [
   {
@@ -1331,20 +1331,154 @@
    "report": false
   },
   {
-   "name": "stair glass",
+   "name": "stair post 0",
    "min": [
-    3.0,
+    3.05,
     11.88,
     0
    ],
    "max": [
-    7.5,
+    3.0999999999999996,
     11.94,
     1.1
    ],
-   "color": "#bfe3f2",
-   "report": false,
-   "wall": true
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 1",
+   "min": [
+    3.54,
+    11.88,
+    0
+   ],
+   "max": [
+    3.59,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 2",
+   "min": [
+    4.029999999999999,
+    11.88,
+    0
+   ],
+   "max": [
+    4.079999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 3",
+   "min": [
+    4.52,
+    11.88,
+    0
+   ],
+   "max": [
+    4.569999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 4",
+   "min": [
+    5.01,
+    11.88,
+    0
+   ],
+   "max": [
+    5.06,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 5",
+   "min": [
+    5.5,
+    11.88,
+    0
+   ],
+   "max": [
+    5.55,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 6",
+   "min": [
+    5.99,
+    11.88,
+    0
+   ],
+   "max": [
+    6.04,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 7",
+   "min": [
+    6.4799999999999995,
+    11.88,
+    0
+   ],
+   "max": [
+    6.529999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 8",
+   "min": [
+    6.97,
+    11.88,
+    0
+   ],
+   "max": [
+    7.02,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 9",
+   "min": [
+    7.46,
+    11.88,
+    0
+   ],
+   "max": [
+    7.51,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
   },
   {
    "name": "stair handrail",

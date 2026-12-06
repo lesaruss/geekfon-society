@@ -91,7 +91,10 @@ for i in range(15):
     box('stair tread', [x, 11.95, 0.18 * (i + 1) - 0.05], [x + 0.26, 12.93, 0.18 * (i + 1)], '#c07a3e')
 box('stair landing', [7.5, 11.0, 2.75], [8.93, 12.93, 2.85], '#c07a3e')
 box('closet under landing', [7.55, 11.05, 0], [8.9, 11.85, 2.7], '#f2f0f4')
-box('stair glass', [3.0, 11.88, 0], [7.5, 11.94, 1.1], '#bfe3f2', wall=True)
+# Sean 2026-12-06 (plan v5): no glass by the stairs. Wood handrail on slim wood posts.
+for i in range(10):
+    px = 3.05 + i * 0.49
+    box(f'stair post {i}', [px, 11.88, 0], [px + 0.05, 11.94, 1.1], '#8a5530')
 box('stair handrail', [3.0, 11.86, 1.1], [7.5, 11.96, 1.16], '#8a5530')
 box('coat hooks', [0.15, 7.5, 1.4], [0.3, 8.4, 1.9], '#5c3a22')
 for k, c in enumerate(['#5a6b3a', '#b07a45', '#2f2f36']):
@@ -192,6 +195,6 @@ box('guest toilet', [25.6, 13.3, 0], [26.05, 13.85, 0.45], '#ffffff')
 box('guest vanity', [24.9, 13.3, 0], [25.5, 13.85, 0.85], '#cfd5db')
 
 cams = [{"name": "floor1_overhead", "type": "ortho_top", "bounds": [-4, -4.5, 32, 23], "cut_height": 1.15, "size": [2000, 1528]}]
-json.dump({"room": "house-floor1", "version": 2, "background": "#5f8f4e", "objects": O, "labels": LABELS, "cameras": cams},
+json.dump({"room": "house-floor1", "version": 3, "background": "#5f8f4e", "objects": O, "labels": LABELS, "cameras": cams},
           open('rooms/house-floor1.json', 'w'), indent=1)
 print(len(O), 'boxes')
