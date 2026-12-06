@@ -480,6 +480,146 @@
       "path": "artists/geekfon-society/series/sets/white-room-studio-c-v1.png",
       "status": "legacy",
       "label": "White room plate approved 2026-10-20"
+    },
+    {
+      "room": "confessional",
+      "facing": "west",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/confessional/confessional-orange.png",
+      "status": "current",
+      "label": "Episode 1: cream sofa on the orange backdrop, matches the layout"
+    },
+    {
+      "room": "front",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/house/house-front.png",
+      "status": "redo",
+      "label": "Episode 1 house front at night: keep, mirror it so the garage sits left of the front door"
+    },
+    {
+      "room": "front",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/house/house-porch.png",
+      "status": "redo",
+      "label": "Episode 1 porch at night: keep, mirror it so the garage sits left of the front door"
+    },
+    {
+      "room": "studio-a",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-east.png",
+      "status": "redo",
+      "label": "Episode 1: right look, booth window and booth door match; add the console right against the window"
+    },
+    {
+      "room": "studio-a",
+      "facing": "south",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-south-v2.png",
+      "status": "redo",
+      "label": "Episode 1: frames and bench match; move the console to the left side"
+    },
+    {
+      "room": "studio-a",
+      "facing": "north",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-north.png",
+      "status": "legacy",
+      "label": "Episode 1: console on the wrong wall (look reference)"
+    },
+    {
+      "room": "studio-a",
+      "facing": "west",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-west.png",
+      "status": "legacy",
+      "label": "Episode 1: console on the back wall, the layout has the sectional there (look reference)"
+    },
+    {
+      "room": "studio-a",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-frame-wall-v2.png",
+      "status": "legacy",
+      "label": "Episode 1: frame wall close-up (look reference)"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "south",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-south.png",
+      "status": "redo",
+      "label": "Episode 1: sectional, easel, lamps and deck slider match; island and slider sides need a fix"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-east-v2.png",
+      "status": "redo",
+      "label": "Episode 1: stove and window close; match counter E and counter S"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "north",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-north-v2.png",
+      "status": "legacy",
+      "label": "Episode 1: closed kitchen, the layout is open plan (look reference)"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "west",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-west.png",
+      "status": "legacy",
+      "label": "Episode 1: sink wall, the layout has the living room and TV there (look reference)"
+    },
+    {
+      "room": "studio-b",
+      "facing": "north",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-b/studio-b-north-v3.png",
+      "status": "legacy",
+      "label": "Episode 1: before Booth B (look reference)"
+    },
+    {
+      "room": "studio-b",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-b/studio-b-east-v2.png",
+      "status": "legacy",
+      "label": "Episode 1: before Booth B (look reference)"
+    },
+    {
+      "room": "studio-b",
+      "facing": "south",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-b/studio-b-south-v3.png",
+      "status": "legacy",
+      "label": "Episode 1: before Booth B (look reference)"
+    },
+    {
+      "room": "studio-b",
+      "facing": "west",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-b/studio-b-west-v3.png",
+      "status": "legacy",
+      "label": "Episode 1: before Booth B (look reference)"
+    },
+    {
+      "room": "foyer",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-east.png",
+      "status": "legacy",
+      "label": "Episode 1 foyer east: stair glass, replaced by the December plates"
+    },
+    {
+      "room": "foyer",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-north-v2.png",
+      "status": "legacy",
+      "label": "Episode 1 foyer north: stair glass (look reference)"
+    },
+    {
+      "room": "foyer",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-south.png",
+      "status": "legacy",
+      "label": "Episode 1 foyer south (look reference)"
+    },
+    {
+      "room": "foyer",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-west.png",
+      "status": "legacy",
+      "label": "Episode 1 foyer west: stair glass (look reference)"
     }
   ]
 }
