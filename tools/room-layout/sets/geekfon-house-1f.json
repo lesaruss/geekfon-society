@@ -504,29 +504,29 @@
       "room": "front",
       "facing": "east",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/house/house-front.png",
-      "status": "redo",
-      "label": "Episode 1 house front at night: keep, mirror it so the garage sits left of the front door"
+      "status": "legacy",
+      "label": "Episode 1 house front at night: keep, mirror it so the garage sits left of the front door (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "front",
       "facing": "other",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/house/house-porch.png",
-      "status": "redo",
-      "label": "Episode 1 porch at night: keep, mirror it so the garage sits left of the front door"
+      "status": "legacy",
+      "label": "Episode 1 porch at night: keep, mirror it so the garage sits left of the front door (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "studio-a",
       "facing": "east",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-east.png",
-      "status": "redo",
-      "label": "Episode 1: right look, booth window and booth door match; add the console right against the window"
+      "status": "legacy",
+      "label": "Episode 1: right look, booth window and booth door match; add the console right against the window (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "studio-a",
       "facing": "south",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/studio-a/studio-a-south-v2.png",
-      "status": "redo",
-      "label": "Episode 1: frames and bench match; move the console to the left side"
+      "status": "legacy",
+      "label": "Episode 1: frames and bench match; move the console to the left side (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "studio-a",
@@ -553,15 +553,15 @@
       "room": "kitchen-living",
       "facing": "south",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-south.png",
-      "status": "redo",
-      "label": "Episode 1: sectional, easel, lamps and deck slider match; island and slider sides need a fix"
+      "status": "legacy",
+      "label": "Episode 1: sectional, easel, lamps and deck slider match; island and slider sides need a fix (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "kitchen-living",
       "facing": "east",
       "path": "artists/geekfon-society/series/episodes/ep01/sets/kitchen/kitchen-east-v2.png",
-      "status": "redo",
-      "label": "Episode 1: stove and window close; match counter E and counter S"
+      "status": "legacy",
+      "label": "Episode 1: stove and window close; match counter E and counter S (replaced 2026-12-06 by a repaint from the layout camera)"
     },
     {
       "room": "kitchen-living",
@@ -632,6 +632,55 @@
       "path": "artists/geekfon-society/series/episodes/ep01/sets/foyer/foyer-west.png",
       "status": "legacy",
       "label": "Episode 1 foyer west: stair glass (look reference)"
+    },
+    {
+      "room": "front",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/sets/front/front-east-v1.png",
+      "status": "current",
+      "label": "House front at the front door, painted from the layout camera"
+    },
+    {
+      "room": "front",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/sets/front/front-wide-mirrored-v1.png",
+      "status": "current",
+      "label": "House front wide at night, mirrored so the garage sits left of the front door"
+    },
+    {
+      "room": "front",
+      "facing": "other",
+      "path": "artists/geekfon-society/series/sets/front/front-porch-mirrored-v1.png",
+      "status": "current",
+      "label": "Porch at night, mirrored so the garage sits left of the front door"
+    },
+    {
+      "room": "studio-a",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/sets/studio-a/studio-a-east-v1.png",
+      "status": "current",
+      "label": "Studio A facing the booth, console against the window, painted from the layout camera"
+    },
+    {
+      "room": "studio-a",
+      "facing": "south",
+      "path": "artists/geekfon-society/series/sets/studio-a/studio-a-south-v1.png",
+      "status": "current",
+      "label": "Studio A back wall: five frames, bench, console left, painted from the layout camera"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "south",
+      "path": "artists/geekfon-society/series/sets/kitchen-living/kitchen-living-south-v1.png",
+      "status": "current",
+      "label": "Kitchen and living facing the deck slider, painted from the layout camera"
+    },
+    {
+      "room": "kitchen-living",
+      "facing": "east",
+      "path": "artists/geekfon-society/series/sets/kitchen-living/kitchen-living-east-v1.png",
+      "status": "current",
+      "label": "Kitchen facing east: counters E and S, island and stools, painted from the layout camera"
     }
   ],
   "actions": [
