@@ -46,6 +46,7 @@ storage-sign edge function (error_registry STORAGE-UPLOAD-PGNET-JSONB-LIMITATION
 
 ## Layout change log
 - v4 (Sean 2026-12-06): Studio A gets the engineer's computer: a compact high-end desktop (Mac Studio style, drawn
-  unbranded) on a side table left of the chair so artists plug in their own hard drives, a keyboard, and a monitor on an
-  arm at the console's south end, angled to the chair, leaving the booth window clear. The painted plan plate
+  unbranded) on a side table left of the chair so artists plug in their own hard drives, a keyboard and mouse, and a
+  display on its own silver stand with a round cutout (Sean's reference photos), standing on the table's south edge
+  facing the chair. The booth window stays clear. The painted plan plate
   (floor1-plan-v5) predates this and does not show it.

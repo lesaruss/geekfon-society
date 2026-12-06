@@ -137,14 +137,15 @@ box('console A top', [12.55, 7.7, 0.95], [13.37, 9.7, 1.0], '#2fb7a8')
 box('chair A', [11.7, 8.45, 0], [12.2, 8.95, 0.95], '#18181c')
 box('sectional A long', [9.12, 7.8, 0], [9.95, 10.85, 0.8], '#6c6378'); box('sectional A return', [9.95, 7.8, 0], [11.1, 8.6, 0.8], '#6c6378')
 box('bench A', [11.3, 7.15, 0], [12.4, 7.6, 0.75], '#b07a50')
-# Engineer's computer (Sean 2026-12-06): a compact high-end desktop on a side table left of the chair, so artists
-# plug in their own drives; its monitor on an arm at the console's south end, angled to the chair, window left clear.
-box('computer table A', [11.75, 7.65, 0], [12.45, 8.35, 0.72], '#2a2a30', label='computer table')
-box('desktop computer A', [11.85, 7.75, 0.72], [12.07, 7.97, 0.82], '#c9ccd2', label='desktop computer')
-box('hard drive A', [12.12, 7.78, 0.72], [12.22, 7.92, 0.75], '#5a5f6a', label='hard drive')
-box('keyboard A', [11.95, 8.02, 0.72], [12.4, 8.3, 0.74], '#d8dade')
-box('monitor arm A', [12.5, 8.0, 0.95], [12.56, 8.1, 1.1], '#1d1d22')
-box('monitor A', [12.44, 7.72, 1.08], [12.5, 8.38, 1.46], '#1a2a3a', label='monitor')
+# Engineer's computer (Sean 2026-12-06, refs: compact square silver desktop with vented base, front ports and a power
+# light; display on its own silver stand with a round cutout). Side table left of the chair; artists plug in their own
+# hard drives. The display stands on the table's south edge facing the chair. Booth window stays clear. Draw unbranded.
+box('computer table A', [11.55, 7.65, 0], [12.45, 8.35, 0.72], '#2a2a30', label='computer table')
+box('display stand A', [11.94, 7.7, 0.72], [12.06, 7.82, 0.95], '#c9ccd2')
+box('monitor A', [11.68, 7.7, 0.92], [12.32, 7.76, 1.3], '#1a2a3a', label='display')
+box('desktop computer A', [12.18, 7.95, 0.72], [12.4, 8.17, 0.82], '#c9ccd2', label='desktop computer')
+box('hard drive A', [12.2, 8.2, 0.72], [12.32, 8.32, 0.75], '#5a5f6a', label='hard drive')
+box('keyboard A', [11.7, 7.98, 0.72], [12.12, 8.14, 0.74], '#d8dade')
 box('booth a mic 1', [15.0, 8.6, 0], [15.3, 8.9, 1.6], '#111114'); box('booth a mic 2', [15.9, 9.6, 0], [16.2, 9.9, 1.6], '#111114')
 box('booth a keyboard', [14.0, 7.3, 0], [15.6, 7.75, 0.9], '#26262c'); box('keys', [14.05, 7.35, 0.9], [15.55, 7.55, 0.92], '#f4f4f4')
 box('booth a amp', [16.1, 7.3, 0], [16.75, 7.8, 0.7], '#3a2a20'); box('booth a stool', [14.4, 9.9, 0], [14.8, 10.3, 0.7], '#7a4a2a')
