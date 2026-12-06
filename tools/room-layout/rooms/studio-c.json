@@ -1,0 +1,941 @@
+{
+ "room": "studio-c",
+ "version": 3,
+ "style": {
+  "room_name": "Studio C, the white room",
+  "materials": "Studio: bright clean white light, white floor, black ceiling lighting grid with white panel lights. Control room interior: dim purple light with teal screen glow.",
+  "look": "hard-cel anime comic illustration, thick uniform black outlines, flat color fills, crisp two-tone shadows."
+ },
+ "background": "#2a2630",
+ "objects": [
+  {
+   "name": "studio floor",
+   "min": [
+    0,
+    0,
+    -0.1
+   ],
+   "max": [
+    9,
+    7,
+    0
+   ],
+   "color": "#f2f2f4",
+   "label": "white floor",
+   "report": false
+  },
+  {
+   "name": "hallway floor",
+   "min": [
+    -2.2,
+    0.6,
+    -0.1
+   ],
+   "max": [
+    -0.15,
+    2.5,
+    0
+   ],
+   "color": "#c8874a",
+   "label": "hall floor",
+   "report": false
+  },
+  {
+   "name": "control room floor",
+   "min": [
+    0,
+    -3.5,
+    -0.1
+   ],
+   "max": [
+    4.5,
+    0.35,
+    0
+   ],
+   "color": "#3a3048",
+   "report": false
+  },
+  {
+   "name": "cyc north",
+   "min": [
+    -0.15,
+    7,
+    0
+   ],
+   "max": [
+    9.15,
+    7.15,
+    3.5
+   ],
+   "color": "#ffffff",
+   "label": "white cyc",
+   "wall": true,
+   "desc": "the seamless white cyclorama wall with a smooth curved cove where it meets the floor"
+  },
+  {
+   "name": "cyc east",
+   "min": [
+    9,
+    2.5,
+    0
+   ],
+   "max": [
+    9.15,
+    7,
+    3.5
+   ],
+   "color": "#ffffff",
+   "label": "white cyc (east)",
+   "wall": true,
+   "desc": "the seamless white cyclorama continuing along the east wall"
+  },
+  {
+   "name": "black acoustic wall east",
+   "min": [
+    9,
+    0,
+    0
+   ],
+   "max": [
+    9.15,
+    2.5,
+    3.5
+   ],
+   "color": "#26232b",
+   "label": "black acoustic",
+   "wall": true,
+   "desc": "a wall of black square acoustic foam panels"
+  },
+  {
+   "name": "south wall",
+   "min": [
+    4.5,
+    -0.15,
+    0
+   ],
+   "max": [
+    9.15,
+    0,
+    3.5
+   ],
+   "color": "#d9d9de",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "black acoustic panels",
+   "min": [
+    4.6,
+    0,
+    0
+   ],
+   "max": [
+    9,
+    0.08,
+    2.7
+   ],
+   "color": "#2b2830",
+   "label": "black acoustic panels",
+   "wall": true,
+   "desc": "a wall of black square acoustic foam panels"
+  },
+  {
+   "name": "west wall a",
+   "min": [
+    -0.15,
+    -3.5,
+    0
+   ],
+   "max": [
+    0,
+    1.0,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall b",
+   "min": [
+    -0.15,
+    2.1,
+    0
+   ],
+   "max": [
+    0,
+    7,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall lintel",
+   "min": [
+    -0.15,
+    1.0,
+    2.2
+   ],
+   "max": [
+    0,
+    2.1,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio door frame L",
+   "min": [
+    -0.16999999999999998,
+    0.94,
+    0
+   ],
+   "max": [
+    0.03,
+    1.0,
+    2.25
+   ],
+   "color": "#9a5a2a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio door frame R",
+   "min": [
+    -0.16999999999999998,
+    2.1,
+    0
+   ],
+   "max": [
+    0.03,
+    2.16,
+    2.25
+   ],
+   "color": "#9a5a2a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio door frame top",
+   "min": [
+    -0.16999999999999998,
+    0.94,
+    2.2
+   ],
+   "max": [
+    0.03,
+    2.16,
+    2.26
+   ],
+   "color": "#9a5a2a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio door (open)",
+   "min": [
+    -1.05,
+    0.98,
+    0
+   ],
+   "max": [
+    -0.15,
+    1.03,
+    2.18
+   ],
+   "color": "#a8642e",
+   "label": "STUDIO DOOR",
+   "wall": true,
+   "desc": "the warm wood studio doorway, its wooden door standing open, wood floor of the hallway beyond"
+  },
+  {
+   "name": "hallway wall",
+   "min": [
+    -2.35,
+    0.4,
+    0
+   ],
+   "max": [
+    -2.2,
+    2.7,
+    3.5
+   ],
+   "color": "#e9e2da",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room front L",
+   "min": [
+    0,
+    0.35,
+    0
+   ],
+   "max": [
+    0.6,
+    0.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "label": "control room",
+   "wall": true,
+   "desc": "the control room: a closed white box built into the back corner, smooth white walls, dark trim"
+  },
+  {
+   "name": "control room front R",
+   "min": [
+    3.9,
+    0.35,
+    0
+   ],
+   "max": [
+    4.5,
+    0.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "label": "control room",
+   "report": false,
+   "wall": true,
+   "desc": "the control room: a closed white box built into the back corner, smooth white walls, dark trim"
+  },
+  {
+   "name": "control room front sill",
+   "min": [
+    0.6,
+    0.35,
+    0
+   ],
+   "max": [
+    3.9,
+    0.5,
+    0.9
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room front head",
+   "min": [
+    0.6,
+    0.35,
+    2.2
+   ],
+   "max": [
+    3.9,
+    0.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control window frame",
+   "min": [
+    0.55,
+    0.47,
+    0.85
+   ],
+   "max": [
+    3.95,
+    0.53,
+    0.9
+   ],
+   "color": "#2a2a30",
+   "label": "WINDOW",
+   "wall": true,
+   "desc": "a wide glass window in the control room front wall with a dark frame and a soft reflection, looking into the dim purple-lit control room"
+  },
+  {
+   "name": "control room east wall",
+   "min": [
+    4.35,
+    -3.5,
+    0
+   ],
+   "max": [
+    4.5,
+    0.35,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room back wall a",
+   "min": [
+    0,
+    -3.65,
+    0
+   ],
+   "max": [
+    3.2,
+    -3.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room back wall b",
+   "min": [
+    4.1,
+    -3.65,
+    0
+   ],
+   "max": [
+    4.5,
+    -3.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room back lintel",
+   "min": [
+    3.2,
+    -3.65,
+    2.1
+   ],
+   "max": [
+    4.1,
+    -3.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room door",
+   "min": [
+    3.2,
+    -3.6,
+    0
+   ],
+   "max": [
+    4.1,
+    -3.54,
+    2.1
+   ],
+   "color": "#8a5530",
+   "label": "CR BACK DOOR",
+   "wall": true,
+   "desc": "the control room's own wooden door in its back wall, closed"
+  },
+  {
+   "name": "control room ceiling",
+   "min": [
+    0,
+    -3.65,
+    2.75
+   ],
+   "max": [
+    4.5,
+    0.5,
+    2.9
+   ],
+   "color": "#f4f4f6",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "console",
+   "min": [
+    1.25,
+    -0.45,
+    0
+   ],
+   "max": [
+    3.25,
+    0.2,
+    0.85
+   ],
+   "color": "#3c3f4a",
+   "label": "CONSOLE",
+   "desc": "ONE mixing console centered right behind the window, facing the window, glowing teal faders and one screen, a monitor speaker at each end"
+  },
+  {
+   "name": "console top",
+   "min": [
+    1.3,
+    -0.4,
+    0.85
+   ],
+   "max": [
+    3.2,
+    0.15,
+    0.9
+   ],
+   "color": "#2fb7a8",
+   "report": false
+  },
+  {
+   "name": "screen",
+   "min": [
+    1.85,
+    0.05,
+    0.9
+   ],
+   "max": [
+    2.65,
+    0.15,
+    1.35
+   ],
+   "color": "#43e0c8",
+   "label": "screen",
+   "report": false
+  },
+  {
+   "name": "speaker L",
+   "min": [
+    1.3,
+    0.0,
+    0.9
+   ],
+   "max": [
+    1.55,
+    0.2,
+    1.3
+   ],
+   "color": "#1d1d22",
+   "report": false
+  },
+  {
+   "name": "speaker R",
+   "min": [
+    2.95,
+    0.0,
+    0.9
+   ],
+   "max": [
+    3.2,
+    0.2,
+    1.3
+   ],
+   "color": "#1d1d22",
+   "report": false
+  },
+  {
+   "name": "chair 1",
+   "min": [
+    1.6,
+    -1.25,
+    0
+   ],
+   "max": [
+    2.1,
+    -0.75,
+    0.95
+   ],
+   "color": "#18181c",
+   "label": "chair",
+   "desc": "an office chair behind the console"
+  },
+  {
+   "name": "chair 2",
+   "min": [
+    2.4,
+    -1.25,
+    0
+   ],
+   "max": [
+    2.9,
+    -0.75,
+    0.95
+   ],
+   "color": "#18181c",
+   "label": "chair",
+   "desc": "an office chair behind the console"
+  },
+  {
+   "name": "couch seat",
+   "min": [
+    0.35,
+    -3.5,
+    0
+   ],
+   "max": [
+    2.75,
+    -2.65,
+    0.45
+   ],
+   "color": "#6c6378",
+   "label": "3-SEAT COUCH",
+   "desc": "a three-seat sofa against the control room back wall, facing the window"
+  },
+  {
+   "name": "couch back",
+   "min": [
+    0.35,
+    -3.5,
+    0.45
+   ],
+   "max": [
+    2.75,
+    -3.25,
+    0.9
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "couch arm L",
+   "min": [
+    0.35,
+    -3.5,
+    0.45
+   ],
+   "max": [
+    0.55,
+    -2.65,
+    0.65
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "couch arm R",
+   "min": [
+    2.55,
+    -3.5,
+    0.45
+   ],
+   "max": [
+    2.75,
+    -2.65,
+    0.65
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "tripod",
+   "min": [
+    7.25,
+    1.05,
+    0
+   ],
+   "max": [
+    7.55,
+    1.35,
+    1.45
+   ],
+   "color": "#151518",
+   "label": "tripod camera",
+   "desc": "a camera on a tripod"
+  },
+  {
+   "name": "camera body",
+   "min": [
+    7.2,
+    1.0,
+    1.45
+   ],
+   "max": [
+    7.6,
+    1.4,
+    1.7
+   ],
+   "color": "#101012",
+   "report": false
+  },
+  {
+   "name": "ceiling grid",
+   "min": [
+    -0.15,
+    -0.15,
+    3.5
+   ],
+   "max": [
+    9.15,
+    7.15,
+    3.6
+   ],
+   "color": "#1c1a20",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 00",
+   "min": [
+    0.7999999999999999,
+    1.55,
+    3.25
+   ],
+   "max": [
+    1.6,
+    2.05,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 01",
+   "min": [
+    0.7999999999999999,
+    3.45,
+    3.25
+   ],
+   "max": [
+    1.6,
+    3.95,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 02",
+   "min": [
+    0.7999999999999999,
+    5.35,
+    3.25
+   ],
+   "max": [
+    1.6,
+    5.85,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 10",
+   "min": [
+    2.9,
+    1.55,
+    3.25
+   ],
+   "max": [
+    3.6999999999999997,
+    2.05,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 11",
+   "min": [
+    2.9,
+    3.45,
+    3.25
+   ],
+   "max": [
+    3.6999999999999997,
+    3.95,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 12",
+   "min": [
+    2.9,
+    5.35,
+    3.25
+   ],
+   "max": [
+    3.6999999999999997,
+    5.85,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 20",
+   "min": [
+    5.0,
+    1.55,
+    3.25
+   ],
+   "max": [
+    5.800000000000001,
+    2.05,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 21",
+   "min": [
+    5.0,
+    3.45,
+    3.25
+   ],
+   "max": [
+    5.800000000000001,
+    3.95,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 22",
+   "min": [
+    5.0,
+    5.35,
+    3.25
+   ],
+   "max": [
+    5.800000000000001,
+    5.85,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 30",
+   "min": [
+    7.1000000000000005,
+    1.55,
+    3.25
+   ],
+   "max": [
+    7.900000000000001,
+    2.05,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 31",
+   "min": [
+    7.1000000000000005,
+    3.45,
+    3.25
+   ],
+   "max": [
+    7.900000000000001,
+    3.95,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  },
+  {
+   "name": "light 32",
+   "min": [
+    7.1000000000000005,
+    5.35,
+    3.25
+   ],
+   "max": [
+    7.900000000000001,
+    5.85,
+    3.4
+   ],
+   "color": "#ffffff",
+   "ceiling": true,
+   "report": false
+  }
+ ],
+ "cameras": [
+  {
+   "name": "overhead",
+   "type": "ortho_top",
+   "bounds": [
+    -2.5,
+    -4.0,
+    9.5,
+    7.5
+   ],
+   "cut_height": 1.2,
+   "size": [
+    1600,
+    1534
+   ]
+  },
+  {
+   "name": "north",
+   "type": "persp",
+   "pos": [
+    4.5,
+    1.3,
+    1.6
+   ],
+   "look": [
+    4.5,
+    7,
+    1.5
+   ],
+   "fov": 72
+  },
+  {
+   "name": "south",
+   "type": "persp",
+   "pos": [
+    4.6,
+    6.4,
+    1.6
+   ],
+   "look": [
+    4.0,
+    0,
+    1.35
+   ],
+   "fov": 72
+  },
+  {
+   "name": "west",
+   "type": "persp",
+   "pos": [
+    8.0,
+    4.4,
+    1.6
+   ],
+   "look": [
+    0,
+    1.6,
+    1.35
+   ],
+   "fov": 72
+  },
+  {
+   "name": "east",
+   "type": "persp",
+   "pos": [
+    1.2,
+    4.2,
+    1.6
+   ],
+   "look": [
+    9,
+    3.6,
+    1.4
+   ],
+   "fov": 72
+  }
+ ]
+}
