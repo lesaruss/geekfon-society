@@ -28,7 +28,7 @@ LoLA is already halfway out the door, keys in hand. She spots the camera.
 **INT. FOYER**
 She walks backwards across the foyer, jackets on hooks and medallions on every one.
 
-> **LOLA:** "Welcome to the GeekFon house. Twelve artists, three studios, one kitchen. You can guess which one we fight over."
+> **LOLA:** "Welcome to the GeekFon house. Three studios, one kitchen. Guess which one we fight over."
 
 A heavy bass rumble through the wall. A picture frame rattles.
 
