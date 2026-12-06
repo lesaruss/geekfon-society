@@ -1863,7 +1863,7 @@
    ],
    "max": [
     19.075,
-    15.0,
+    17.0,
     3.0
    ],
    "color": "#e8e6ea",
@@ -1874,7 +1874,7 @@
    "name": "wall",
    "min": [
     18.925,
-    16.1,
+    18.1,
     0
    ],
    "max": [
@@ -1883,6 +1883,54 @@
     3.0
    ],
    "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio c door",
+   "min": [
+    18.95,
+    17.0,
+    0
+   ],
+   "max": [
+    19.05,
+    18.1,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "bath door",
+   "min": [
+    16.95,
+    17.1,
+    0
+   ],
+   "max": [
+    17.05,
+    18.0,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "confessional door",
+   "min": [
+    16.95,
+    14.0,
+    0
+   ],
+   "max": [
+    17.05,
+    14.9,
+    2.1
+   ],
+   "color": "#a8642e",
    "report": false,
    "wall": true
   },
@@ -2000,13 +2048,13 @@
   {
    "name": "console A",
    "min": [
-    10.6,
-    7.9,
+    12.5,
+    7.6,
     0
    ],
    "max": [
-    11.55,
-    10.1,
+    13.42,
+    9.8,
     0.95
    ],
    "color": "#3c3f4a",
@@ -2016,13 +2064,13 @@
   {
    "name": "console A top",
    "min": [
-    10.65,
-    8.0,
+    12.55,
+    7.7,
     0.95
    ],
    "max": [
-    11.5,
-    10.0,
+    13.37,
+    9.7,
     1.0
    ],
    "color": "#2fb7a8",
@@ -2031,28 +2079,58 @@
   {
    "name": "chair A",
    "min": [
-    9.85,
-    8.75,
+    11.7,
+    8.45,
     0
    ],
    "max": [
-    10.35,
-    9.25,
+    12.2,
+    8.95,
     0.95
    ],
    "color": "#18181c",
    "report": false
   },
   {
+   "name": "sectional A long",
+   "min": [
+    9.12,
+    7.8,
+    0
+   ],
+   "max": [
+    9.95,
+    10.85,
+    0.8
+   ],
+   "color": "#6c6378",
+   "report": false
+  },
+  {
+   "name": "sectional A return",
+   "min": [
+    9.95,
+    7.8,
+    0
+   ],
+   "max": [
+    11.1,
+    8.6,
+    0.8
+   ],
+   "color": "#6c6378",
+   "report": false
+  },
+  {
    "name": "bench A",
    "min": [
-    9.4,
+    11.3,
     7.15,
     0
    ],
    "max": [
-    12.9,
-    7.7,
+    12.4,
+    7.6,
     0.75
    ],
    "color": "#b07a50",
@@ -2263,13 +2341,13 @@
   {
    "name": "producer desk",
    "min": [
-    14.0,
-    13.6,
+    12.65,
+    15.2,
     0
    ],
    "max": [
-    14.8,
-    15.8,
+    14.55,
+    15.92,
     0.8
    ],
    "color": "#6a4a35",
@@ -2278,13 +2356,13 @@
   {
    "name": "desk screen",
    "min": [
-    14.55,
-    14.3,
+    13.2,
+    15.7,
     0.8
    ],
    "max": [
-    14.7,
-    15.1,
+    14.0,
+    15.85,
     1.3
    ],
    "color": "#43e0c8",
@@ -2293,13 +2371,13 @@
   {
    "name": "desk chair",
    "min": [
-    13.2,
-    14.45,
+    13.35,
+    14.4,
     0
    ],
    "max": [
-    13.7,
-    14.95,
+    13.85,
+    14.9,
     0.95
    ],
    "color": "#18181c",
@@ -2632,72 +2710,6 @@
    "label": "black acoustic panels",
    "wall": true,
    "desc": "a wall of black square acoustic foam panels",
-   "report": false
-  },
-  {
-   "name": "studio door frame L",
-   "min": [
-    18.83,
-    14.94,
-    0
-   ],
-   "max": [
-    19.03,
-    15.0,
-    2.25
-   ],
-   "color": "#9a5a2a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "studio door frame R",
-   "min": [
-    18.83,
-    16.1,
-    0
-   ],
-   "max": [
-    19.03,
-    16.16,
-    2.25
-   ],
-   "color": "#9a5a2a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "studio door frame top",
-   "min": [
-    18.83,
-    14.94,
-    2.2
-   ],
-   "max": [
-    19.03,
-    16.16,
-    2.26
-   ],
-   "color": "#9a5a2a",
-   "report": false,
-   "wall": true
-  },
-  {
-   "name": "studio door (open)",
-   "min": [
-    17.95,
-    14.98,
-    0
-   ],
-   "max": [
-    18.85,
-    15.03,
-    2.18
-   ],
-   "color": "#a8642e",
-   "label": "STUDIO DOOR",
-   "wall": true,
-   "desc": "the warm wood studio doorway, its wooden door standing open, wood floor of the hallway beyond",
    "report": false
   },
   {
@@ -3147,10 +3159,42 @@
    ],
    "max": [
     23.575,
+    8.4,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.425,
+    9.3,
+    0
+   ],
+   "max": [
+    23.575,
     14,
     3.0
    ],
    "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest inner door",
+   "min": [
+    23.45,
+    8.4,
+    0
+   ],
+   "max": [
+    23.55,
+    9.3,
+    2.1
+   ],
+   "color": "#8a5530",
    "report": false,
    "wall": true
   },
@@ -3400,14 +3444,14 @@
   {
    "name": "dresser",
    "min": [
-    23.6,
-    8.4,
+    24.2,
+    7.2,
     0
    ],
    "max": [
-    24.15,
-    10.0,
-    0.9
+    25.8,
+    7.75,
+    1.8
    ],
    "color": "#8a6a4a",
    "report": false

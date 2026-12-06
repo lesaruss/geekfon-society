@@ -118,7 +118,10 @@ wall_y(17, 7, 11)                                     # booth / back hall divide
 wall_y(17, 13, 19, gaps=[(14.0, 14.9), (17.1, 18.0)]) # confessional + bath doors onto the hall leg
 wall_x(16, 15, 17)
 wall_y(15, 13, 19)
-wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 14.5, 15.0); wall_y(19, 16.1, 19)   # Studio C door 15.0-16.1
+wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 14.5, 17.0); wall_y(19, 18.1, 19)
+box('studio c door', [18.95, 17.0, 0], [19.05, 18.1, 2.1], '#a8642e', wall=True)
+box('bath door', [16.95, 17.1, 0], [17.05, 18.0, 2.1], '#a8642e', wall=True)
+box('confessional door', [16.95, 14.0, 0], [17.05, 14.9, 2.1], '#a8642e', wall=True)   # Studio C door 15.0-16.1
 
 # ---------- Studio A (door north, console west, booth east, bench south) ----------
 wall_y(13.5, 7, 11, gaps=[(7.5, 9.9), (10.05, 10.85)]); win(13.45, 7.5, 13.55, 9.9)
@@ -126,10 +129,11 @@ box('booth a door', [13.45, 10.05, 0], [13.55, 10.85, 2.1], '#4a3a52', wall=True
 
 box('studio a door', [12.2, 10.9, 0], [13.3, 11.0, 2.1], '#4a3a52', wall=True)
 box('red light', [12.6, 10.85, 2.2], [12.9, 11.0, 2.4], '#ff3344')
-box('console A', [10.6, 7.9, 0], [11.55, 10.1, 0.95], '#3c3f4a', label='console')
-box('console A top', [10.65, 8.0, 0.95], [11.5, 10.0, 1.0], '#2fb7a8')
-box('chair A', [9.85, 8.75, 0], [10.35, 9.25, 0.95], '#18181c')
-box('bench A', [9.4, 7.15, 0], [12.9, 7.7, 0.75], '#b07a50')
+box('console A', [12.5, 7.6, 0], [13.42, 9.8, 0.95], '#3c3f4a', label='console')
+box('console A top', [12.55, 7.7, 0.95], [13.37, 9.7, 1.0], '#2fb7a8')
+box('chair A', [11.7, 8.45, 0], [12.2, 8.95, 0.95], '#18181c')
+box('sectional A long', [9.12, 7.8, 0], [9.95, 10.85, 0.8], '#6c6378'); box('sectional A return', [9.95, 7.8, 0], [11.1, 8.6, 0.8], '#6c6378')
+box('bench A', [11.3, 7.15, 0], [12.4, 7.6, 0.75], '#b07a50')
 box('booth a mic 1', [15.0, 8.6, 0], [15.3, 8.9, 1.6], '#111114'); box('booth a mic 2', [15.9, 9.6, 0], [16.2, 9.9, 1.6], '#111114')
 box('booth a keyboard', [14.0, 7.3, 0], [15.6, 7.75, 0.9], '#26262c'); box('keys', [14.05, 7.35, 0.9], [15.55, 7.55, 0.92], '#f4f4f4')
 box('booth a amp', [16.1, 7.3, 0], [16.75, 7.8, 0.7], '#3a2a20'); box('booth a stool', [14.4, 9.9, 0], [14.8, 10.3, 0.7], '#7a4a2a')
@@ -138,8 +142,8 @@ for i in range(5): box('frame', [9.7 + i * 0.65, 7.1, 1.5], [10.2 + i * 0.65, 7.
 
 # ---------- Studio B (turned 180: door + window south onto the corridor) ----------
 box('studio b door', [11.4, 13.0, 0], [12.6, 13.1, 2.1], '#4a3a52', wall=True)
-box('producer desk', [14.0, 13.6, 0], [14.8, 15.8, 0.8], '#6a4a35'); box('desk screen', [14.55, 14.3, 0.8], [14.7, 15.1, 1.3], '#43e0c8')
-box('desk chair', [13.2, 14.45, 0], [13.7, 14.95, 0.95], '#18181c')
+box('producer desk', [12.65, 15.2, 0], [14.55, 15.92, 0.8], '#6a4a35'); box('desk screen', [13.2, 15.7, 0.8], [14.0, 15.85, 1.3], '#43e0c8')
+box('desk chair', [13.35, 14.4, 0], [13.85, 14.9, 0.95], '#18181c')
 wall_x(16, 12, 15, gaps=[(12.6, 14.6)]); win(12.6, 15.95, 14.6, 16.05)
 wall_y(12, 16, 19, gaps=[(17.8, 18.7)]); box('booth b door', [11.95, 17.8, 0], [12.05, 18.7, 2.1], '#4a3a52', wall=True)
 box('booth b mic', [13.4, 17.3, 0], [13.7, 17.6, 1.6], '#111114'); box('booth b stool', [13.9, 17.9, 0], [14.3, 18.3, 0.7], '#7a4a2a')
@@ -158,7 +162,8 @@ box('toilet', [16.3, 16.1, 0], [16.8, 16.8, 0.45], '#ffffff')
 # ---------- Studio C + control room (from the locked studio-c layout, offset 19,14) ----------
 SC = json.load(open('rooms/studio-c.json'))
 skip = ('hallway floor', 'hallway wall', 'studio floor', 'control room floor', 'west wall a', 'west wall b',
-        'west wall lintel', 'cyc north', 'black acoustic wall east', 'control room ceiling', 'ceiling grid')
+        'west wall lintel', 'cyc north', 'black acoustic wall east', 'control room ceiling', 'ceiling grid',
+        'studio door (open)', 'studio door frame L', 'studio door frame R', 'studio door frame top')
 for o in SC['objects']:
     if o['name'] in skip or o['name'].startswith('light'): continue
     d = dict(o); d['min'] = [o['min'][0] + 19, o['min'][1] + 14, o['min'][2]]; d['max'] = [o['max'][0] + 19, o['max'][1] + 14, o['max'][2]]
@@ -168,7 +173,7 @@ box('cyc N', [19, 20.85, 0], [28, 20.9, H], '#ffffff', wall=True)
 
 # ---------- back hall, garage ----------
 wall_x(10.5, 17, 19)
-wall_y(23.5, 7, 14)     # guest suite is private: no door to the laundry
+wall_y(23.5, 7, 14, gaps=[(8.4, 9.3)]); box('guest inner door', [23.45, 8.4, 0], [23.55, 9.3, 2.1], '#8a5530', wall=True)     # guest suite is private: no door to the laundry
 # laundry / mudroom (Sean 2026-12-06: where do they do laundry)
 box('washer', [19.2, 7.2, 0], [19.9, 7.9, 0.9], '#f4f5f7'); box('washer door', [19.35, 7.35, 0.9], [19.75, 7.75, 0.92], '#9fb8d0')
 box('dryer', [20.0, 7.2, 0], [20.7, 7.9, 0.9], '#f4f5f7'); box('dryer door', [20.15, 7.35, 0.9], [20.55, 7.75, 0.92], '#9fb8d0')
@@ -180,7 +185,7 @@ wall_x(12, 23.5, 28, gaps=[(24.0, 24.8)])
 box('guest bed', [25.8, 8.9, 0], [27.85, 10.6, 0.55], '#efe6d8'); box('guest blanket', [25.8, 8.9, 0.55], [27.0, 10.6, 0.6], '#6d8fb0')
 box('pillows', [27.35, 9.05, 0.55], [27.8, 10.45, 0.68], '#ffffff')
 box('nightstand', [27.3, 8.35, 0], [27.85, 8.8, 0.55], '#8a6a4a'); box('nightstand', [27.3, 10.7, 0], [27.85, 11.15, 0.55], '#8a6a4a')
-box('dresser', [23.6, 8.4, 0], [24.15, 10.0, 0.9], '#8a6a4a')
+box('dresser', [24.2, 7.2, 0], [25.8, 7.75, 1.8], '#8a6a4a')
 box('guest rug', [24.6, 8.4, 0], [25.7, 11.2, 0.01], '#d9c9a8')
 box('shower', [26.6, 12.1, 0], [27.85, 13.85, 0.1], '#bcd6e6'); box('shower glass', [26.55, 12.1, 0], [26.6, 13.85, 2.0], '#bfe3f2', wall=True)
 box('guest toilet', [25.6, 13.3, 0], [26.05, 13.85, 0.45], '#ffffff')
