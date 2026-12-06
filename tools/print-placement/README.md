@@ -20,9 +20,9 @@ carries shirt shading and folds through the ink (multiply against the shirt's ba
 
 ## Steps (about 5 minutes per sheet)
 1. **Grid:** `python3 grid.py sheet.png X Y W H out.png` on each torso. Read off:
-   - `neck_cf`: x = the MIDDLE OF THE NECK (halfway between the two neck outlines,
-     just above the collar); y = the bottom of the collar seam
-   - The center line runs STRAIGHT DOWN from the middle of the neck (Sean, 2026-12-06).
+   - `neck_cf`: x = the CENTER OF THE CHIN (the middle of the chin's bottom edge,
+     NOT the middle of the neck or the shirt); y = the bottom of the collar seam
+   - The center line runs STRAIGHT DOWN from the chin (Sean, 2026-12-06).
      `waist_cf` is optional and only for a body that visibly leans.
    - `edge_l_x` / `edge_r_x`: torso outline at a row below the sleeves (`edge_y`)
 2. **Config:** one JSON per sheet (see `configs/`). The `spec` is per garment and shared by every view:
@@ -30,7 +30,7 @@ carries shirt shading and folds through the ink (multiply against the shirt's ba
    - `top_frac`: collar-to-print gap / 2R
    - `garment`: mask rule (`pink`, `black`)
 3. **Run:** `python3 place_print.py config.json`. It prints the yaw per view.
-4. **PROOF:** draw the CF line on each view, from the middle of the neck straight down. The print's center (the nose, for a face
+4. **PROOF:** draw the CF line on each view, from the center of the chin straight down. The print's center (the nose, for a face
    print) must sit on the line within 2% of torso width. A front view should report
    |yaw| < 3 deg; a three-quarter view usually reports 10 to 30 deg.
 

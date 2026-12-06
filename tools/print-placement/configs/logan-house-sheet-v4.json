@@ -1,0 +1,42 @@
+{
+ "sheet": "logan.png",
+ "print": "print-v2c.png",
+ "out": "logan-house-sheet-v4.png",
+ "spec": {
+  "width_frac": 0.55,
+  "top_frac": 0.15,
+  "garment": "black"
+ },
+ "views": [
+  {
+   "name": "front",
+   "origin": [
+    250,
+    560
+   ],
+   "neck_cf": [
+    345,
+    172
+   ],
+   "edge_y": 800,
+   "edge_l_x": 157,
+   "edge_r_x": 700,
+   "note": "CF x = chin center (sheet x 595)"
+  },
+  {
+   "name": "three-quarter",
+   "origin": [
+    1290,
+    560
+   ],
+   "neck_cf": [
+    385,
+    204
+   ],
+   "edge_y": 800,
+   "edge_l_x": 200,
+   "edge_r_x": 727,
+   "note": "CF x = chin center (sheet x 1675)"
+  }
+ ]
+}
