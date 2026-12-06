@@ -42,8 +42,9 @@ floor('foyer floor', 0, 7, 9, 13, '#c98d4f', 'FOYER')
 floor('corridor floor', 9, 11, 19, 13, '#c98d4f', 'HALL')
 floor('hall leg floor', 17, 7, 19, 19, '#c98d4f')
 floor('back hall floor', 19, 7, 23.5, 10.5, '#c98d4f', 'LAUNDRY')
-floor('studio a floor', 9.0, 7, 15.5, 11, '#3a3346', 'STUDIO A')
-floor('booth floor', 15.5, 7.5, 17, 10.5, '#332d3f')
+floor('studio a floor', 9.0, 7, 13.5, 11, '#3a3346', 'STUDIO A')
+floor('booth a floor', 13.5, 7, 17, 11, '#2c2638', 'BOOTH A')
+floor('booth b floor', 12, 16, 15, 19, '#2c2638', 'BOOTH B')
 floor('studio b floor', 9, 13, 15, 19, '#5c4a3e', 'STUDIO B')
 floor('confessional floor', 15, 13, 17, 16, '#8a5a3a', 'CONFESSIONAL')
 floor('bath floor', 15, 16, 17, 19, '#d9dde2', 'BATH')
@@ -111,7 +112,7 @@ box('lamp 1', [0.9, 5.3, 0], [1.3, 5.7, 1.6], '#f3e2b0'); box('lamp 2', [4.8, 0.
 box('easel', [0.5, 0.4, 0], [1.2, 0.6, 1.7], '#f8f8f8')
 
 # ---------- corridor walls ----------
-wall_x(11, 9, 19, gaps=[(12.4, 13.6), (17, 19)])     # corridor south (Studio A door at 12.4-13.6)
+wall_x(11, 9, 19, gaps=[(12.2, 13.3), (17, 19)])     # corridor south (Studio A door at 12.4-13.6)
 wall_x(13, 9, 17, gaps=[(11.4, 12.6)])               # corridor north (Studio B door)
 wall_y(17, 7, 11)                                     # booth / back hall divider
 wall_y(17, 13, 19, gaps=[(14.0, 14.9), (17.1, 18.0)]) # confessional + bath doors onto the hall leg
@@ -120,22 +121,31 @@ wall_y(15, 13, 19)
 wall_y(19, 7, 10.5, gaps=[(8.0, 9.6)]); wall_y(19, 14.5, 15.0); wall_y(19, 16.1, 19)   # Studio C door 15.0-16.1
 
 # ---------- Studio A (door north, console west, booth east, bench south) ----------
-wall_y(15.5, 7, 11, gaps=[(8.0, 10.0)]); win(15.45, 8.0, 15.55, 10.0)
-wall_x(7.5, 15.5, 17); wall_x(10.5, 15.5, 17)
-box('studio a door', [12.4, 10.9, 0], [13.6, 11.0, 2.1], '#4a3a52', wall=True)
-box('red light', [12.85, 10.85, 2.2], [13.15, 11.0, 2.4], '#ff3344')
-box('console A', [9.65, 7.9, 0], [10.6, 10.1, 0.95], '#3c3f4a', label='console')
-box('console A top', [9.7, 8.0, 0.95], [10.55, 10.0, 1.0], '#2fb7a8')
-box('chair A', [10.9, 8.75, 0], [11.4, 9.25, 0.95], '#18181c')
-box('bench A', [11.0, 7.15, 0], [14.5, 7.7, 0.75], '#b07a50')
-box('mic', [16.1, 8.8, 0], [16.4, 9.1, 1.6], '#111114'); 
-for i in range(5): box('frame', [11.2 + i * 0.65, 7.1, 1.5], [11.7 + i * 0.65, 7.18, 1.9], '#e8d3a8', wall=True)
+wall_y(13.5, 7, 11, gaps=[(7.5, 9.9), (10.05, 10.85)]); win(13.45, 7.5, 13.55, 9.9)
+box('booth a door', [13.45, 10.05, 0], [13.55, 10.85, 2.1], '#4a3a52', wall=True)
+
+box('studio a door', [12.2, 10.9, 0], [13.3, 11.0, 2.1], '#4a3a52', wall=True)
+box('red light', [12.6, 10.85, 2.2], [12.9, 11.0, 2.4], '#ff3344')
+box('console A', [10.6, 7.9, 0], [11.55, 10.1, 0.95], '#3c3f4a', label='console')
+box('console A top', [10.65, 8.0, 0.95], [11.5, 10.0, 1.0], '#2fb7a8')
+box('chair A', [9.85, 8.75, 0], [10.35, 9.25, 0.95], '#18181c')
+box('bench A', [9.4, 7.15, 0], [12.9, 7.7, 0.75], '#b07a50')
+box('booth a mic 1', [15.0, 8.6, 0], [15.3, 8.9, 1.6], '#111114'); box('booth a mic 2', [15.9, 9.6, 0], [16.2, 9.9, 1.6], '#111114')
+box('booth a keyboard', [14.0, 7.3, 0], [15.6, 7.75, 0.9], '#26262c'); box('keys', [14.05, 7.35, 0.9], [15.55, 7.55, 0.92], '#f4f4f4')
+box('booth a amp', [16.1, 7.3, 0], [16.75, 7.8, 0.7], '#3a2a20'); box('booth a stool', [14.4, 9.9, 0], [14.8, 10.3, 0.7], '#7a4a2a')
+box('booth a foam', [16.8, 7.2, 0], [16.9, 10.8, 2.6], '#2b2830', wall=True); 
+for i in range(5): box('frame', [9.7 + i * 0.65, 7.1, 1.5], [10.2 + i * 0.65, 7.18, 1.9], '#e8d3a8', wall=True)
 
 # ---------- Studio B (turned 180: door + window south onto the corridor) ----------
 box('studio b door', [11.4, 13.0, 0], [12.6, 13.1, 2.1], '#4a3a52', wall=True)
-box('producer desk', [14.0, 14.2, 0], [14.8, 16.8, 0.8], '#6a4a35')
+box('producer desk', [14.0, 13.6, 0], [14.8, 15.8, 0.8], '#6a4a35'); box('desk screen', [14.55, 14.3, 0.8], [14.7, 15.1, 1.3], '#43e0c8')
+box('desk chair', [13.2, 14.45, 0], [13.7, 14.95, 0.95], '#18181c')
+wall_x(16, 12, 15, gaps=[(12.6, 14.6)]); win(12.6, 15.95, 14.6, 16.05)
+wall_y(12, 16, 19, gaps=[(17.8, 18.7)]); box('booth b door', [11.95, 17.8, 0], [12.05, 18.7, 2.1], '#4a3a52', wall=True)
+box('booth b mic', [13.4, 17.3, 0], [13.7, 17.6, 1.6], '#111114'); box('booth b stool', [13.9, 17.9, 0], [14.3, 18.3, 0.7], '#7a4a2a')
+box('booth b guitar stand', [14.3, 16.4, 0], [14.7, 16.8, 1.0], '#a8642e'); box('booth b foam', [14.85, 16.1, 0], [14.92, 18.9, 2.6], '#2b2830', wall=True)
 box('sofa B', [9.2, 14.0, 0], [10.1, 16.6, 0.8], '#6d5f8a')
-box('writing desk', [10.8, 18.1, 0], [13.2, 18.8, 0.8], '#7a5a40')
+
 box('armchair', [9.3, 17.6, 0], [10.2, 18.6, 0.8], '#8a6f9a')
 
 # ---------- confessional, bath ----------
