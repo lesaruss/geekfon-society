@@ -5,8 +5,11 @@ Model: the torso is a vertical cylinder. A flat print is wrapped around it,
 centered on the garment's center-front (CF) line. Per view we measure four
 anchors on the sheet (read off a grid overlay, see grid.py):
 
-  neck_cf   (x, y)  lowest point of the outer collar seam, on center front
-  waist_cf  (x, y)  center front at the waist (hem center, or knot of a tied layer)
+  neck_cf   (x, y)  x = MIDDLE OF THE NECK (halfway between the two neck outlines,
+                    just above the collar); y = bottom of the collar seam
+  waist_cf  (x, y)  optional. Omit it (the default, Sean 2026-12-06): the CF line
+                    runs straight down from the middle of the neck. Give it only
+                    for a body that visibly leans.
   edge_l_x, edge_r_x  torso silhouette at row edge_y (below the sleeves)
 
 From these: silhouette center c and radius R, CF slant (shear), and the body
@@ -35,9 +38,13 @@ def garment_mask(reg, rule):
     return np.asarray(im).astype(np.float32) / 255
 
 def place(A, P, view, spec):
-    (nx, ny), (wx, wy) = view['neck_cf'], view['waist_cf']
+    (nx, ny) = view['neck_cf']
     ey, el, er = view['edge_y'], view['edge_l_x'], view['edge_r_x']
-    slope = (wx - nx) / (wy - ny)              # CF x drift per pixel down
+    if view.get('waist_cf'):
+        wx, wy = view['waist_cf']
+        slope = (wx - nx) / (wy - ny)          # CF x drift per pixel down
+    else:
+        slope = 0.0                            # default: vertical line from the middle of the neck
     R = (er - el) / 2
     c_at = lambda y: (el + er) / 2 + slope * (y - ey)   # silhouette center follows the slant
     cf_at = lambda y: nx + slope * (y - ny)
@@ -82,7 +89,8 @@ def main(cfg_path):
         ox, oy = v.get('origin', (0, 0))
         vv = dict(v)
         vv['neck_cf'] = (v['neck_cf'][0] + ox, v['neck_cf'][1] + oy)
-        vv['waist_cf'] = (v['waist_cf'][0] + ox, v['waist_cf'][1] + oy)
+        if v.get('waist_cf'):
+            vv['waist_cf'] = (v['waist_cf'][0] + ox, v['waist_cf'][1] + oy)
         vv['edge_y'] = v['edge_y'] + oy; vv['edge_l_x'] = v['edge_l_x'] + ox; vv['edge_r_x'] = v['edge_r_x'] + ox
         report.append(place(A, P, vv, cfg['spec']))
     Image.fromarray(A.astype(np.uint8)).save(cfg['out'])

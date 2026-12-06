@@ -1,6 +1,0 @@
-{"sheet":"logan.png","print":"print-v2c.png","out":"logan-house-sheet-v2.png",
- "spec":{"width_frac":0.55,"top_frac":0.15,"garment":"black"},
- "views":[
-  {"name":"front","origin":[250,560],"neck_cf":[440,172],"waist_cf":[385,1120],"edge_y":800,"edge_l_x":157,"edge_r_x":700},
-  {"name":"three-quarter","origin":[1290,560],"neck_cf":[480,204],"waist_cf":[410,1120],"edge_y":800,"edge_l_x":200,"edge_r_x":727}
- ]}
