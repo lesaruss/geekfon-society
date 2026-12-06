@@ -39,6 +39,7 @@ box('control room back wall a', [0,-3.65,0], [3.2,-3.5,2.75], '#5a4c6a', report=
 box('control room back wall b', [4.1,-3.65,0], [4.5,-3.5,2.75], '#5a4c6a', report=False, **W_)
 box('control room back lintel', [3.2,-3.65,2.1], [4.1,-3.5,2.75], '#5a4c6a', report=False, **W_)
 box('control room door', [3.2,-3.6,0], [4.1,-3.54,2.1], '#8a5530', label='CR BACK DOOR', **W_)
+box('control room west lining', [0,-3.5,0], [0.04,0.35,2.75], '#5a4c6a', report=False, **W_)
 box('control room ceiling', [0,-3.65,2.75], [4.5,0.5,2.9], '#f4f4f6', ceiling=True, report=False)
 # control room contents
 box('console', [1.25,-0.45,0], [3.25,0.2,0.85], '#3c3f4a', label='CONSOLE')
@@ -79,7 +80,7 @@ for o in O:
 cams = [
  {"name":"overhead","type":"ortho_top","bounds":[-2.5,-4.0,9.5,7.5],"cut_height":1.2,"size":[1600,1534]},
  {"name":"north","type":"persp","pos":[4.5,1.3,1.6],"look":[4.5,7,1.5],"fov":72},
- {"name":"south","type":"persp","pos":[4.6,6.4,1.6],"look":[4.0,0,1.35],"fov":72},
+ {"name":"south","type":"persp","pos":[3.3,6.4,1.6],"look":[3.9,0,1.35],"fov":72},
  {"name":"west","type":"persp","pos":[8.0,4.4,1.6],"look":[0,1.6,1.35],"fov":72},
  {"name":"east","type":"persp","pos":[1.2,4.2,1.6],"look":[9,3.6,1.4],"fov":72},
 ]

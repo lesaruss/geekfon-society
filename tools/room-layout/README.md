@@ -26,6 +26,14 @@ after the Studio C control room and foyer stair drifted between angles.)
 5. **Change requests** change the layout file, re-render the blockouts, re-paint every affected
    view. Never patch one painting by itself.
 
+## Lessons from the Studio C pilot (2026-12-06)
+- Place each camera so every key object is clearly visible in the blockout. An object hidden
+  behind a wall gets invented somewhere else (the control room back door appeared on the wrong
+  side until the south camera moved 1.3 m west so the door showed through the window).
+- Never use a flawed painting as a reference for its own fix: the model copies the flaw back.
+- A small wrong patch on a finished plate can be painted out locally (sample the surrounding
+  color) instead of re-generating.
+
 ## Uploading blockouts
 upload.higgsfield.ai is blocked from the Claude container, so run the same script in the
 Higgsfield sandbox (`sandbox_exec`), check md5 against the local render, and PUT from there.
