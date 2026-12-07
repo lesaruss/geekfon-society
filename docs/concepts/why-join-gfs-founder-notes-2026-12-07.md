@@ -32,6 +32,30 @@ LoLA takes the energy of the founder message and tours GeekFon Society so people
 - Example: "Hey [streaming platform], you don't want us? We built our own." (Verify the facts before naming any company.)
 - "We hear you, we don't agree with everything happening in AI, and it is the only chance right now not to fall behind. You can hate AI, but the genie is not going back in the bottle. Don't fall behind."
 
+## Round 2 (Sean, 2026-12-07)
+
+### The movement
+- Chapters. A resistance with no one leading the AI charge yet. Not "joining the side of the robots."
+- This is the leveling up, the 5D everyone talked about: "How did you think it was gonna be? A magical beam?" It happens through the technology, and it takes a few people.
+- Lots of low-effort work will flood in; those people tire out. Doing it well is a labor of love, and unique systems are hard to copy.
+- If everybody can draw, make videos and podcasts, the next level is the person who pieces it all together into a universe. Sean is building universes and multiverses, and bridging digital to physical (LESARUSS), then bringing people along.
+
+### Membership: paid, by application (replaces the round 1 "free" note)
+- "No free." Scarcity principle. Looking for dedicated people who will not sign up and disappear.
+- $11 a month: every song, playlists, create your own radio station, upload one artist.
+- Each additional artist is another $11 a month. Producers can own several artists.
+- Each artist gets their own GeekFon-style page from a template (like MySpace): photos, press page, shareable.
+- Members appear in the Society section, not on the radio or as featured.
+
+### Three tiers of exposure
+1. Society section: every member.
+2. GeekFon radio stations (main feed): carefully curated, by song, never the whole catalog. The highest bar. Content must fit the programming (uplifting, bars). Members are never added to the roster (GeekFon cannot control them).
+3. Underground station (new): vote-based. Members submit songs; the top 100 by votes stay in rotation; when a song is voted up past it, the last one drops. Any content within the Society rules. The people decide.
+- Points can push a member's song onto a Society radio (mixed bag).
+
+### Conflict with locked canon
+canon-geekfon-album-model (active, v21) retired $11/month all-access on 2026-09-27 ("a hard pill to swallow... you barely pay 11 bucks for Apple Music"). Fan pricing there: $11 per album one-time, $111 lifetime, $11 pre-order. Round 2 brings back an $11 monthly plan. Needs Sean's explicit call before canon changes.
+
 ## Open decisions
 1. One door or two: do listeners join instantly while creators apply, or does everyone apply?
 2. Naming a real platform in ads: only with a verified, public fact behind it.
