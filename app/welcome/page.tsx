@@ -166,6 +166,14 @@ const ARTISTS: ArtistCard[] = [
       { title: "Fall Into Rhythm", url: SUPA_AUDIO + "vuka/fall-into-rhythm.mp3", full: true },
     ],
   },
+  {
+    slug: "vow", name: "VOW", initial: "V", accent: "#1E3A8A",
+    genre: "Southern Hip-Hop / Miramar, Florida", tagline: "Southern trap that makes you move, then makes you think.",
+    heroUrl: SUPA_MEDIA + "vow/portraits/music.png",
+    tracks: [
+      { title: "Stand On It", url: SUPA_AUDIO + "vow/stream/vow-stand-on-it-1796601516631.mp3", full: true },
+    ],
+  },
 ];
 
 const ROLE_META: Record<Role, { label: string; tagline: string; accent: string; icon: ReactElement }> = {
@@ -316,13 +324,14 @@ const PREVIEW: Record<string, { title: string; path: string }> = {
   "likkle-bro":         { title: "Let Em",                 path: "likkle-bro/let-em.mp3" },
   "likkle-sis":         { title: "No Te Me Montes",       path: "likkle-sis/no-te-me-montes.mp3" },
   "mr-russell":         { title: "Super Nintendo Sega Genesis Solo Mix", path: "mr-russell/super-nintendo-sega-genesis-solo-mix.mp3" },
+  "vow":                { title: "Stand On It",            path: "vow/stream/vow-stand-on-it-1796601516631.mp3" },
 };
 // Same order as the live /roster page (ARTIST_ORDER), so this dropdown always matches
 // whoever is actually promoted to the roster.
 const TOUR_ARTIST_ORDER = [
   "roxanne", "lex-from-brixton", "shamanic-resin", "riku",
   "straight-and-narrow", "nilo-wave", "rustblood-prophets", "mad-tings",
-  "vuka", "likkle-bro", "likkle-sis", "mr-russell",
+  "vuka", "likkle-bro", "likkle-sis", "mr-russell", "vow",
 ];
 const FEATURED: ArtistCard[] = TOUR_ARTIST_ORDER.map((s) => {
   const base = ARTISTS.find((a) => a.slug === s)!;
