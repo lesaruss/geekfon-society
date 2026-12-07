@@ -21,7 +21,7 @@ import { plainDashes, type ArtistPageData, type RosterArtist, type RosterData, t
 type Profile = {
   name?: string; tagline?: string; bio?: string | string[]; shortBio?: string; quote?: string; genre?: string; location?: string;
   pills?: ({ label?: string } | string)[]; accent?: string; cutoutUrl?: string; profileUrl?: string; heroUrl?: string;
-  chatAvatar?: string; videoThumbUrl?: string; unlisted?: boolean; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
+  chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
   news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null }[];
 };
 type ArtistRow = { slug: string; name: string | null; profile: Profile | null; updated_at?: string | null };
@@ -204,7 +204,7 @@ export async function loadArtistPage(rawSlug: string): Promise<ArtistPageData | 
 }
 
 /** Basic facts for metadata (works with the anon key). */
-export async function loadArtistMeta(rawSlug: string): Promise<{ slug: string; name: string; description: string; image: string | null; unlisted: boolean } | null> {
+export async function loadArtistMeta(rawSlug: string): Promise<{ slug: string; name: string; description: string; image: string | null } | null> {
   const slug = depotSlug(rawSlug.toLowerCase());
   if (!/^[a-z0-9-]{1,64}$/.test(slug)) return null;
   const [row] = await artistRows([slug]);
@@ -216,7 +216,6 @@ export async function loadArtistMeta(rawSlug: string): Promise<{ slug: string; n
     name,
     description: p.tagline ? plainDashes(p.tagline) : `${name} is an original artist on GeekFon Society.`,
     image: bust(p.tabPortraits?.music || p.profileUrl || p.heroUrl, row.updated_at),
-    unlisted: p.unlisted === true,
   };
 }
 
@@ -242,9 +241,7 @@ export async function loadRoster(): Promise<RosterData> {
 
   // The roster in the order the home lineup uses, then anyone else with songs.
   const order: string[] = [...ARTIST_ORDER];
-  // profile.unlisted (a new artist before launch, e.g. VOW 2026-12-07): the page
-  // works by direct link but stays off the roster until the flag is removed.
-  for (const [slug, n] of counts) if (n > 0 && !order.includes(slug) && bySlug.has(slug) && bySlug.get(slug)!.profile?.unlisted !== true) order.push(slug);
+  for (const [slug, n] of counts) if (n > 0 && !order.includes(slug) && bySlug.has(slug)) order.push(slug);
 
   const artists: RosterArtist[] = order.flatMap(slug => {
     const r = bySlug.get(slug);

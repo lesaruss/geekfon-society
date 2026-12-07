@@ -29,8 +29,6 @@ type Member = { name?: string; color?: string; chatAvatar?: string; img?: string
 export const memberSlug = (name: string) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const LEAVE_OUT = new Set(["v", "mr-russell"]);
-// Unlisted artists (profile.unlisted, not launched yet) stay out of the chat cast too.
-const listed = (a: { slug: string; profile?: Record<string, unknown> | null }) => !LEAVE_OUT.has(a.slug) && a.profile?.unlisted !== true;
 // Non-roster figures who take part in the chat: slug -> character_agents slug.
 const FIGURES = ["logan", "lola"];
 // Chat usernames that differ from the character's name.
@@ -53,7 +51,7 @@ export async function loadChatCast(sb: SupabaseClient): Promise<ChatCastMember[]
   const voice = new Map((agents ?? []).map((a: { slug: string; display_name: string }) => [a.slug, a.display_name]));
 
   const roster: ChatCastMember[] = (artists ?? [])
-    .filter(listed)
+    .filter((a: { slug: string }) => !LEAVE_OUT.has(a.slug))
     .map((a: { slug: string; name: string; profile: Record<string, unknown> | null }) => ({
       slug: a.slug,
       name: a.name,
@@ -63,7 +61,7 @@ export async function loadChatCast(sb: SupabaseClient): Promise<ChatCastMember[]
     }));
 
   const members: ChatCastMember[] = (artists ?? [])
-    .filter(listed)
+    .filter((a: { slug: string }) => !LEAVE_OUT.has(a.slug))
     .flatMap((a: { slug: string; name: string; profile: Record<string, unknown> | null }) =>
       ((Array.isArray(a.profile?.members) ? a.profile!.members : []) as Member[])
         .filter(m => m?.name)
