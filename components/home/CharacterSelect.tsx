@@ -63,6 +63,8 @@ const ARTIST_CITY: Record<string, string> = {
   "lex-from-brixton": "london", "likkle-bro": "london", "likkle-sis": "london", "mad-tings": "london",
   "mr-russell": "nyc", "nilo-wave": "orlando", "riku": "tokyo", "roxanne": "tokyo",
   "rustblood-prophets": "berlin", "shamanic-resin": "seoul", "straight-and-narrow": "nashville", "vuka": "johannesburg",
+  // VOW is South Florida; Orlando is the nearest skyline drawn so far.
+  "vow": "orlando",
 };
 const CHAT_MS = 6500;
 
