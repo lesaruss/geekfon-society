@@ -124,6 +124,13 @@ No conflict after all: canon-geekfon-album-model already reversed the monthly re
 - Payouts to artists: payout rails, tax forms, minimum payout, refunds and chargebacks.
 - How Human is verified, and whether a song can be mixed (human vocals, AI production).
 
+## Round 6 (Sean, 2026-12-07)
+- "When platforms aren't willing to go with where innovation is taking us, the innovations take over the platform."
+- Industries that refused innovation died one by one. This is the next level of that; nothing like it has existed before.
+- "Do they want to be forgotten like Borders? Or do they want to be the next Googles, the next Amazons, the next Apples that are helping to shape where society goes next?"
+- GeekFon Society finds the people willing to get messy, figure out what this gets to be, and not let those companies dictate it.
+- Sean: "I think this is solid." Founder manifesto draft v1: docs/concepts/pulse-founder-manifesto-draft-v1.md
+
 ## Open decisions
 1. One door or two: do listeners join instantly while creators apply, or does everyone apply?
 2. Naming a real platform in ads: only with a verified, public fact behind it.
