@@ -101,6 +101,29 @@ No conflict after all: canon-geekfon-album-model already reversed the monthly re
 - Not necessarily pro AI: pro leveling yourself up without losing who you are.
 - "How do you leverage this tool and not lose yourself in the process? We do it by building a community around it."
 
+## Round 5 (Sean, 2026-12-07)
+
+### Ticketed showcases
+- Sell tickets like any concert: $11.
+- Artists sell the tickets and get 50% of what comes in ($5.50 of an $11 ticket).
+- The show is already produced and locked; it plays live for everyone in the room at once.
+- In the room: check in, chat, live react, vote. Only ticket holders see it live.
+- After: ticket holders get the replay, and that's it.
+- Pilot it with our own event first ("our own telethon could be that"). That showcases the platform. (No telethon record in canon or the repo yet.)
+
+### Artist pay-per-view
+- Any artist can run their own pay-per-view on the same 50% split. It shows up on their page.
+- The point: give artists a real revenue stream.
+
+### Human artists welcome
+- Artists who don't use AI and make their own music and videos can join just to use the platform. "Come on board. We'll show you how."
+- Mark them as Human content, the same way other platforms mark us as AI content.
+
+### Open questions (product)
+- Split in a multi-artist showcase: does each artist get 50% of the tickets sold through their own link, or is the 50% shared across the bill?
+- Payouts to artists: payout rails, tax forms, minimum payout, refunds and chargebacks.
+- How Human is verified, and whether a song can be mixed (human vocals, AI production).
+
 ## Open decisions
 1. One door or two: do listeners join instantly while creators apply, or does everyone apply?
 2. Naming a real platform in ads: only with a verified, public fact behind it.
