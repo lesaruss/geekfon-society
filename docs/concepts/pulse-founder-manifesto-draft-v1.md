@@ -4,7 +4,7 @@
 
 By Sean A. Russell, Founder
 
-Draft v1, 2026-12-07, for Sean's edits. Not published.
+Draft v1, 2026-12-07. Approved by Sean ("good to go") and published 2026-12-07 at https://lesaruss.com/pulse/story/geekfon-we-dont-need-your-platforms
 
 ---
 
