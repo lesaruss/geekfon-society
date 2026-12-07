@@ -80,7 +80,7 @@ Then you climb.
 
 - **The Society.** Every member is listed. People find you.
 - **The Underground.** Members submit songs and the people vote. The top 100 stay on the air. Get voted past the cutoff and you push the last song out.
-- **Showcases.** Quarterly, ticketed, in a room with everyone watching live, chatting and voting together. Artists keep half of every ticket.
+- **Showcases.** Quarterly, ticketed, in a room with everyone watching live, chatting and voting together. Every artist gets a ticket link and keeps half of every ticket they sell.
 - **GeekFon Radio.** Hand-picked, one song at a time. The highest bar.
 
 If you make your music without AI and just want a platform that pays you, come on in. We'll mark your work Human, the same way other platforms mark ours as AI.
@@ -104,5 +104,5 @@ Sean
 ## Notes for Sean (not part of the article)
 - Facts to keep accurate: Borders closed in 2011, Blockbuster's last corporate stores closed in 2014, Kodak engineers built an early digital camera in 1975 and Kodak filed for bankruptcy in 2012. I left out any named streaming platform until we have a public fact to cite.
 - I left out "Black Panthers" and kept "chapters" for a later piece.
-- The ladder and prices match canon-geekfon-album-model v22. The 50% payout should only go live once payouts work.
+- The ladder and prices match canon-geekfon-album-model. The 50% is an affiliate commission on our existing affiliate system: each artist signs a W-9 and gets a ticket link.
 - Byline: a founder letter under your name. Tell me if you want it credited as written with V.

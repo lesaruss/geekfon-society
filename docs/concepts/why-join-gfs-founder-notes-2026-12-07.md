@@ -119,10 +119,10 @@ No conflict after all: canon-geekfon-album-model already reversed the monthly re
 - Artists who don't use AI and make their own music and videos can join just to use the platform. "Come on board. We'll show you how."
 - Mark them as Human content, the same way other platforms mark us as AI content.
 
-### Open questions (product)
-- Split in a multi-artist showcase: does each artist get 50% of the tickets sold through their own link, or is the 50% shared across the bill?
-- Payouts to artists: payout rails, tax forms, minimum payout, refunds and chargebacks.
-- How Human is verified, and whether a song can be mixed (human vocals, AI production).
+### Payouts are affiliate commissions (Sean, round 6b)
+- "It's an affiliate. It's a commission. How is it any different than us doing an affiliate link? We have them sign a W-9 and we have an affiliate link."
+- Each artist gets an affiliate ticket link on the existing affiliate system (geekfon.ai/join?ref=CODE, dashboard affiliate portal) and earns 50% of tickets sold through it. Pay-per-view works the same way.
+- Still open: how Human is verified, and mixed songs (human vocals, AI production).
 
 ## Round 6 (Sean, 2026-12-07)
 - "When platforms aren't willing to go with where innovation is taking us, the innovations take over the platform."
