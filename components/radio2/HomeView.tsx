@@ -94,10 +94,11 @@ export default function HomeView() {
         </div>
       </section>
       {outSoon}
+      {/* Meet the artists (Sean, 2026-12-07): every artist on the home page, not four plus a Show all link people missed. */}
       {cast.length ? (
         <section className="shelf meet">
-          <div className="shelf-h"><h2>{t("home.meetArtists")}</h2><Link className="more" href="/roster">{t("home.showAll")}</Link></div>
-          <div className="agrid">{cast.slice(0, 4).map(a => <ArtistCard key={a.slug} a={a} />)}</div>
+          <div className="shelf-h"><h2>{t("home.meetArtists")}</h2></div>
+          <div className="agrid">{cast.map(a => <ArtistCard key={a.slug} a={a} />)}</div>
         </section>
       ) : null}
       <section className="shelf">
