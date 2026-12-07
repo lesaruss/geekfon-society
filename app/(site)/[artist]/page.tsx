@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description: m.description,
     alternates: { canonical: url },
+    ...(m.unlisted ? { robots: { index: false, follow: false } } : {}),
     openGraph: { title, description: m.description, url, siteName: "GeekFon Society", type: "profile", images },
     twitter: { card: m.image ? "summary_large_image" : "summary", title, description: m.description, images: images.map(i => i.url) },
   };
