@@ -73,6 +73,34 @@ No conflict after all: canon-geekfon-album-model already reversed the monthly re
 7. "Everyone should be using AI, but not everyone should be building AI." Building is the hard part, and so is knowing what you build it for.
 8. "No one being told what to do, but shown what to do." That is GeekFon Society and LESARUSS AI.
 
+## Round 4 (Sean, 2026-12-07)
+
+### Positioning
+- GeekFon Society as the official band page for AI artists. "The way we win is by the platform, what we allow them to do."
+
+### Live and showcases
+- Real concerts with AI artists: book a show.
+- Quarterly underground showcases: no GeekFon roster artists, a talent show for members. "Show us what you've got." Members build their platforms off it.
+
+### Full circle: the UCF
+- "My first community was GeekFon Society, just with a different skin: wrestling. Now we do it off music."
+- Canon (sean-origin-story-working-notes-2026-10, cs_ucf): the Ultimate Championship Federation, 10th grade to sophomore year of college, about 6 years. Sean founded and ran it, wrote two full shows a week, judged up to 30 writers, better writing won the match, with championships. It built his work ethic, conflict resolution and web development.
+- The same mechanic now: build your artist, put in the care, and the best work rises to the top.
+
+### How you get to the top
+- Build out your profile. Put time and care into your artist. Think it through.
+- An artist survey at signup so every artist has a backstory.
+- Think about what you are writing about.
+- A slop-free zone: make the best music and product we can, and learn together.
+
+### Learning together
+- "If I learn something on creating videos, I'm going to show it to you because you're part of the society."
+- Members watch the platform improve in real time, every day, month and year, and benefit by supporting it and bringing people in.
+
+### Who it's for
+- Not necessarily pro AI: pro leveling yourself up without losing who you are.
+- "How do you leverage this tool and not lose yourself in the process? We do it by building a community around it."
+
 ## Open decisions
 1. One door or two: do listeners join instantly while creators apply, or does everyone apply?
 2. Naming a real platform in ads: only with a verified, public fact behind it.
