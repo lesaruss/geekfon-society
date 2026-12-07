@@ -53,8 +53,25 @@ LoLA takes the energy of the founder message and tours GeekFon Society so people
 3. Underground station (new): vote-based. Members submit songs; the top 100 by votes stay in rotation; when a song is voted up past it, the last one drops. Any content within the Society rules. The people decide.
 - Points can push a member's song onto a Society radio (mixed bag).
 
-### Conflict with locked canon
-canon-geekfon-album-model (active, v21) retired $11/month all-access on 2026-09-27 ("a hard pill to swallow... you barely pay 11 bucks for Apple Music"). Fan pricing there: $11 per album one-time, $111 lifetime, $11 pre-order. Round 2 brings back an $11 monthly plan. Needs Sean's explicit call before canon changes.
+### Canon
+No conflict after all: canon-geekfon-album-model already reversed the monthly retirement on 2026-12-02 (society_model_2026_12_02). Round 3 confirms it and v22 adds society_model_2026_12_07.
+
+## Round 3 (Sean, 2026-12-07)
+
+### The model, in his words
+"They could purchase the album, so they have it, or they could become a member... if they stop paying their Apple Music subscription, they lose access to the music, but they don't lose access to the things they purchased through iTunes. So that's the same model."
+- Albums let artists monetize: remixes and unreleased tracks inside, pre-orders as a fundraiser for the rest of the songs.
+- "Come bring in your most creative project... not even just about the music. It's about the whole shebang. Inspire each other to get better."
+
+### Article ideas (Sean wants a series)
+1. It's not even about music anymore. It has evolved way past that.
+2. People conflate things: they talk about "the environment" when they mean their environment, how they show up and what they decided to do.
+3. Every specialist is in trouble. "You're going to have to be really good for me to consider paying your pricing versus what I can get through a subscription to Claude."
+4. Generalists will flourish, and only certain generalists can pull it off.
+5. The multi-specialist (Sean's coinage): looks like a generalist on the surface, but has mastered or nearly mastered several skills. A polymath whose "master of none" becomes "master of some."
+6. Thirty years of obsession built to the edge of one person's knowledge, then the knowledge base opens to the universe and execution becomes exponential. The new limit is token budget: money is still the equation, but the goal is closer than ever.
+7. "Everyone should be using AI, but not everyone should be building AI." Building is the hard part, and so is knowing what you build it for.
+8. "No one being told what to do, but shown what to do." That is GeekFon Society and LESARUSS AI.
 
 ## Open decisions
 1. One door or two: do listeners join instantly while creators apply, or does everyone apply?
