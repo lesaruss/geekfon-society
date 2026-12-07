@@ -1,10 +1,11 @@
 // The live roster, shared by the homepage stage, the roster page and the
-// homepage data route. 12 artists (V is administrative and stays out, Sean
-// 2026-07-13. Lord Zorlot is held back until he has songs).
+// homepage data route. 13 artists (V is administrative and stays out, Sean
+// 2026-07-13. Lord Zorlot is held back until he has songs. VOW added
+// 2026-12-06, Sean).
 export const ARTIST_ORDER = [
   "roxanne", "lex-from-brixton", "shamanic-resin", "riku",
   "straight-and-narrow", "nilo-wave", "rustblood-prophets", "mad-tings",
-  "vuka", "likkle-bro", "likkle-sis", "mr-russell",
+  "vuka", "likkle-bro", "likkle-sis", "mr-russell", "vow",
 ] as const;
 
 export type StageArtist = {
