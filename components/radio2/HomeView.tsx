@@ -14,6 +14,8 @@ import { stColor, stInk } from "./radioData";
 import { IcPlay, IcPause, IcHeart, IcHeartSolid, IcLyrics, IcRadio, Eq } from "./icons";
 import { useI18n } from "@/components/i18n/I18n";
 import type { OutSoon } from "@/app/api/radio/out-soon/route";
+import { PulseCard, PULSE_CSS } from "./PulseView";
+import type { PulseStory } from "@/lib/gfsPulse";
 
 export default function HomeView() {
   const S = useShell();
@@ -22,6 +24,13 @@ export default function HomeView() {
   const pv = R.preview;
   // Meet the artists (Sean, 2026-11-15 panel): the cast on the home page, one row, in the Artists page card.
   const [cast, setCast] = useState<RosterArtist[]>([]);
+  // From the Pulse (Sean, 2026-12-07): the newest stories under Meet the artists, so the story leads people back to the artist.
+  const [pulse, setPulse] = useState<PulseStory[]>([]);
+  useEffect(() => {
+    let on = true;
+    fetch("/api/pulse").then(r => (r.ok ? r.json() : null)).then(d => { if (on && d?.stories?.length) setPulse(d.stories.slice(0, 3)); }).catch(() => {});
+    return () => { on = false; };
+  }, []);
   useEffect(() => {
     let on = true;
     fetch("/api/radio/roster").then(r => (r.ok ? r.json() : null)).then(d => { if (on && d?.artists?.length) setCast(d.artists); }).catch(() => {});
@@ -99,6 +108,13 @@ export default function HomeView() {
         <section className="shelf meet">
           <div className="shelf-h"><h2>{t("home.meetArtists")}</h2></div>
           <div className="agrid">{cast.map(a => <ArtistCard key={a.slug} a={a} />)}</div>
+        </section>
+      ) : null}
+      {pulse.length ? (
+        <section className="shelf">
+          <style>{PULSE_CSS}</style>
+          <div className="shelf-h"><h2>{t("home.fromPulse")}</h2><Link className="more" href="/pulse">{t("home.allStories")}</Link></div>
+          <div className="pgrid">{pulse.map(s => <PulseCard key={s.key} s={s} />)}</div>
         </section>
       ) : null}
       <section className="shelf">

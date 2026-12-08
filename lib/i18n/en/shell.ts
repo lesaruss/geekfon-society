@@ -4,6 +4,8 @@ const shell = {
   stationsNav: "Stations",
   heartedSongs: "Hearted songs",
   artists: "Artists",
+  pulse: "Pulse",
+  about: "About",
   you: "You",
   sections: "Sections",
   onTheDial: "On the dial",
