@@ -13,8 +13,8 @@ import { pulseKind, type PulseKind, type PulseStory } from "@/lib/gfsPulse";
 
 export const PULSE_CSS = `
 .gfr .plead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;background:var(--surface);margin:6px 0 26px;border:1px solid var(--line)}
-.gfr .plead .pimg{display:block;aspect-ratio:16/10;background:var(--surface-2)}
-.gfr .plead .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gfr .plead .pimg{display:block;position:relative;min-height:320px;background:var(--surface-2)}
+.gfr .plead .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .gfr .plead .pbody{padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--ac)}
 .gfr .pkick{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
 .gfr .plead h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.025em;line-height:1.02}
@@ -43,7 +43,7 @@ export const PULSE_CSS = `
 .gfr .pfilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .gfr .pabout{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--text)}
 .gfr .pabout:hover{text-decoration:underline}
-@media (max-width:900px){.gfr .plead{grid-template-columns:1fr}.gfr .plead .pbody{border-left:0;border-top:6px solid var(--ac);padding:20px 18px}}
+@media (max-width:900px){.gfr .plead{grid-template-columns:1fr}.gfr .plead .pimg{min-height:0;aspect-ratio:16/10}.gfr .plead .pbody{border-left:0;border-top:6px solid var(--ac);padding:20px 18px}}
 `;
 
 const acStyle = (s: PulseStory) => ({ "--ac": s.accent, "--ac-ink": s.ink } as React.CSSProperties);
