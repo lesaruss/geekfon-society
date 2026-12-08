@@ -21,8 +21,55 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { z } from "npm:zod";
 import { zodOutputFormat } from "npm:@anthropic-ai/sdk/helpers/zod";
+// AI-GUARD START (source supabase/functions/_shared/ai-guard.ts, copied identical into every Claude-calling function; Sean 2026-12-04:
+// "let's put it to the lowest model, and then let's monitor"). Every request to api.anthropic.com/v1/messages from this function: asks
+// ai_usage_gate first (daily budget in ve_site_settings.ai_daily_budget_usd, credit backoff), runs on the lowest-cost model, and is
+// logged to ai_usage with its tokens and an estimated cost. A "credit balance is too low" answer starts a 60-minute backoff.
+const __AIG_FN = 'gfs-chat-writer';
+const __AIG_MODEL = 'claude-haiku-5-5';
+const __aigFetch: typeof fetch = globalThis.fetch.bind(globalThis);
+async function __aigRpc(name: string, args: Record<string, unknown>): Promise<any> {
+  try {
+    const base = Deno.env.get('SUPABASE_URL') || '', key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+    if (!base || !key) return null;
+    const r = await __aigFetch(`${base}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    return r.ok ? await r.json().catch(() => null) : null;
+  } catch { return null; }
+}
+globalThis.fetch = (async (input: any, init?: any) => {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : String(input?.url || '');
+  if (!url.startsWith('https://api.anthropic.com/v1/messages') || url.includes('count_tokens') || url.includes('/batches')) return __aigFetch(input, init);
+  const gate = await __aigRpc('ai_usage_gate', { p_fn: __AIG_FN });
+  if (gate && gate.ok === false) {
+    return new Response(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: `ai_budget: ${gate.reason}` } }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+  }
+  let body: any = null, stream = false;
+  try { body = typeof init?.body === 'string' ? JSON.parse(init.body) : null; } catch { body = null; }
+  if (body && typeof body === 'object') {
+    body.model = __AIG_MODEL;
+    delete body.fallbacks; delete body.temperature; delete body.top_p; delete body.top_k; delete body.speed;
+    if (body.thinking && (body.thinking.type === 'enabled' || body.thinking.budget_tokens)) delete body.thinking;
+    if (!body.stream && (!body.max_tokens || body.max_tokens < 16000)) body.max_tokens = 16000;
+    stream = !!body.stream;
+    const h = new Headers(init?.headers || {});
+    const beta = (h.get('anthropic-beta') || '').split(',').map((s) => s.trim()).filter((s) => s && !s.startsWith('server-side-fallback') && !s.startsWith('fast-mode'));
+    if (beta.length) h.set('anthropic-beta', beta.join(',')); else h.delete('anthropic-beta');
+    init = { ...init, headers: h, body: JSON.stringify(body) };
+  }
+  const res = await __aigFetch(input, init);
+  try {
+    if (stream) { await __aigRpc('ai_usage_log', { p_fn: __AIG_FN, p_model: __AIG_MODEL, p_in: 0, p_out: 0, p_cache_read: 0, p_cache_write: 0, p_ok: res.ok, p_error: res.ok ? 'stream: tokens not read' : `http ${res.status}` }); return res; }
+    const j: any = await res.clone().json().catch(() => null);
+    const u = j?.usage || {};
+    const err = res.ok ? null : String(j?.error?.message || `http ${res.status}`);
+    await __aigRpc('ai_usage_log', { p_fn: __AIG_FN, p_model: j?.model || __AIG_MODEL, p_in: u.input_tokens || 0, p_out: u.output_tokens || 0, p_cache_read: u.cache_read_input_tokens || 0, p_cache_write: u.cache_creation_input_tokens || 0, p_ok: res.ok, p_error: err });
+    if (err && /credit balance is too low/i.test(err)) await __aigRpc('ai_usage_backoff', { p_fn: __AIG_FN, p_minutes: 60 });
+  } catch { /* logging never breaks the call */ }
+  return res;
+}) as typeof fetch;
+// AI-GUARD END
 
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-haiku-5-5";
 const TZ = "America/Los_Angeles"; // story time: the LA house
 const ADMIN_EMAIL = "contact@lesaruss.com";
 // gfs_artists slugs that differ from their character_agents slug.
