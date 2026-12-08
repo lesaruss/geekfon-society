@@ -12,26 +12,26 @@ import { useT } from "@/components/i18n/I18n";
 import { pulseKind, type PulseKind, type PulseStory } from "@/lib/gfsPulse";
 
 export const PULSE_CSS = `
-.gfr .gf-plead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;background:var(--surface);margin:6px 0 26px;border:1px solid var(--line)}
-.gfr .gf-plead .gf-pimg{display:block;position:relative;min-height:320px;background:var(--surface-2)}
-.gfr .gf-plead .gf-pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.gfr .gf-plead .gf-pbody{padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--ac)}
+.gfr .gf-plead{display:grid;grid-template-columns:1fr;gap:0;border-radius:12px;overflow:hidden;background:var(--surface);margin:6px 0 26px;border:1px solid var(--line)}
+.gfr .gf-plead .gf-pimg{display:block;aspect-ratio:16/9;background:var(--surface-2);border-bottom:6px solid var(--ac)}
+.gfr .gf-plead .gf-pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gfr .gf-plead .gf-pbody{padding:22px 26px 24px;display:flex;flex-direction:column;gap:10px}
 .gfr .gf-pkick{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
 .gfr .gf-plead h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.025em;line-height:1.02}
 .gfr .gf-plead h2 a{color:inherit;text-decoration:none}
 .gfr .gf-plead h2 a:hover{text-decoration:underline}
-.gfr .gf-plead p{color:var(--muted);line-height:1.5}
+.gfr .gf-plead p{color:var(--muted);line-height:1.5;max-width:70ch}
 .gfr .gf-pby{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--muted)}
 .gfr .gf-pby img,.gfr .gf-pby .gf-pini{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--ac);color:var(--ac-ink);display:grid;place-items:center;font-size:12px;flex:none}
 .gfr .gf-pby a{color:var(--text);text-decoration:none}
 .gfr .gf-pby a:hover{text-decoration:underline}
-.gfr .gf-pact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.gfr .gf-pact{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
 .gfr .gf-pact .pill.acp{background:var(--ac);color:var(--ac-ink)}
 .gfr .gf-pact .pill.gh{background:var(--surface-3);color:var(--text)}
 .gfr .gf-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .gfr .gf-pcard{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .2s ease, box-shadow .2s ease}
 .gfr .gf-pcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.gfr .gf-pcard .gf-pimg{display:block;aspect-ratio:16/10;background:var(--surface-2);border-bottom:4px solid var(--ac)}
+.gfr .gf-pcard .gf-pimg{display:block;aspect-ratio:16/9;background:var(--surface-2);border-bottom:4px solid var(--ac)}
 .gfr .gf-pcard .gf-pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .gfr .gf-pcard .gf-pin{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
 .gfr .gf-pcard h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;line-height:1.12}
@@ -43,7 +43,7 @@ export const PULSE_CSS = `
 .gfr .gf-pfilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .gfr .gf-pabout{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--text)}
 .gfr .gf-pabout:hover{text-decoration:underline}
-@media (max-width:900px){.gfr .gf-plead{grid-template-columns:1fr}.gfr .gf-plead .gf-pimg{min-height:0;aspect-ratio:16/10}.gfr .gf-plead .gf-pbody{border-left:0;border-top:6px solid var(--ac);padding:20px 18px}}
+@media (max-width:900px){.gfr .gf-plead .gf-pbody{padding:18px 16px 20px}}
 `;
 
 const acStyle = (s: PulseStory) => ({ "--ac": s.accent, "--ac-ink": s.ink } as React.CSSProperties);
@@ -65,7 +65,7 @@ export function PulseCard({ s }: { s: PulseStory }) {
     <article className="gf-pcard" style={acStyle(s)}>
       <span className="gf-pimg">{s.thumb ? <img src={s.thumb} alt="" loading="lazy" /> : null}</span>
       <div className="gf-pin">
-        {s.tag ? <span className="gf-pkick">{s.tag}</span> : null}
+        {s.tag || s.archive ? <span className="gf-pkick">{s.archive ? `From the archives${s.tag ? " · " + s.tag : ""}` : s.tag}</span> : null}
         <h3><a href={s.href}>{s.title}</a></h3>
         {s.blurb ? <p>{s.blurb}</p> : null}
         <By s={s} />

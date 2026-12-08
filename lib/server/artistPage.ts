@@ -23,7 +23,7 @@ type Profile = {
   name?: string; tagline?: string; bio?: string | string[]; shortBio?: string; quote?: string; genre?: string; location?: string;
   pills?: ({ label?: string } | string)[]; accent?: string; cutoutUrl?: string; profileUrl?: string; heroUrl?: string;
   chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
-  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null }[];
+  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null; archive?: string | null }[];
 };
 type ArtistRow = { slug: string; name: string | null; profile: Profile | null; updated_at?: string | null };
 
@@ -291,6 +291,7 @@ export async function loadPulse(): Promise<PulseStory[]> {
         time: Number.isFinite(time) ? time : 0,
         thumb: n.thumb || null,
         href,
+        archive: n.archive || null,
       });
     });
   }

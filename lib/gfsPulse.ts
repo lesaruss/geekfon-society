@@ -16,6 +16,7 @@ export type PulseStory = {
   time: number;          // for sorting, newest first; 0 when the date does not parse
   thumb: string | null;
   href: string;
+  archive: string | null; // "2022": a story run from the GeekFon archives, with a disclosure note in the article
 };
 
 export type PulseKind = "interview" | "behind" | "story";
