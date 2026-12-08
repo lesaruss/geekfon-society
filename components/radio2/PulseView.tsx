@@ -12,46 +12,46 @@ import { useT } from "@/components/i18n/I18n";
 import { pulseKind, type PulseKind, type PulseStory } from "@/lib/gfsPulse";
 
 export const PULSE_CSS = `
-.gfr .plead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;background:var(--surface);margin:6px 0 26px;border:1px solid var(--line)}
-.gfr .plead .pimg{display:block;position:relative;min-height:320px;background:var(--surface-2)}
-.gfr .plead .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.gfr .plead .pbody{padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--ac)}
-.gfr .pkick{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
-.gfr .plead h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.025em;line-height:1.02}
-.gfr .plead h2 a{color:inherit;text-decoration:none}
-.gfr .plead h2 a:hover{text-decoration:underline}
-.gfr .plead p{color:var(--muted);line-height:1.5}
-.gfr .pby{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--muted)}
-.gfr .pby img,.gfr .pby .pini{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--ac);color:var(--ac-ink);display:grid;place-items:center;font-size:12px;flex:none}
-.gfr .pby a{color:var(--text);text-decoration:none}
-.gfr .pby a:hover{text-decoration:underline}
-.gfr .pact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.gfr .pact .pill.acp{background:var(--ac);color:var(--ac-ink)}
-.gfr .pact .pill.gh{background:var(--surface-3);color:var(--text)}
-.gfr .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.gfr .pcard{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .2s ease, box-shadow .2s ease}
-.gfr .pcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.gfr .pcard .pimg{display:block;aspect-ratio:16/10;background:var(--surface-2);border-bottom:4px solid var(--ac)}
-.gfr .pcard .pimg img{width:100%;height:100%;object-fit:cover;display:block}
-.gfr .pcard .pin{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
-.gfr .pcard h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;line-height:1.12}
-.gfr .pcard h3 a{color:inherit;text-decoration:none}
-.gfr .pcard h3 a::after{content:"";position:absolute;inset:0}
-.gfr .pcard{position:relative}
-.gfr .pcard .pby{margin-top:auto;position:relative;z-index:1}
-.gfr .pcard p{color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.gfr .pfilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.gfr .pabout{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--text)}
-.gfr .pabout:hover{text-decoration:underline}
-@media (max-width:900px){.gfr .plead{grid-template-columns:1fr}.gfr .plead .pimg{min-height:0;aspect-ratio:16/10}.gfr .plead .pbody{border-left:0;border-top:6px solid var(--ac);padding:20px 18px}}
+.gfr .gf-plead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;background:var(--surface);margin:6px 0 26px;border:1px solid var(--line)}
+.gfr .gf-plead .gf-pimg{display:block;position:relative;min-height:320px;background:var(--surface-2)}
+.gfr .gf-plead .gf-pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gfr .gf-plead .gf-pbody{padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--ac)}
+.gfr .gf-pkick{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.gfr .gf-plead h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.025em;line-height:1.02}
+.gfr .gf-plead h2 a{color:inherit;text-decoration:none}
+.gfr .gf-plead h2 a:hover{text-decoration:underline}
+.gfr .gf-plead p{color:var(--muted);line-height:1.5}
+.gfr .gf-pby{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.gfr .gf-pby img,.gfr .gf-pby .gf-pini{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--ac);color:var(--ac-ink);display:grid;place-items:center;font-size:12px;flex:none}
+.gfr .gf-pby a{color:var(--text);text-decoration:none}
+.gfr .gf-pby a:hover{text-decoration:underline}
+.gfr .gf-pact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.gfr .gf-pact .pill.acp{background:var(--ac);color:var(--ac-ink)}
+.gfr .gf-pact .pill.gh{background:var(--surface-3);color:var(--text)}
+.gfr .gf-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.gfr .gf-pcard{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .2s ease, box-shadow .2s ease}
+.gfr .gf-pcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.gfr .gf-pcard .gf-pimg{display:block;aspect-ratio:16/10;background:var(--surface-2);border-bottom:4px solid var(--ac)}
+.gfr .gf-pcard .gf-pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gfr .gf-pcard .gf-pin{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.gfr .gf-pcard h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;line-height:1.12}
+.gfr .gf-pcard h3 a{color:inherit;text-decoration:none}
+.gfr .gf-pcard h3 a::after{content:"";position:absolute;inset:0}
+.gfr .gf-pcard{position:relative}
+.gfr .gf-pcard .gf-pby{margin-top:auto;position:relative;z-index:1}
+.gfr .gf-pcard p{color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gfr .gf-pfilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.gfr .gf-pabout{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--text)}
+.gfr .gf-pabout:hover{text-decoration:underline}
+@media (max-width:900px){.gfr .gf-plead{grid-template-columns:1fr}.gfr .gf-plead .gf-pimg{min-height:0;aspect-ratio:16/10}.gfr .gf-plead .gf-pbody{border-left:0;border-top:6px solid var(--ac);padding:20px 18px}}
 `;
 
 const acStyle = (s: PulseStory) => ({ "--ac": s.accent, "--ac-ink": s.ink } as React.CSSProperties);
 
 function By({ s }: { s: PulseStory }) {
   return (
-    <span className="pby">
-      {s.picture ? <img src={s.picture} alt="" loading="lazy" /> : <span className="pini" aria-hidden="true">{s.artistName.charAt(0)}</span>}
+    <span className="gf-pby">
+      {s.picture ? <img src={s.picture} alt="" loading="lazy" /> : <span className="gf-pini" aria-hidden="true">{s.artistName.charAt(0)}</span>}
       <Link href={`/${s.artist}`}>{s.artistName}</Link>
       {s.date ? <span aria-hidden="true">·</span> : null}
       {s.date ? <span>{s.date}</span> : null}
@@ -62,10 +62,10 @@ function By({ s }: { s: PulseStory }) {
 /** One story card. Shared by the Pulse and the home page's From the Pulse shelf. */
 export function PulseCard({ s }: { s: PulseStory }) {
   return (
-    <article className="pcard" style={acStyle(s)}>
-      <span className="pimg">{s.thumb ? <img src={s.thumb} alt="" loading="lazy" /> : null}</span>
-      <div className="pin">
-        {s.tag ? <span className="pkick">{s.tag}</span> : null}
+    <article className="gf-pcard" style={acStyle(s)}>
+      <span className="gf-pimg">{s.thumb ? <img src={s.thumb} alt="" loading="lazy" /> : null}</span>
+      <div className="gf-pin">
+        {s.tag ? <span className="gf-pkick">{s.tag}</span> : null}
         <h3><a href={s.href}>{s.title}</a></h3>
         {s.blurb ? <p>{s.blurb}</p> : null}
         <By s={s} />
@@ -122,25 +122,25 @@ export default function PulseView({ stories }: { stories: PulseStory[] }) {
         <nav className="crumbs" aria-label={t("pulse.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><span aria-current="page">{t("pulse.heading")}</span></nav>
         <h1>{t("pulse.heading")}</h1>
         <p>{t("pulse.intro")}</p>
-        <Link className="pabout" href="/about">{t("pulse.aboutLink")} →</Link>
+        <Link className="gf-pabout" href="/about">{t("pulse.aboutLink")} →</Link>
       </div>
       <div className="filters" role="group" aria-label={t("pulse.filterLabel")}>
         <button type="button" className="fchip" aria-pressed={kind === "all"} onClick={() => setQ("kind", "all")}>{t("pulse.all")}</button>
         {kinds.map(k => <button key={k.slug} type="button" className="fchip" aria-pressed={kind === k.slug} onClick={() => setQ("kind", k.slug)}>{k.name}</button>)}
       </div>
-      <div className="pfilt" role="group" aria-label={t("pulse.filterLabel")}>
+      <div className="gf-pfilt" role="group" aria-label={t("pulse.filterLabel")}>
         <button type="button" className="fchip" aria-pressed={artist === "all"} onClick={() => setQ("artist", "all")}>{t("pulse.everyArtist")}</button>
         {artists.map(a => <button key={a.slug} type="button" className="fchip" aria-pressed={artist === a.slug} onClick={() => setQ("artist", a.slug)}>{a.name}</button>)}
       </div>
       {lead ? (
-        <article className="plead" style={acStyle(lead)} aria-label={t("pulse.lead")}>
-          <a className="pimg" href={lead.href} tabIndex={-1} aria-hidden="true">{lead.thumb ? <img src={lead.thumb} alt="" /> : null}</a>
-          <div className="pbody">
-            {lead.tag ? <span className="pkick">{lead.tag}</span> : null}
+        <article className="gf-plead" style={acStyle(lead)} aria-label={t("pulse.lead")}>
+          <a className="gf-pimg" href={lead.href} tabIndex={-1} aria-hidden="true">{lead.thumb ? <img src={lead.thumb} alt="" /> : null}</a>
+          <div className="gf-pbody">
+            {lead.tag ? <span className="gf-pkick">{lead.tag}</span> : null}
             <h2><a href={lead.href}>{lead.title}</a></h2>
             {lead.blurb ? <p>{lead.blurb}</p> : null}
             <By s={lead} />
-            <div className="pact">
+            <div className="gf-pact">
               <a className="pill acp" href={lead.href}>{t("pulse.read")}</a>
               <button type="button" className="pill gh" onClick={() => tuneTo(st)}>{playing ? <IcPause size={18} /> : <IcPlay size={18} />}{t("pulse.listen", { name: lead.artistName })}</button>
               <Link className="pill gh" href={`/${lead.artist}`}>{t("pulse.meet", { name: lead.artistName })}</Link>
@@ -150,7 +150,7 @@ export default function PulseView({ stories }: { stories: PulseStory[] }) {
       ) : (
         <div className="empty" style={{ marginTop: 18 }}><span>{t("pulse.empty")}</span></div>
       )}
-      {rest.length ? <div className="pgrid">{rest.map(s => <PulseCard key={s.key} s={s} />)}</div> : null}
+      {rest.length ? <div className="gf-pgrid">{rest.map(s => <PulseCard key={s.key} s={s} />)}</div> : null}
     </>
   );
 }

@@ -114,7 +114,7 @@ export default function HomeView() {
         <section className="shelf">
           <style>{PULSE_CSS}</style>
           <div className="shelf-h"><h2>{t("home.fromPulse")}</h2><Link className="more" href="/pulse">{t("home.allStories")}</Link></div>
-          <div className="pgrid">{pulse.map(s => <PulseCard key={s.key} s={s} />)}</div>
+          <div className="gf-pgrid">{pulse.map(s => <PulseCard key={s.key} s={s} />)}</div>
         </section>
       ) : null}
       <section className="shelf">

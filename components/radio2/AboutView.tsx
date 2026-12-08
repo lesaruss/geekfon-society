@@ -8,25 +8,25 @@ import Link from "next/link";
 import { useShell } from "./RadioShell";
 
 const ABOUT_CSS = `
-.gfr .about{max-width:760px;padding-bottom:40px}
-.gfr .about .vhead{padding-bottom:10px}
-.gfr .about .lede{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:18px 0 6px}
-.gfr .about section{margin-top:34px}
-.gfr .about h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px}
-.gfr .about p{color:#d6d6db;line-height:1.65;margin:0 0 12px;font-size:16.5px}
-.gfr .about .ask{font-family:var(--display);font-weight:800;font-size:clamp(20px,2vw,26px);color:var(--text);line-height:1.2;border-left:6px solid #ECE22D;padding:4px 0 4px 16px;margin:18px 0}
-.gfr .about ul{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:10px}
-.gfr .about li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#d6d6db;line-height:1.5}
-.gfr .about li b{color:var(--text);display:block;font-family:var(--display);font-size:17px;margin-bottom:2px}
-.gfr .about .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.gfr .about .cta .gh{background:var(--surface-3);color:var(--text)}
+.gfr .gf-about{max-width:760px;padding-bottom:40px}
+.gfr .gf-about .vhead{padding-bottom:10px}
+.gfr .gf-about .lede{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:18px 0 6px}
+.gfr .gf-about section{margin-top:34px}
+.gfr .gf-about h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px}
+.gfr .gf-about p{color:#d6d6db;line-height:1.65;margin:0 0 12px;font-size:16.5px}
+.gfr .gf-about .ask{font-family:var(--display);font-weight:800;font-size:clamp(20px,2vw,26px);color:var(--text);line-height:1.2;border-left:6px solid #ECE22D;padding:4px 0 4px 16px;margin:18px 0}
+.gfr .gf-about ul{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:10px}
+.gfr .gf-about li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#d6d6db;line-height:1.5}
+.gfr .gf-about li b{color:var(--text);display:block;font-family:var(--display);font-size:17px;margin-bottom:2px}
+.gfr .gf-about .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.gfr .gf-about .cta .gh{background:var(--surface-3);color:var(--text)}
 `;
 
 export default function AboutView() {
   const { setBaseTitle } = useShell();
   useEffect(() => { setBaseTitle("About, GeekFon Society"); }, [setBaseTitle]);
   return (
-    <div className="about">
+    <div className="gf-about">
       <style>{ABOUT_CSS}</style>
       <div className="vhead">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><span aria-current="page">About</span></nav>
