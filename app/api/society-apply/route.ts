@@ -18,10 +18,12 @@ export async function POST(req: NextRequest) {
     const makes = cut(b.makes, 10);
     const artistName = cut(b.artistName, 120);
     const links = cut(b.links, 1000);
+    const artistUrl = cut(b.artistUrl, 500);
     const reason = cut(b.reason, 2000);
     if (!name || !reason || !MAKES.includes(makes)) return NextResponse.json({ error: "Please fill in every required field." }, { status: 400 });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 });
-    if (makes !== "listen" && (!artistName || !links)) return NextResponse.json({ error: "Tell us your artist name and where we can hear your work." }, { status: 400 });
+    if (makes !== "listen" && (!artistName || !artistUrl || !links)) return NextResponse.json({ error: "Tell us your artist name, share a link to your artist and where we can hear your music." }, { status: 400 });
+    if (artistUrl && !/^(https?:\/\/)?[^\s.]+\.[^\s]+$/i.test(artistUrl)) return NextResponse.json({ error: "Please share a working link to your artist." }, { status: 400 });
     if (!b.rulesAgreed) return NextResponse.json({ error: "Please agree to the Society rules." }, { status: 400 });
 
     const sb = createClient(SUPA_URL, SUPA_SERVICE_KEY);
@@ -29,6 +31,7 @@ export async function POST(req: NextRequest) {
       name, email, makes, reason,
       city: cut(b.city, 120) || null,
       artist_name: artistName || null,
+      artist_url: artistUrl ? (/^https?:\/\//i.test(artistUrl) ? artistUrl : "https://" + artistUrl) : null,
       genres: cut(b.genres, 300) || null,
       links: links || null,
       rules_agreed_at: new Date().toISOString(),

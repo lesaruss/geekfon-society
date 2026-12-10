@@ -8,6 +8,7 @@ create table if not exists public.gfs_society_applications (
   email text not null,
   city text,
   artist_name text,
+  artist_url text, -- Sean 2026-12-10: "make them share a link to where I can see their artist now"
   makes text not null check (makes in ('ai','human','both','listen')),
   genres text,
   links text,

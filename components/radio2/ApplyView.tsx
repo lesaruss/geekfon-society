@@ -29,7 +29,7 @@ const APPLY_CSS = `
 .gfr .gf-apply form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
 .gfr .gf-apply label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--text)}
 .gfr .gf-apply label small{font-weight:500;color:var(--muted)}
-.gfr .gf-apply input[type=text],.gfr .gf-apply input[type=email],.gfr .gf-apply textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:15px;font-weight:500;padding:11px 12px;width:100%}
+.gfr .gf-apply input[type=text],.gfr .gf-apply input[type=email],.gfr .gf-apply input[type=url],.gfr .gf-apply textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:15px;font-weight:500;padding:11px 12px;width:100%}
 .gfr .gf-apply textarea{min-height:110px;resize:vertical}
 .gfr .gf-apply input:focus,.gfr .gf-apply textarea:focus{outline:2px solid #ECE22D;outline-offset:1px}
 .gfr .gf-apply .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -77,7 +77,7 @@ const MAKES = [
 export default function ApplyView() {
   const { setBaseTitle } = useShell();
   useEffect(() => { setBaseTitle("Apply to join, GeekFon Society"); }, [setBaseTitle]);
-  const [f, setF] = useState({ name: "", email: "", city: "", makes: "", artistName: "", genres: "", links: "", reason: "", rulesAgreed: false, website: "" });
+  const [f, setF] = useState({ name: "", email: "", city: "", makes: "", artistName: "", artistUrl: "", genres: "", links: "", reason: "", rulesAgreed: false, website: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState<null | { already?: boolean }>(null);
@@ -183,7 +183,8 @@ export default function ApplyView() {
                     <label>Artist name<input type="text" required value={f.artistName} onChange={set("artistName")} /></label>
                     <label>Genres <small>(optional)</small><input type="text" placeholder="Hip hop, synthwave, folk..." value={f.genres} onChange={set("genres")} /></label>
                   </div>
-                  <label>Where can we hear your work? <small>Links to your music, videos or socials</small><textarea required value={f.links} onChange={set("links")} style={{ minHeight: 70 }} /></label>
+                  <label>Link to your artist <small>Where we can see your artist right now: a profile, page or post</small><input type="url" required inputMode="url" placeholder="https://" value={f.artistUrl} onChange={set("artistUrl")} /></label>
+                  <label>Where can we hear your music? <small>Links to your songs or videos</small><textarea required value={f.links} onChange={set("links")} style={{ minHeight: 70 }} /></label>
                 </>
               ) : null}
               <label>Why do you want to join? <textarea required value={f.reason} onChange={set("reason")} /></label>

@@ -9,7 +9,7 @@ const ADMIN_EMAIL = "contact@lesaruss.com";
 const MAKES: Record<string, string> = { ai: "Makes with AI", human: "Human artist", both: "AI and human", listen: "Listener" };
 
 type Application = {
-  id: string; name: string; email: string; city: string | null; artist_name: string | null; makes: string;
+  id: string; name: string; email: string; city: string | null; artist_name: string | null; artist_url: string | null; makes: string;
   genres: string | null; links: string | null; reason: string; rules_version: string; status: string;
   created_at: string; decision_note: string | null;
 };
@@ -75,7 +75,8 @@ export default function SocietyApplicationsPage() {
                 </div>
                 <div className="pa-date">{new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" })}</div>
               </div>
-              {a.links ? <p className="pa-links">{linkify(a.links)}</p> : null}
+              {a.artist_url ? <p className="pa-links">See the artist: <a href={a.artist_url} target="_blank" rel="noreferrer">{a.artist_url}</a></p> : null}
+              {a.links ? <p className="pa-links">Music: {linkify(a.links)}</p> : null}
               <p className="pa-reason">{a.reason}</p>
               <input className="pa-note" placeholder="Note (optional)" value={notes[a.id] || ""} onChange={e => setNotes(n => ({ ...n, [a.id]: e.target.value }))} />
               <div className="pa-actions">
