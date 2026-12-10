@@ -410,7 +410,7 @@ body{overflow:hidden}
   .gfr .rt{gap:0}
   .gfr .mini-prog{display:block;position:absolute;left:8px;right:8px;bottom:0;height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
   .gfr .mini-prog i{display:block;height:100%;width:0;background:var(--text);transition:width .5s linear}
-  .gfr .mtabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:19;height:calc(var(--tabs-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent, rgba(0,0,0,.92) 36%, #000)}
+  .gfr .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:19;height:calc(var(--tabs-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent, rgba(0,0,0,.92) 36%, #000)}
   .gfr .mtabs button,.gfr .mtabs a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:10px;font-size:11px;font-weight:600;color:var(--muted)}
   .gfr .mtabs button[aria-current="page"]{color:var(--text)}
 

@@ -51,3 +51,9 @@ export const IcArtists = ({ size = 22 }: P) => (
 export const IcUser = ({ size = 16 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20.5c0-4.1 3.6-6.5 8-6.5s8 2.4 8 6.5v.5H4z" /></svg>
 );
+export const IcPulse = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h12.5A1.5 1.5 0 0 1 18 5.5V8h1.5A1.5 1.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5V5a1 1 0 0 1 1-1zm14 6v7.5a.5.5 0 0 0 1 0V10zM6 7v4h4V7zm6 0v1.5h4V7zm0 2.5V11h4V9.5zM6 13v1.5h10V13zm0 2.5V17h10v-1.5z" /></svg>
+);
+export const IcInfo = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.2 8v7h2.4v-7zm1.2-4.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" /></svg>
+);

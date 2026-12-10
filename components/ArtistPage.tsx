@@ -1,4 +1,6 @@
 "use client";
+import HousePromo from "@/components/HousePromo";
+import ArticlePromos from "@/components/ArticlePromos";
 import { useState, useEffect, useRef, Fragment } from "react";
 import type { SyntheticEvent } from "react";
 import { createClient } from "@supabase/supabase-js";
@@ -1902,6 +1904,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                       const t = block.trim();
                       if (t === '---') return <hr key={i} className="art-hr" />;
                       if (t.startsWith('#')) return <p key={i} className="art-section-head">{t.slice(1).trim()}</p>;
+                      if (t.startsWith('Note:')) return <p key={i} className="art-note">{t.slice(5).trim()}</p>;
                       if (t.startsWith('Q:')) return <p key={i} className="art-q">{t.slice(2).trim()}</p>;
                       if (t.startsWith('A:')) return <p key={i} className="art-a">{t.slice(2).trim()}</p>;
                       if (t.startsWith('"') && t.endsWith('"')) return <p key={i} className="art-quote">{t}</p>;
@@ -1909,6 +1912,22 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                       return <p key={i}>{lines.map((line: string, j: number) => <span key={j}>{line}{j < lines.length - 1 ? <br /> : null}</span>)}</p>;
                     })}
                   </div>
+                  {/* Up next (Sean, 2026-12-08): under the article, the width of the story, small thumbnails beside the text. */}
+                  {moreArticles.length > 0 && (
+                    <section className="art-more" aria-label={`More from ${name || c.name || "this artist"}`}>
+                      <div className="art-more-head"><span>Up next</span><strong>More from {name || c.name}</strong></div>
+                      {moreArticles.map(n => (
+                        <Link key={n.href} href={n.href} className="art-more-item">
+                          {n.thumb ? <img src={n.thumb} alt="" loading="lazy" /> : <span className="art-more-ph" />}
+                          <div>
+                            {n.tag && <span className="art-more-tag">{n.tag}</span>}
+                            <strong>{n.title}</strong>
+                            {n.date && <em>{n.date}</em>}
+                          </div>
+                        </Link>
+                      ))}
+                    </section>
+                  )}
                   <Link href={`/${slug || (typeof window !== "undefined" ? window.location.pathname.split("/")[1] : "")}${framed ? "?tab=pulse" : ""}`} className="art-back">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" style={{width:16,height:16}}><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
                     Back to {c.name || "Artist"}
@@ -3182,25 +3201,8 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
               onMouseEnter={() => { if (bbTimerRef.current) clearInterval(bbTimerRef.current); }}
               onMouseLeave={() => { const slots = isMobile ? 3 : 2; if (bbTimerRef.current) clearInterval(bbTimerRef.current); bbTimerRef.current = setInterval(() => setBbSlot(s => (s + 1) % slots), 6000); }}
             >
-              {/* What's next (Sean, 2026-10-04): the artist's other articles to
-                  the right of the one being read, like the Press step of the
-                  Support tour. */}
-              {activeArticle && moreArticles.length > 0 && (
-                <section className="art-more" aria-label={`More from ${name || c.name || "this artist"}`}>
-                  <div className="art-more-head"><span>Up next</span><strong>More from {name || c.name}</strong></div>
-                  {moreArticles.map((n, i) => (
-                    <Link key={n.href} href={n.href} className={"art-more-item" + (i === 0 ? " lead" : "")}>
-                      {n.thumb ? <img src={n.thumb} alt="" loading="lazy" /> : <span className="art-more-ph" />}
-                      <div>
-                        {n.tag && <span className="art-more-tag">{n.tag}</span>}
-                        <strong>{n.title}</strong>
-                        {i === 0 && n.blurb && <p>{n.blurb}</p>}
-                        {n.date && <em>{n.date}</em>}
-                      </div>
-                    </Link>
-                  ))}
-                </section>
-              )}
+              {/* Article pages: house promos above the Billboard (Sean, 2026-12-08); Up next moved under the article. */}
+              {activeArticle && <ArticlePromos slug={slug || ""} name={name || c.name || "this artist"} />}
               <div className="bb-label">Billboard</div>
               <div className="bb-rotator">
                 {/* Slide 0: Skyscraper 300x600 */}
@@ -3208,11 +3210,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                   {ad.skyscraperUrl ? (
                     <AdCreative src={ad.skyscraperUrl} link={ad.skyscraperLink} tall imgClassName="bb-ad-img" onClick={() => handleAdClick(ad.skyscraperPlacementId, ad.skyscraperCampaignId)} />
                   ) : (
-                    <div className="bb-placeholder bb-tall">
-                      <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                      <div className="bb-ph-text">Skyscraper</div>
-                      <div className="bb-ph-dim">300 x 600</div>
-                    </div>
+                    <HousePromo kind="tall" />
                   )}
                 </div>
                 {/* Slide 1: Desktop=both stacked / Mobile=primary ad only */}
@@ -3221,31 +3219,19 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                     ad.primaryAdUrl ? (
                       <AdCreative src={ad.primaryAdUrl} link={ad.primaryAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.primaryAdPlacementId, ad.primaryAdCampaignId)} />
                     ) : (
-                      <div className="bb-placeholder">
-                        <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                        <div className="bb-ph-text">Primary Ad</div>
-                        <div className="bb-ph-dim">300 x 250</div>
-                      </div>
+                      <HousePromo kind="primary" />
                     )
                   ) : (
                     <div className="bb-stacked">
                       {ad.primaryAdUrl ? (
                         <AdCreative src={ad.primaryAdUrl} link={ad.primaryAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.primaryAdPlacementId, ad.primaryAdCampaignId)} />
                       ) : (
-                        <div className="bb-placeholder">
-                          <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                          <div className="bb-ph-text">Primary Ad</div>
-                          <div className="bb-ph-dim">300 x 250</div>
-                        </div>
+                        <HousePromo kind="primary" />
                       )}
                       {ad.featureAdUrl ? (
                         <AdCreative src={ad.featureAdUrl} link={ad.featureAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.featureAdPlacementId, ad.featureAdCampaignId)} />
                       ) : (
-                        <div className="bb-placeholder">
-                          <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                          <div className="bb-ph-text">Feature Ad</div>
-                          <div className="bb-ph-dim">300 x 250</div>
-                        </div>
+                        <HousePromo kind="feature" />
                       )}
                     </div>
                   )}
@@ -3256,11 +3242,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                     {ad.featureAdUrl ? (
                       <AdCreative src={ad.featureAdUrl} link={ad.featureAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.featureAdPlacementId, ad.featureAdCampaignId)} />
                     ) : (
-                      <div className="bb-placeholder">
-                        <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                        <div className="bb-ph-text">Feature Ad</div>
-                        <div className="bb-ph-dim">300 x 250</div>
-                      </div>
+                      <HousePromo kind="feature" />
                     )}
                   </div>
                 )}

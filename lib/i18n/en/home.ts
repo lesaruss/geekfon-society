@@ -9,6 +9,8 @@ const home = {
   heartedSongs: "Hearted songs",
   meetArtists: "Meet the artists",
   showAll: "Show all",
+  fromPulse: "From the Pulse",
+  allStories: "All stories",
   outSoon: "Out soon",
   outToday: "Out today",
   inDays_one: "In {count} day",

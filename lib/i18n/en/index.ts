@@ -9,7 +9,8 @@ import home from "./home";
 import artists from "./artists";
 import unlock from "./unlock";
 import common from "./common";
+import pulse from "./pulse";
 
-const en = { shell, artist, chat, pop, you, home, artists, unlock, common };
+const en = { shell, artist, chat, pop, you, home, artists, unlock, common, pulse };
 export default en;
 export type Messages = typeof en;

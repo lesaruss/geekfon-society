@@ -6,6 +6,8 @@ const d: Dict = {
     stationsNav: "Estaciones",
     heartedSongs: "Canciones con corazón",
     artists: "Artistas",
+    pulse: "Pulse",
+    about: "Nosotros",
     you: "Tú",
     sections: "Secciones",
     onTheDial: "En el dial",
