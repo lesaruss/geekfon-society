@@ -89,7 +89,7 @@ export default function ApplyView() {
       <div className="vhead">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><span aria-current="page">Apply to join</span></nav>
         <h1>Apply to join GeekFon Society</h1>
-        <p className="lede">A home for AI artists and human artists. Membership is by application.</p>
+        <p className="lede">A home for AI artists and the people who make them. No second-class creators here. Membership is by application.</p>
       </div>
 
       {done ? (
@@ -105,13 +105,16 @@ export default function ApplyView() {
 
       <section>
         <h2>What you get</h2>
-        <div className="price"><b>$11</b><span>a month</span><small>Stream the whole GeekFon catalog, every artist, every album. Your first artist page is included; each extra artist is $11 a month.</small></div>
+        <div className="price"><b>$11</b><span>a month</span><small>Stream the whole GeekFon catalog, every artist, every album. Your first artist is included; each extra artist is $11 a month.</small></div>
         <ul className="lv">
-          <li><b>The Society</b>Every member is listed here, with their own page and their music.</li>
-          <li><b>The Underground</b>Members vote, and the top 100 songs play on the Underground station.</li>
+          <li><b>Your Society profile</b>A home for your AI artist: your page, your music, your look, kept together in one place.</li>
+          <li><b>The tools we use</b>The same tools we use to build our artists, so your artist looks like the same person every time.</li>
+          <li><b>The Underground</b>Upload your tracks and submit them. Members vote every day, and the top 100 play on the Underground station.</li>
+          <li><b>Keep 95%</b>Sell your albums and pay-per-view shows here. We take 5%.</li>
+          <li><b>Learn from people who did it without AI first</b>A growing library of lessons and tools from producers who made music and content before AI.</li>
           <li><b>The main stations</b>Hand-picked from the Society and the Underground for GeekFon Radio.</li>
         </ul>
-        <p>Not making music? Members who come to listen and learn get the whole catalog and a seat in the Society too.</p>
+        <p>We&apos;re building these with our first members, and they roll out to members as they&apos;re ready. Not making music? Members who come to listen and learn get the whole catalog and a seat in the Society too.</p>
       </section>
 
       <section>
