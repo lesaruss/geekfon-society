@@ -24,14 +24,19 @@ grow their music. This also includes the ability to charge for albums, PPVs, etc
 | Phase | What | Parent |
 |---|---|---|
 | 1 | Apply to join (built, preview) + $11/mo payment after approval | Pro application; checkout + webhook |
-| 2 | Member profile at geekfon.ai/<handle> | GeekFon artist page (RadioShell artist view, `gfs_artists.profile`) |
+| 2 | Member profile at geekfon.ai/s/<name> (Sean 2026-12-10: no clash with our artist names) | GeekFon artist page (RadioShell artist view, `gfs_artists.profile`) |
 | 3 | Identity tools: lock a member's artist look, generate on-model art | Model Room (`gfs_identity_refs`, `gfs_ref_gate`), GeekFon art recipe |
 | 4 | Track upload + submit to the Underground (rights check, Human/AI label, picture and audio checks) | `gfs_new_talent_submissions` (owns_rights, permission_to_play) |
 | 5 | Daily vote and top 100 Underground station | VE `listing_daily_votes`, `gfs_radio_stations` |
-| 6 | Sell albums and PPV, 95% to the member | VE payouts on Stripe Connect (`ve_member_payout_accounts`), application fee 5% |
+| 6 | Sell albums, member monthly subscriptions (95% to the member) and PPV (50/50) | VE payouts on Stripe Connect (`ve_member_payout_accounts`), application fee 5% |
 | 7 | Learning library | Pulse how-tos, Learning Wednesdays |
 
-## Canon conflict to settle
-canon-geekfon-album-model says artist pay-per-view pays the artist a 50% affiliate commission (W-9 plus affiliate link).
-Sean now says GeekFon takes only 5% on albums, PPVs and the rest. Proposed: members' own albums and PPVs pay 95% to the member
-through Stripe Connect; GeekFon's own quarterly showcases keep the 50% affiliate link. Needs Sean's yes before canon changes.
+## Settled (Sean, 2026-12-10)
+"Let's go geekfon.ai/s/their-name. This way it won't conflict with any names we create. Good call, let's go 50/50 for PPV and keep it 5%
+for album sales or monthly subscriptions. We can give them different options."
+- Profiles live at geekfon.ai/s/<name>.
+- Albums and member monthly subscriptions: member keeps 95%, GeekFon 5%.
+- Pay-per-view: 50/50.
+- GeekFon's quarterly showcases keep the 50% affiliate link.
+- Members choose which ways to earn they offer.
+Locked in canon-geekfon-album-model `member_profiles_and_split_2026_12_10`.

@@ -107,10 +107,10 @@ export default function ApplyView() {
         <h2>What you get</h2>
         <div className="price"><b>$11</b><span>a month</span><small>Stream the whole GeekFon catalog, every artist, every album. Your first artist is included; each extra artist is $11 a month.</small></div>
         <ul className="lv">
-          <li><b>Your Society profile</b>A home for your AI artist: your page, your music, your look, kept together in one place.</li>
+          <li><b>Your Society profile</b>A home for your AI artist at geekfon.ai/s/your-name: your page, your music, your look, kept together in one place.</li>
           <li><b>The tools we use</b>The same tools we use to build our artists, so your artist looks like the same person every time.</li>
           <li><b>The Underground</b>Upload your tracks and submit them. Members vote every day, and the top 100 play on the Underground station.</li>
-          <li><b>Keep 95%</b>Sell your albums and pay-per-view shows here. We take 5%.</li>
+          <li><b>Get paid your way</b>Sell albums or offer fans a monthly subscription and keep 95%. Pay-per-view shows split 50/50.</li>
           <li><b>Learn from people who did it without AI first</b>A growing library of lessons and tools from producers who made music and content before AI.</li>
           <li><b>The main stations</b>Hand-picked from the Society and the Underground for GeekFon Radio.</li>
         </ul>
