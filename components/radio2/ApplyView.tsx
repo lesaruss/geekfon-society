@@ -18,7 +18,7 @@ const APPLY_CSS = `
 .gfr .gf-apply .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:#ECE22D;color:#0B0B0C;border-radius:10px;padding:18px 20px;margin:16px 0}
 .gfr .gf-apply .price b{font-family:var(--display);font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .gfr .gf-apply .price span{font-weight:700;font-size:15px}
-.gfr .gf-apply .price small{flex-basis:100%;font-size:14px;font-weight:600}
+.gfr .gf-apply .price small{display:block;margin-top:6px;font-size:14px;font-weight:600}
 .gfr .gf-apply ol,.gfr .gf-apply ul.lv{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:10px}
 .gfr .gf-apply ul.lv{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .gfr .gf-apply li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#d6d6db;line-height:1.5}
@@ -47,8 +47,25 @@ const APPLY_CSS = `
 .gfr .gf-apply .cta .gh{background:var(--surface-3);color:var(--text)}
 .gfr .gf-apply button.pill{border:0;cursor:pointer;justify-self:start;font-size:15px;padding:12px 22px}
 .gfr .gf-apply button.pill:disabled{opacity:.6;cursor:wait}
-@media (max-width:640px){.gfr .gf-apply .two{grid-template-columns:1fr}.gfr .gf-apply button.pill{justify-self:stretch;justify-content:center}}
+.gfr .gf-apply .price{justify-content:space-between;align-items:center}
+.gfr .gf-apply .price .go{border:0;cursor:pointer;background:#0B0B0C;color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:6px}
+.gfr .gf-apply ul.lv{grid-template-columns:repeat(4,1fr)}
+.gfr .gf-apply .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:30px;scroll-margin-top:16px;overflow-x:auto}
+.gfr .gf-apply .tabs button{background:none;border:0;cursor:pointer;color:var(--muted);font:inherit;font-weight:800;font-size:15px;padding:12px 16px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.gfr .gf-apply .tabs button[aria-selected=true]{color:var(--text);border-bottom-color:#ECE22D}
+.gfr .gf-apply .tabs button:hover{color:var(--text)}
+.gfr .gf-apply .panel{padding-top:20px}
+.gfr .gf-apply .panel .next{margin-top:6px}
+@media (max-width:1100px){.gfr .gf-apply ul.lv{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.gfr .gf-apply ul.lv{grid-template-columns:1fr}.gfr .gf-apply .price .go{flex-basis:100%}.gfr .gf-apply .two{grid-template-columns:1fr}.gfr .gf-apply button.pill{justify-self:stretch;justify-content:center}}
 `;
+
+type Tab = "how" | "rules" | "apply";
+const TABS: { k: Tab; label: string }[] = [
+  { k: "how", label: "How it works" },
+  { k: "rules", label: "The rules" },
+  { k: "apply", label: "Your application" },
+];
 
 const MAKES = [
   { v: "ai", label: "I make music with AI" },
@@ -64,6 +81,9 @@ export default function ApplyView() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState<null | { already?: boolean }>(null);
+  // Tabs (Sean, 2026-12-10: "four tiles, and then underneath... tab sections", so there is no long scroll).
+  const [tab, setTab] = useState<Tab>("how");
+  const openTab = (t: Tab) => { setTab(t); requestAnimationFrame(() => document.getElementById("gf-apply-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" })); };
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF(p => ({ ...p, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value }));
   const artist = f.makes && f.makes !== "listen";
@@ -79,7 +99,6 @@ export default function ApplyView() {
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { setErr(d.error || "Something went wrong. Please try again."); return; }
       setDone({ already: !!d.already });
-      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch { setErr("Something went wrong. Please try again."); } finally { setBusy(false); }
   }
 
@@ -92,79 +111,88 @@ export default function ApplyView() {
         <p className="lede">A home for AI artists and the people who make them. No second-class creators here. Membership is by application.</p>
       </div>
 
-      {done ? (
-        <section className="done" aria-live="polite">
-          <h2>{done.already ? "We already have your application" : "Application received"}</h2>
-          <p>{done.already ? "You applied with this email already. We'll be in touch at that address." : "Thank you for applying. We read every application ourselves and will email you with an answer. If you're approved, you'll get a link to start your membership."}</p>
-          <div className="cta">
-            <Link className="pill" href="/pulse">Read the Pulse</Link>
-            <Link className="pill gh" href="/roster">Meet the artists</Link>
-          </div>
+      <section>
+        <div className="price">
+          <div><b>$11</b> <span>a month</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>
+          <button type="button" className="go" onClick={() => openTab("apply")}>Apply now</button>
+        </div>
+        <ul className="lv">
+          <li><b>Your Society profile</b>A home for your AI artist at geekfon.ai/s/your-name: your page, your music, your look.</li>
+          <li><b>Tools and lessons</b>The tools we use to keep an artist looking like the same person, and lessons from producers who made music before AI.</li>
+          <li><b>The Underground</b>Upload your tracks. Members vote every day for the top 100, and the best reach the main stations.</li>
+          <li><b>Get paid your way</b>Sell albums or offer fans a monthly subscription and keep 95%. Pay-per-view shows split 50/50.</li>
+        </ul>
+      </section>
+
+      <div className="tabs" id="gf-apply-tabs" role="tablist" aria-label="Apply to join">
+        {TABS.map(x => (
+          <button key={x.k} type="button" role="tab" id={"tab-" + x.k} aria-controls={"panel-" + x.k} aria-selected={tab === x.k} onClick={() => setTab(x.k)}>{x.label}</button>
+        ))}
+      </div>
+
+      {tab === "how" ? (
+        <section className="panel" role="tabpanel" id="panel-how" aria-labelledby="tab-how">
+          <ol>
+            <li><b>Apply</b>Tell us who you are and what you make. It takes a few minutes.</li>
+            <li><b>We review</b>A real person reads every application.</li>
+            <li><b>Start your membership</b>Approved? You get a link to start at $11 a month. You only pay once you&apos;re in.</li>
+          </ol>
+          <p>We&apos;re building the profile, tools and Underground with our first members, and they roll out as they&apos;re ready. Not making music? Members who come to listen and learn are welcome too.</p>
+          <button type="button" className="pill next" onClick={() => setTab("rules")}>Next: the rules</button>
         </section>
       ) : null}
 
-      <section>
-        <h2>What you get</h2>
-        <div className="price"><b>$11</b><span>a month</span><small>Stream the whole GeekFon catalog, every artist, every album. Your first artist is included; each extra artist is $11 a month.</small></div>
-        <ul className="lv">
-          <li><b>Your Society profile</b>A home for your AI artist at geekfon.ai/s/your-name: your page, your music, your look, kept together in one place.</li>
-          <li><b>The tools we use</b>The same tools we use to build our artists, so your artist looks like the same person every time.</li>
-          <li><b>The Underground</b>Upload your tracks and submit them. Members vote every day, and the top 100 play on the Underground station.</li>
-          <li><b>Get paid your way</b>Sell albums or offer fans a monthly subscription and keep 95%. Pay-per-view shows split 50/50.</li>
-          <li><b>Learn from people who did it without AI first</b>A growing library of lessons and tools from producers who made music and content before AI.</li>
-          <li><b>The main stations</b>Hand-picked from the Society and the Underground for GeekFon Radio.</li>
-        </ul>
-        <p>We&apos;re building these with our first members, and they roll out to members as they&apos;re ready. Not making music? Members who come to listen and learn get the whole catalog and a seat in the Society too.</p>
-      </section>
+      {tab === "rules" ? (
+        <section className="panel" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules">
+          <ol>
+            {SOCIETY_RULES.map(r => <li key={r.title}><b>{r.title}</b>{r.body}</li>)}
+          </ol>
+          <button type="button" className="pill next" onClick={() => setTab("apply")}>Next: your application</button>
+        </section>
+      ) : null}
 
-      <section>
-        <h2>How it works</h2>
-        <ol>
-          <li><b>Apply</b>Tell us who you are and what you make. It takes a few minutes.</li>
-          <li><b>We review</b>A real person reads every application.</li>
-          <li><b>Start your membership</b>Approved? You get a link to start at $11 a month. You only pay once you're in.</li>
-        </ol>
-      </section>
-
-      <section id="rules">
-        <h2>The Society rules</h2>
-        <ol>
-          {SOCIETY_RULES.map(r => <li key={r.title}><b>{r.title}</b>{r.body}</li>)}
-        </ol>
-      </section>
-
-      {!done ? (
-        <section id="apply">
-          <h2>Your application</h2>
-          <form onSubmit={submit} noValidate>
-            <div className="two">
-              <label>Your name<input type="text" required autoComplete="name" value={f.name} onChange={set("name")} /></label>
-              <label>Email<input type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></label>
-            </div>
-            <label>City <small>(optional)</small><input type="text" autoComplete="address-level2" value={f.city} onChange={set("city")} /></label>
-            <fieldset>
-              <legend>What brings you here?</legend>
-              <div className="opts">
-                {MAKES.map(m => (
-                  <label key={m.v} className="opt"><input type="radio" name="makes" value={m.v} checked={f.makes === m.v} onChange={set("makes")} />{m.label}</label>
-                ))}
+      {tab === "apply" ? (
+        <section className="panel" role="tabpanel" id="panel-apply" aria-labelledby="tab-apply">
+          {done ? (
+            <div className="done" aria-live="polite">
+              <h2>{done.already ? "We already have your application" : "Application received"}</h2>
+              <p>{done.already ? "You applied with this email already. We'll be in touch at that address." : "Thank you for applying. We read every application ourselves and will email you with an answer. If you're approved, you'll get a link to start your membership."}</p>
+              <div className="cta">
+                <Link className="pill" href="/pulse">Read the Pulse</Link>
+                <Link className="pill gh" href="/roster">Meet the artists</Link>
               </div>
-            </fieldset>
-            {artist ? (
-              <>
-                <div className="two">
-                  <label>Artist name<input type="text" required value={f.artistName} onChange={set("artistName")} /></label>
-                  <label>Genres <small>(optional)</small><input type="text" placeholder="Hip hop, synthwave, folk..." value={f.genres} onChange={set("genres")} /></label>
+            </div>
+          ) : (
+            <form onSubmit={submit} noValidate>
+              <div className="two">
+                <label>Your name<input type="text" required autoComplete="name" value={f.name} onChange={set("name")} /></label>
+                <label>Email<input type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></label>
+              </div>
+              <label>City <small>(optional)</small><input type="text" autoComplete="address-level2" value={f.city} onChange={set("city")} /></label>
+              <fieldset>
+                <legend>What brings you here?</legend>
+                <div className="opts">
+                  {MAKES.map(m => (
+                    <label key={m.v} className="opt"><input type="radio" name="makes" value={m.v} checked={f.makes === m.v} onChange={set("makes")} />{m.label}</label>
+                  ))}
                 </div>
-                <label>Where can we hear your work? <small>Links to your music, videos or socials</small><textarea required value={f.links} onChange={set("links")} style={{ minHeight: 70 }} /></label>
-              </>
-            ) : null}
-            <label>Why do you want to join? <textarea required value={f.reason} onChange={set("reason")} /></label>
-            <label className="hp" aria-hidden="true">Website<input type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label>
-            <label className="agree"><input type="checkbox" checked={f.rulesAgreed} onChange={set("rulesAgreed")} />I&apos;ve read the Society rules and agree to follow them.</label>
-            {err ? <p className="err" role="alert">{err}</p> : null}
-            <button type="submit" className="pill" disabled={busy}>{busy ? "Sending..." : "Send my application"}</button>
-          </form>
+              </fieldset>
+              {artist ? (
+                <>
+                  <div className="two">
+                    <label>Artist name<input type="text" required value={f.artistName} onChange={set("artistName")} /></label>
+                    <label>Genres <small>(optional)</small><input type="text" placeholder="Hip hop, synthwave, folk..." value={f.genres} onChange={set("genres")} /></label>
+                  </div>
+                  <label>Where can we hear your work? <small>Links to your music, videos or socials</small><textarea required value={f.links} onChange={set("links")} style={{ minHeight: 70 }} /></label>
+                </>
+              ) : null}
+              <label>Why do you want to join? <textarea required value={f.reason} onChange={set("reason")} /></label>
+              <label className="hp" aria-hidden="true">Website<input type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label>
+              <label className="agree"><input type="checkbox" checked={f.rulesAgreed} onChange={set("rulesAgreed")} /><span>I&apos;ve read <button type="button" onClick={() => setTab("rules")} style={{ background: "none", border: 0, padding: 0, color: "inherit", font: "inherit", textDecoration: "underline", cursor: "pointer" }}>the Society rules</button> and agree to follow them.</span></label>
+              {err ? <p className="err" role="alert">{err}</p> : null}
+              <button type="submit" className="pill" disabled={busy}>{busy ? "Sending..." : "Send my application"}</button>
+            </form>
+          )}
         </section>
       ) : null}
     </div>

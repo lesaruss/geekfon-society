@@ -71,7 +71,7 @@ export default function AboutView() {
         <h2>How it works</h2>
         <p>GeekFon Society is membership by application. Tell us who you are and what you make, and a real person reads it.</p>
         <ul>
-          <li><b>$11 a month</b>Stream the whole GeekFon catalog. Your first artist page is included.</li>
+          <li><b>$11 a month</b>Stream the whole GeekFon catalog. Every artist, every album.</li>
           <li><b>The Society</b>Every member is listed, with their own page and their music.</li>
           <li><b>The Underground</b>Members vote, and the top 100 songs play on the Underground station.</li>
           <li><b>The main stations</b>Hand-picked for GeekFon Radio from the Society and the Underground.</li>
