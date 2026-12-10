@@ -89,16 +89,6 @@ body{overflow:hidden}
 .gfr .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:var(--surface-3);color:var(--muted);vertical-align:middle}
 .gfr .shelf-h .more{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
 .gfr .shelf-h .more:hover{color:var(--text);text-decoration:underline}
-.gfr .hjoin{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:22px 24px;border-radius:10px;background:color-mix(in srgb, var(--st, #ECE22D) 16%, var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--st, #ECE22D) 40%, transparent)}
-.gfr .hjoin-b{flex:1 1 440px;min-width:0}
-.gfr .hjoin-b small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.gfr .hjoin-b h2{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:4px 0 0}
-.gfr .hjoin-b p{color:var(--muted);margin:8px 0 0;font-size:14.5px;max-width:620px}
-.gfr .hjoin-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:none}
-.gfr .hjoin-a .pill svg{width:18px;height:18px}
-.gfr .hjoin-in{font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline}
-.gfr .hjoin-in:hover{color:var(--text)}
-@media (max-width:760px){.gfr .hjoin{flex-direction:column;align-items:stretch;gap:16px;padding:18px}.gfr .hjoin-b h2{font-size:22px}.gfr .hjoin-a .pill{flex:1 1 auto;justify-content:center}}
 
 .gfr .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .gfr .card{position:relative;overflow:hidden;border-radius:10px;background:var(--c);color:var(--i);aspect-ratio:1/1.12;padding:16px 16px 0;text-align:left;display:flex;flex-direction:column;isolation:isolate;transition:transform .25s ease, box-shadow .25s ease}
