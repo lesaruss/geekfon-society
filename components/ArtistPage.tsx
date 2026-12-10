@@ -1,4 +1,5 @@
 "use client";
+import HousePromo from "@/components/HousePromo";
 import ArticlePromos from "@/components/ArticlePromos";
 import { useState, useEffect, useRef, Fragment } from "react";
 import type { SyntheticEvent } from "react";
@@ -3209,11 +3210,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                   {ad.skyscraperUrl ? (
                     <AdCreative src={ad.skyscraperUrl} link={ad.skyscraperLink} tall imgClassName="bb-ad-img" onClick={() => handleAdClick(ad.skyscraperPlacementId, ad.skyscraperCampaignId)} />
                   ) : (
-                    <div className="bb-placeholder bb-tall">
-                      <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                      <div className="bb-ph-text">Skyscraper</div>
-                      <div className="bb-ph-dim">300 x 600</div>
-                    </div>
+                    <HousePromo kind="tall" />
                   )}
                 </div>
                 {/* Slide 1: Desktop=both stacked / Mobile=primary ad only */}
@@ -3222,31 +3219,19 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                     ad.primaryAdUrl ? (
                       <AdCreative src={ad.primaryAdUrl} link={ad.primaryAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.primaryAdPlacementId, ad.primaryAdCampaignId)} />
                     ) : (
-                      <div className="bb-placeholder">
-                        <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                        <div className="bb-ph-text">Primary Ad</div>
-                        <div className="bb-ph-dim">300 x 250</div>
-                      </div>
+                      <HousePromo kind="primary" />
                     )
                   ) : (
                     <div className="bb-stacked">
                       {ad.primaryAdUrl ? (
                         <AdCreative src={ad.primaryAdUrl} link={ad.primaryAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.primaryAdPlacementId, ad.primaryAdCampaignId)} />
                       ) : (
-                        <div className="bb-placeholder">
-                          <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                          <div className="bb-ph-text">Primary Ad</div>
-                          <div className="bb-ph-dim">300 x 250</div>
-                        </div>
+                        <HousePromo kind="primary" />
                       )}
                       {ad.featureAdUrl ? (
                         <AdCreative src={ad.featureAdUrl} link={ad.featureAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.featureAdPlacementId, ad.featureAdCampaignId)} />
                       ) : (
-                        <div className="bb-placeholder">
-                          <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                          <div className="bb-ph-text">Feature Ad</div>
-                          <div className="bb-ph-dim">300 x 250</div>
-                        </div>
+                        <HousePromo kind="feature" />
                       )}
                     </div>
                   )}
@@ -3257,11 +3242,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
                     {ad.featureAdUrl ? (
                       <AdCreative src={ad.featureAdUrl} link={ad.featureAdLink} imgClassName="bb-ad-img-sm" onClick={() => handleAdClick(ad.featureAdPlacementId, ad.featureAdCampaignId)} />
                     ) : (
-                      <div className="bb-placeholder">
-                        <div className="bb-ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-                        <div className="bb-ph-text">Feature Ad</div>
-                        <div className="bb-ph-dim">300 x 250</div>
-                      </div>
+                      <HousePromo kind="feature" />
                     )}
                   </div>
                 )}

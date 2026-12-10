@@ -66,14 +66,7 @@ export default function AboutView() {
         <p>We don&apos;t tell people what to do. We show them.</p>
       </section>
 
-      <section>
-        <h2>How it works</h2>
-        <p>You apply to join. It&apos;s a society, so it isn&apos;t automatic. Membership is $11 a month.</p>
-        <p>You get the whole catalog, your own playlists, your own radio station and a page for your artist. You build that artist with care: a real profile, a real backstory, real thought in what you write. This is a slop-free zone.</p>
-        <p>Then you climb: the Society, the Underground, the Showcases and GeekFon Radio.</p>
-        <p>If you make music without AI and want a platform that pays you, come on in. We&apos;ll mark your work Human.</p>
-      </section>
-
+      {/* How it works (apply to join, $11 a month, the climb) returns when applications open (Sean, 2026-12-10). */}
       <section>
         <h2>The path</h2>
         <p>Nobody has walked this road before, because the road didn&apos;t exist until now. We&apos;ve spent years learning it, and we&apos;re still learning every day. It would be a disservice to keep that to ourselves. So we&apos;re leading the way and leaving the path open behind us.</p>
