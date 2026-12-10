@@ -6,6 +6,8 @@ const d: Dict = {
     stationsNav: "ステーション",
     heartedSongs: "お気に入りの曲",
     artists: "アーティスト",
+    pulse: "Pulse",
+    about: "私たちについて",
     you: "マイページ",
     sections: "セクション",
     onTheDial: "放送中のステーション",

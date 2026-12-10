@@ -6,6 +6,8 @@ const d: Dict = {
     stationsNav: "Sender",
     heartedSongs: "Lieblingssongs",
     artists: "Artists",
+    pulse: "Pulse",
+    about: "Über uns",
     you: "Du",
     sections: "Bereiche",
     onTheDial: "Auf Sendung",

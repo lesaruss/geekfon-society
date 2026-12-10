@@ -30,8 +30,7 @@ import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RadioTrack } from "@/lib/radioSchedule";
 import { useRadio as useOldRadio } from "@/components/radio/RadioProvider";
 import {
-  IcPlay, IcPause, IcHeart, IcHeartSolid, IcLyrics, IcX, IcBack, IcRadio, IcHome, IcArrow, IcOut, IcPopOut, Eq, IcArtists, IcUser,
-} from "./icons";
+  IcPlay, IcPause, IcHeart, IcHeartSolid, IcLyrics, IcX, IcBack, IcRadio, IcHome, IcArrow, IcOut, IcPopOut, Eq, IcArtists, IcUser, IcPulse, IcInfo } from "./icons";
 
 export type View = "home" | "stations" | "hearted";
 const VIEWS: View[] = ["home", "stations", "hearted"];
@@ -104,7 +103,9 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const onHome = pathname === "/";
   const onYou = pathname === "/you";
-  const onArtists = pathname === "/roster" || (!onHome && !onYou && pathname.split("/").filter(Boolean).length === 1);
+  const onPulse = pathname === "/pulse";
+  const onAbout = pathname === "/about";
+  const onArtists = pathname === "/roster" || (!onHome && !onYou && !onPulse && !onAbout && pathname.split("/").filter(Boolean).length === 1);
   const { me, signOut } = useMe();
   const [view, setView] = useState<View>("home");
   const [hello, setHello] = useState("Good evening");
@@ -293,6 +294,8 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
               <button type="button" aria-current={onHome && view === "stations" ? "page" : undefined} onClick={() => go("stations")}><IcRadio />{t("shell.stationsNav")}</button>
               <button type="button" aria-current={onHome && view === "hearted" ? "page" : undefined} onClick={() => go("hearted")}><IcHeartSolid />{t("shell.heartedSongs")}<span className="count">{R.hearts.length}</span></button>
               <Link href="/roster" aria-current={onArtists ? "page" : undefined}><IcArtists />{t("shell.artists")}</Link>
+              <Link href="/pulse" aria-current={onPulse ? "page" : undefined}><IcPulse />{t("shell.pulse")}</Link>
+              <Link href="/about" aria-current={onAbout ? "page" : undefined}><IcInfo />{t("shell.about")}</Link>
               <Link href="/you" aria-current={onYou ? "page" : undefined}><IcUser size={22} />{t("shell.you")}</Link>
             </div>
             <h3>{t("shell.onTheDial")}</h3>
@@ -391,6 +394,7 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
             <button type="button" aria-current={onHome && view === "home" ? "page" : undefined} onClick={() => go("home")}><IcHome size={24} />{t("shell.home")}</button>
             <button type="button" aria-current={onHome && view === "stations" ? "page" : undefined} onClick={() => go("stations")}><IcRadio size={24} />{t("shell.stationsNav")}</button>
             <Link href="/roster" aria-current={onArtists ? "page" : undefined}><IcArtists size={24} />{t("shell.artists")}</Link>
+            <Link href="/pulse" aria-current={onPulse ? "page" : undefined}><IcPulse size={24} />{t("shell.pulse")}</Link>
             <Link href="/you" aria-current={onYou || (onHome && view === "hearted") ? "page" : undefined}><IcUser size={24} />{t("shell.you")}</Link>
           </nav>
         </div>

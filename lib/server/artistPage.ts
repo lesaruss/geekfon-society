@@ -16,13 +16,14 @@ import { loadGallery, featuredGallery } from "./gallery";
 import { loadSocial, lockedCard } from "./social";
 import { stationsFeaturing, listStations, inkFor, MAIN_STATION } from "./radio";
 import { ARTIST_ORDER } from "@/lib/roster";
+import type { PulseStory } from "@/lib/gfsPulse";
 import { plainDashes, type ArtistPageData, type RosterArtist, type RosterData, type StationChip, type PressItem, type GalleryTile, type AlbumCard, type SellAlbum, type AlbumVideo } from "@/lib/artistPage";
 
 type Profile = {
   name?: string; tagline?: string; bio?: string | string[]; shortBio?: string; quote?: string; genre?: string; location?: string;
   pills?: ({ label?: string } | string)[]; accent?: string; cutoutUrl?: string; profileUrl?: string; heroUrl?: string;
   chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
-  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null }[];
+  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null; archive?: string | null }[];
 };
 type ArtistRow = { slug: string; name: string | null; profile: Profile | null; updated_at?: string | null };
 
@@ -261,4 +262,38 @@ export async function loadRoster(): Promise<RosterData> {
     }];
   });
   return { complete: !!sb, artists, groups };
+}
+
+/** GeekFon Pulse: every published artist story, newest first (Sean, 2026-12-07). */
+export async function loadPulse(): Promise<PulseStory[]> {
+  const rows = await artistRows();
+  const out: PulseStory[] = [];
+  for (const r of rows) {
+    const p = r.profile ?? {};
+    const accent = p.accent || FALLBACK_ACCENT;
+    const name = r.name || p.name || r.slug;
+    (p.news ?? []).forEach((n, i) => {
+      if (n.draft || !n.title) return;
+      const href = n.href || (n.slug ? `/${r.slug}/news/${n.slug}` : "");
+      if (!href) return;
+      const time = n.date ? Date.parse(n.date) : NaN;
+      out.push({
+        key: `${r.slug}/${n.slug || i}`,
+        artist: r.slug,
+        artistName: name,
+        accent,
+        ink: inkFor(accent),
+        picture: p.chatAvatar || bust(p.tabPortraits?.music || p.profileUrl || p.heroUrl, r.updated_at),
+        title: plainDashes(n.title),
+        blurb: n.blurb ? plainDashes(n.blurb) : null,
+        tag: n.tag || null,
+        date: n.date || null,
+        time: Number.isFinite(time) ? time : 0,
+        thumb: n.thumb || null,
+        href,
+        archive: n.archive || null,
+      });
+    });
+  }
+  return out.sort((a, b) => b.time - a.time);
 }
