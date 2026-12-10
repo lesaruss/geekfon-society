@@ -1,11 +1,11 @@
 // House promos for empty Billboard slots (Sean, 2026-12-10: "fix the empty Billboard box"). When no ad is
 // booked, the slot shows a GeekFon promo instead of a gray "Skyscraper 300 x 600" box.
-// tall: the 300x600 skyscraper slot (The Pulse). primary / feature: the 300x250 slots (About, Artists).
+// tall: the 300x600 skyscraper slot (The Pulse). primary / feature: the 300x250 slots (Apply to join, Artists; Sean 2026-12-10).
 type Kind = "tall" | "primary" | "feature";
 
 const PROMOS: Record<Kind, { href: string; kicker: string; title: string; body: string; cta: string; bg: string; ink: string }> = {
   tall:    { href: "/pulse",  kicker: "The Pulse",      title: "Every artist story in one place", body: "Interviews, backstories and news from the whole GeekFon roster.", cta: "Read the Pulse", bg: "#ECE22D", ink: "#0B0B0C" },
-  primary: { href: "/about",  kicker: "GeekFon Society", title: "Why we built our own",           body: "A home for AI artists and human artists alike.",               cta: "About GeekFon",  bg: "#0B0B0C", ink: "#F5F5F6" },
+  primary: { href: "/apply",  kicker: "GeekFon Society", title: "Apply to join",                  body: "A home for AI artists and human artists. $11 a month, by application.", cta: "Apply now",      bg: "#0B0B0C", ink: "#F5F5F6" },
   feature: { href: "/roster", kicker: "The roster",     title: "Meet the artists",               body: "Every artist, every genre, one universe.",                      cta: "See the roster", bg: "#E91E8C", ink: "#FFFFFF" },
 };
 

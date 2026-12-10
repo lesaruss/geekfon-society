@@ -1,0 +1,169 @@
+"use client";
+// Apply to join GeekFon Society (/apply), Sean 2026-12-10. What membership is (canon-geekfon-album-model
+// society_model_2026_12_07: by application, $11 a month streams the whole catalog, one artist included, three levels),
+// the Society rules (lib/societyRules.ts) and the form (POST /api/society-apply). No sign-in needed to apply;
+// payment comes after approval. English only for now; other languages see English.
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useShell } from "./RadioShell";
+import { SOCIETY_RULES } from "@/lib/societyRules";
+
+const APPLY_CSS = `
+.gfr .gf-apply{max-width:820px;padding-bottom:48px}
+.gfr .gf-apply .lede{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:18px 0 6px}
+.gfr .gf-apply section{margin-top:34px}
+.gfr .gf-apply h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;line-height:1.05;margin:0 0 12px}
+.gfr .gf-apply p{color:#d6d6db;line-height:1.65;margin:0 0 12px;font-size:16.5px}
+.gfr .gf-apply .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:#ECE22D;color:#0B0B0C;border-radius:10px;padding:18px 20px;margin:16px 0}
+.gfr .gf-apply .price b{font-family:var(--display);font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.gfr .gf-apply .price span{font-weight:700;font-size:15px}
+.gfr .gf-apply .price small{flex-basis:100%;font-size:14px;font-weight:600}
+.gfr .gf-apply ol,.gfr .gf-apply ul.lv{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:10px}
+.gfr .gf-apply ul.lv{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gfr .gf-apply li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#d6d6db;line-height:1.5}
+.gfr .gf-apply li b{color:var(--text);display:block;font-family:var(--display);font-size:17px;margin-bottom:2px}
+.gfr .gf-apply ol{counter-reset:r}
+.gfr .gf-apply ol li{counter-increment:r;padding-left:52px;position:relative}
+.gfr .gf-apply ol li::before{content:counter(r);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--text);color:var(--bg);font-weight:800;font-size:13px;display:grid;place-items:center}
+.gfr .gf-apply form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.gfr .gf-apply label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--text)}
+.gfr .gf-apply label small{font-weight:500;color:var(--muted)}
+.gfr .gf-apply input[type=text],.gfr .gf-apply input[type=email],.gfr .gf-apply textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:15px;font-weight:500;padding:11px 12px;width:100%}
+.gfr .gf-apply textarea{min-height:110px;resize:vertical}
+.gfr .gf-apply input:focus,.gfr .gf-apply textarea:focus{outline:2px solid #ECE22D;outline-offset:1px}
+.gfr .gf-apply .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gfr .gf-apply fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.gfr .gf-apply legend{font-weight:700;font-size:14px;margin-bottom:6px}
+.gfr .gf-apply .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.gfr .gf-apply .opt{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-weight:600;cursor:pointer}
+.gfr .gf-apply .opt:has(input:checked){border-color:#ECE22D;box-shadow:inset 0 0 0 1px #ECE22D}
+.gfr .gf-apply .agree{display:flex;align-items:flex-start;gap:10px;font-weight:600;line-height:1.4}
+.gfr .gf-apply .agree input{margin-top:3px;width:18px;height:18px;flex:none}
+.gfr .gf-apply .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gfr .gf-apply .err{color:#ff8f8f;font-weight:700;margin:0}
+.gfr .gf-apply .done{background:var(--surface);border:1px solid #ECE22D;border-radius:12px;padding:22px}
+.gfr .gf-apply .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gfr .gf-apply .cta .gh{background:var(--surface-3);color:var(--text)}
+.gfr .gf-apply button.pill{border:0;cursor:pointer;justify-self:start;font-size:15px;padding:12px 22px}
+.gfr .gf-apply button.pill:disabled{opacity:.6;cursor:wait}
+@media (max-width:640px){.gfr .gf-apply .two{grid-template-columns:1fr}.gfr .gf-apply button.pill{justify-self:stretch;justify-content:center}}
+`;
+
+const MAKES = [
+  { v: "ai", label: "I make music with AI" },
+  { v: "human", label: "I make music without AI" },
+  { v: "both", label: "Both" },
+  { v: "listen", label: "I'm here to listen and learn" },
+];
+
+export default function ApplyView() {
+  const { setBaseTitle } = useShell();
+  useEffect(() => { setBaseTitle("Apply to join, GeekFon Society"); }, [setBaseTitle]);
+  const [f, setF] = useState({ name: "", email: "", city: "", makes: "", artistName: "", genres: "", links: "", reason: "", rulesAgreed: false, website: "" });
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [done, setDone] = useState<null | { already?: boolean }>(null);
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setF(p => ({ ...p, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value }));
+  const artist = f.makes && f.makes !== "listen";
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr("");
+    if (!f.makes) { setErr("Tell us what brings you here."); return; }
+    if (!f.rulesAgreed) { setErr("Please agree to the Society rules."); return; }
+    setBusy(true);
+    try {
+      const r = await fetch("/api/society-apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { setErr(d.error || "Something went wrong. Please try again."); return; }
+      setDone({ already: !!d.already });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch { setErr("Something went wrong. Please try again."); } finally { setBusy(false); }
+  }
+
+  return (
+    <div className="gf-apply">
+      <style>{APPLY_CSS}</style>
+      <div className="vhead">
+        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><span aria-current="page">Apply to join</span></nav>
+        <h1>Apply to join GeekFon Society</h1>
+        <p className="lede">A home for AI artists and human artists. Membership is by application.</p>
+      </div>
+
+      {done ? (
+        <section className="done" aria-live="polite">
+          <h2>{done.already ? "We already have your application" : "Application received"}</h2>
+          <p>{done.already ? "You applied with this email already. We'll be in touch at that address." : "Thank you for applying. We read every application ourselves and will email you with an answer. If you're approved, you'll get a link to start your membership."}</p>
+          <div className="cta">
+            <Link className="pill" href="/pulse">Read the Pulse</Link>
+            <Link className="pill gh" href="/roster">Meet the artists</Link>
+          </div>
+        </section>
+      ) : null}
+
+      <section>
+        <h2>What you get</h2>
+        <div className="price"><b>$11</b><span>a month</span><small>Stream the whole GeekFon catalog, every artist, every album. Your first artist page is included; each extra artist is $11 a month.</small></div>
+        <ul className="lv">
+          <li><b>The Society</b>Every member is listed here, with their own page and their music.</li>
+          <li><b>The Underground</b>Members vote, and the top 100 songs play on the Underground station.</li>
+          <li><b>The main stations</b>Hand-picked from the Society and the Underground for GeekFon Radio.</li>
+        </ul>
+        <p>Not making music? Members who come to listen and learn get the whole catalog and a seat in the Society too.</p>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol>
+          <li><b>Apply</b>Tell us who you are and what you make. It takes a few minutes.</li>
+          <li><b>We review</b>A real person reads every application.</li>
+          <li><b>Start your membership</b>Approved? You get a link to start at $11 a month. You only pay once you're in.</li>
+        </ol>
+      </section>
+
+      <section id="rules">
+        <h2>The Society rules</h2>
+        <ol>
+          {SOCIETY_RULES.map(r => <li key={r.title}><b>{r.title}</b>{r.body}</li>)}
+        </ol>
+      </section>
+
+      {!done ? (
+        <section id="apply">
+          <h2>Your application</h2>
+          <form onSubmit={submit} noValidate>
+            <div className="two">
+              <label>Your name<input type="text" required autoComplete="name" value={f.name} onChange={set("name")} /></label>
+              <label>Email<input type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></label>
+            </div>
+            <label>City <small>(optional)</small><input type="text" autoComplete="address-level2" value={f.city} onChange={set("city")} /></label>
+            <fieldset>
+              <legend>What brings you here?</legend>
+              <div className="opts">
+                {MAKES.map(m => (
+                  <label key={m.v} className="opt"><input type="radio" name="makes" value={m.v} checked={f.makes === m.v} onChange={set("makes")} />{m.label}</label>
+                ))}
+              </div>
+            </fieldset>
+            {artist ? (
+              <>
+                <div className="two">
+                  <label>Artist name<input type="text" required value={f.artistName} onChange={set("artistName")} /></label>
+                  <label>Genres <small>(optional)</small><input type="text" placeholder="Hip hop, synthwave, folk..." value={f.genres} onChange={set("genres")} /></label>
+                </div>
+                <label>Where can we hear your work? <small>Links to your music, videos or socials</small><textarea required value={f.links} onChange={set("links")} style={{ minHeight: 70 }} /></label>
+              </>
+            ) : null}
+            <label>Why do you want to join? <textarea required value={f.reason} onChange={set("reason")} /></label>
+            <label className="hp" aria-hidden="true">Website<input type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label>
+            <label className="agree"><input type="checkbox" checked={f.rulesAgreed} onChange={set("rulesAgreed")} />I&apos;ve read the Society rules and agree to follow them.</label>
+            {err ? <p className="err" role="alert">{err}</p> : null}
+            <button type="submit" className="pill" disabled={busy}>{busy ? "Sending..." : "Send my application"}</button>
+          </form>
+        </section>
+      ) : null}
+    </div>
+  );
+}
