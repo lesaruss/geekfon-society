@@ -224,6 +224,13 @@ async function getArtist(slug: string): Promise<ArtistContent | null> {
   const row = rows[0];
   const profile: ArtistContent = { ...(row.profile || {}) };
   if (!profile.name) profile.name = row.name;
+  // Scheduled press stays private until it publishes (2026-12-12, same rule as /<artist>/news/<slug>):
+  // drop drafts here so the client component never receives an unreleased article.
+  if (Array.isArray(profile.news)) {
+    profile.news = (profile.news as Array<{ draft?: unknown }>).filter(
+      (n) => n.draft !== true && n.draft !== "true"
+    ) as ArtistContent["news"];
+  }
 
   // Fix 2026-07-31 (Sean, direct: an artist's own page still showed the old
   // hat+necklace portrait after Supabase Storage and gfs_artists.profile
