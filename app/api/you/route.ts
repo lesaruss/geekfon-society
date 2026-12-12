@@ -17,7 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "private, no-store" };
-const ALL_ARTIST_TIERS: Record<string, string> = { lifetime: "Lifetime", "all-access": "All Access" };
+const ALL_ARTIST_TIERS: Record<string, string> = { lifetime: "Lifetime", founding: "Founding Member", society: "Society Member", "all-access": "All Access" };
 
 export type YouData =
   | { signedIn: false }
@@ -34,6 +34,8 @@ export type YouData =
       plan: string | null;
       /** Artist slugs unlocked one by one (page slugs, Riku as "riku"). */
       unlocked: string[];
+      /** A monthly Society member who can manage or cancel billing (/api/society/portal). */
+      manageBilling: boolean;
     };
 
 export async function GET(req: NextRequest) {
@@ -47,7 +49,7 @@ export async function GET(req: NextRequest) {
   if (error || !user) return NextResponse.json({ signedIn: false } satisfies YouData, { headers: NO_STORE });
 
   const [{ data: member }, { data: unlocks }] = await Promise.all([
-    sb.from("gfs_members").select("name, tier, role, is_pro").eq("user_id", user.id).maybeSingle(),
+    sb.from("gfs_members").select("name, tier, role, is_pro, stripe_subscription_id").eq("user_id", user.id).maybeSingle(),
     sb.from("gfs_artist_unlocks").select("artist_slug").eq("user_id", user.id),
   ]);
 
@@ -69,6 +71,7 @@ export async function GET(req: NextRequest) {
     allArtists: !!plan,
     plan,
     unlocked,
+    manageBilling: !!member?.stripe_subscription_id,
   };
   return NextResponse.json(body, { headers: NO_STORE });
 }

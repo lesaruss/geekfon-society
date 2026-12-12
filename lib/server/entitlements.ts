@@ -4,8 +4,13 @@
 //   - they own a gfs_artist_unlocks row for that artist (the $11 one-time
 //     support / album / pre-order purchases all write here, see the Stripe
 //     webhook), or
-//   - their gfs_members.tier is 'lifetime' ($111, every artist) or the
-//     retired 'all-access' (grandfathered, canon-geekfon-album-model), or
+//   - their gfs_members.tier is 'lifetime' ($111, every artist), 'founding'
+//     (GeekFon Society Founding $111, permanent, 2026-12-12) or the retired
+//     'all-access' (grandfathered, canon-geekfon-album-model), or
+//   - their tier is 'society' ($11 a month, set and cleared by the Stripe
+//     webhook with the subscription): every artist streams in full; downloads
+//     stay with what they bought (Sean 2026-12-07: stop paying and streaming
+//     ends, purchases stay), or
 //     they are an invite-only Pro (is_pro), or
 //   - they are staff (the super-admin account).
 // Separately, a song bought on its own with LESARs (gfs_track_purchases)
@@ -16,7 +21,7 @@ import { serviceClient } from "./supabaseAdmin";
 import { depotSlug } from "./depot";
 
 const ADMIN_EMAIL = "contact@lesaruss.com";
-const ALL_ARTIST_TIERS = new Set(["lifetime", "all-access"]);
+const ALL_ARTIST_TIERS = new Set(["lifetime", "founding", "all-access"]);
 
 export type Viewer = { id: string; email: string | null };
 
@@ -30,7 +35,7 @@ export type Entitlement = {
   // songs on these albums (Sean, 2026-10-05: the $11 buys an album, and a
   // new album is a new release of its own).
   albumIds: Set<string> | null;
-  reason: "staff" | "lifetime" | "pro" | "support" | "none";
+  reason: "staff" | "lifetime" | "pro" | "society" | "support" | "none";
 };
 
 // The app's session lives in the Supabase JS client (localStorage), so API
@@ -67,6 +72,10 @@ export async function entitlementFor(viewer: Viewer | null, artistSlug: string):
   const isStaff = viewer.email === ADMIN_EMAIL || member?.role === "super_admin";
   if (isStaff) return { supporter: true, allArtists: true, download: true, ownedTitles, albumIds: null, reason: "staff" };
   if (member?.tier && ALL_ARTIST_TIERS.has(member.tier)) return { supporter: true, allArtists: true, download: true, ownedTitles, albumIds: null, reason: "lifetime" };
+  if (member?.tier === "society") {
+    const rows = (unlocks ?? []) as { download_enabled: boolean | null }[];
+    return { supporter: true, allArtists: true, download: rows.some(u => u.download_enabled !== false), ownedTitles, albumIds: null, reason: "society" };
+  }
   if (member?.is_pro) return { supporter: true, allArtists: true, download: false, ownedTitles, albumIds: null, reason: "pro" };
   if (unlocks && unlocks.length > 0) {
     type Unlock = { download_enabled: boolean | null; album_id: string | null };

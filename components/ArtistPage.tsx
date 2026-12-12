@@ -1140,7 +1140,7 @@ export default function ArtistPage({ content, cityBg, activeArticle, slug, depot
   // unlockedArtist row and the superadmin simulator bypassed gating, so a real
   // paying all-access subscriber saw the exact same preview caps as a free member.
   // "lifetime" (STRIPE_PRICE_LIFETIME, $111 one-time) gets the same bypass.
-  const hasAllAccessTier = userTier === "all-access" || userTier === "lifetime";
+  const hasAllAccessTier = userTier === "all-access" || userTier === "lifetime" || userTier === "founding" || userTier === "society";
 
   // 2026-07-26 per Sean: a track's Song Manager Tier (public/preview="Passport"/
   // members="Plus"/pro="Pro") now also gates playback AFTER release, not just

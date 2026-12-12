@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import { SOCIETY_PLANS, isSocietyPlan, foundingOpen, FOUNDING_CLOSES_LABEL } from "@/lib/societyPlans";
 
 const PRICE_MAP: Record<string, string | undefined> = {
   "pack-starter":  process.env.STRIPE_PRICE_LESARS_STARTER,
@@ -39,7 +40,55 @@ export async function POST(req: NextRequest) {
   );
 
   try {
-    const { plan, userId, returnUrl, artistSlug, season, albumId, packAmount: rawPackAmount } = await req.json();
+    const { plan, userId, returnUrl, artistSlug, season, albumId, packAmount: rawPackAmount, payToken } = await req.json();
+
+    // GeekFon Society membership (workstream 2, 2026-12-12; canon-geekfon-album-model
+    // society_model_2026_12_02/_07). Only an approved applicant can pay: the private
+    // token from their approval email (/start/<token>) names the application, and the
+    // email, plan and price all come from the server. Monthly is a Stripe subscription
+    // ($11); Founding is a one-time $111 that closes after Jan 31 2027 11:59 PM ET.
+    // Prices are found by lookup_key (scripts/setup-stripe.js), so test and live
+    // accounts need no price env vars. The webhook sets gfs_members.tier.
+    if (isSocietyPlan(plan)) {
+      if (!payToken || typeof payToken !== "string") {
+        return NextResponse.json({ error: "This link is missing its pass. Use the link in your approval email." }, { status: 400 });
+      }
+      if (plan === "society-founding" && !foundingOpen()) {
+        return NextResponse.json({ error: `The Founding offer closed ${FOUNDING_CLOSES_LABEL}.` }, { status: 410 });
+      }
+      const { data: app } = await supabase
+        .from("gfs_society_applications")
+        .select("id, email, name, status")
+        .eq("pay_token", payToken)
+        .maybeSingle();
+      if (!app) return NextResponse.json({ error: "We couldn't find this invitation." }, { status: 404 });
+      if (app.status === "paid") return NextResponse.json({ error: "You're already a member. Welcome back." }, { status: 409 });
+      if (app.status !== "approved") return NextResponse.json({ error: "This invitation isn't active." }, { status: 403 });
+
+      const spec = SOCIETY_PLANS[plan];
+      const prices = await stripe.prices.list({ lookup_keys: [spec.lookupKey], active: true, limit: 1 });
+      const price = prices.data[0];
+      if (!price || price.unit_amount !== spec.cents) {
+        console.error("[checkout] society price missing or wrong amount", spec.lookupKey, price?.id, price?.unit_amount);
+        return NextResponse.json({ error: "Checkout is not set up yet. Please try again soon." }, { status: 503 });
+      }
+
+      const origin = req.headers.get("origin") || "https://geekfon.ai";
+      const meta = { plan, application_id: app.id, pay_token_tail: payToken.slice(-6) };
+      const session = await stripe.checkout.sessions.create({
+        mode: plan === "society-monthly" ? "subscription" : "payment",
+        line_items: [{ price: price.id, quantity: 1 }],
+        customer_email: app.email,
+        success_url: `${origin}/start/${encodeURIComponent(payToken)}?checkout=success`,
+        cancel_url: `${origin}/start/${encodeURIComponent(payToken)}?checkout=cancelled`,
+        metadata: meta,
+        client_reference_id: app.id,
+        ...(plan === "society-monthly"
+          ? { subscription_data: { metadata: meta } }
+          : { customer_creation: "always" as const, payment_intent_data: { metadata: meta } }),
+      });
+      return NextResponse.json({ url: session.url });
+    }
 
     // Album (added 2026-09-27, playbook geekfon-album-model, canon
     // canon-geekfon-album-model): the $11 album - finished or pre-order - is

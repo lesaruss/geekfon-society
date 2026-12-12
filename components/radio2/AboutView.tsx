@@ -66,14 +66,25 @@ export default function AboutView() {
         <p>We don&apos;t tell people what to do. We show them.</p>
       </section>
 
-      {/* How it works (apply to join, $11 a month, the climb) returns when applications open (Sean, 2026-12-10). */}
+      {/* How it works (Sean, 2026-12-10): back now that Apply to join is open. */}
+      <section>
+        <h2>How it works</h2>
+        <p>GeekFon Society is membership by application. Tell us who you are and what you make, and a real person reads it.</p>
+        <ul>
+          <li><b>$11 a month</b>Stream the whole GeekFon catalog. Every artist, every album.</li>
+          <li><b>The Society</b>Every member is listed, with their own page and their music.</li>
+          <li><b>The Underground</b>Members vote, and the top 100 songs play on the Underground station.</li>
+          <li><b>The main stations</b>Hand-picked for GeekFon Radio from the Society and the Underground.</li>
+        </ul>
+      </section>
+
       <section>
         <h2>The path</h2>
         <p>Nobody has walked this road before, because the road didn&apos;t exist until now. We&apos;ve spent years learning it, and we&apos;re still learning every day. It would be a disservice to keep that to ourselves. So we&apos;re leading the way and leaving the path open behind us.</p>
         <p>You don&apos;t have to love AI. You just have to decide where you want to stand when things settle.</p>
         <p>If you want to stand with people who are leveling up without losing who they are, join us.</p>
         <div className="cta">
-          <Link className="pill" href="/register">Join GeekFon Society</Link>
+          <Link className="pill" href="/apply">Apply to join</Link>
           <Link className="pill gh" href="/pulse">Read the Pulse</Link>
           <Link className="pill gh" href="/roster">Meet the artists</Link>
         </div>

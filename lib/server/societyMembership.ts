@@ -1,0 +1,102 @@
+// GeekFon Society membership, Stripe webhook side (workstream 2, 2026-12-12).
+// Called from app/api/webhooks/stripe/route.ts. gfs_members.tier is the single
+// source of truth that web and the app read (lib/server/entitlements.ts):
+//   'society'  : $11 a month, while the subscription is in good standing
+//                (active, trialing, or past_due while Stripe retries the card)
+//   'founding' : $111 once, permanent; never lowered by any subscription event
+// Every write is idempotent, and a failure returns an error so the route answers
+// 500 and Stripe redelivers: a paid membership that silently never recorded is
+// the one outcome this must not allow.
+import type Stripe from "stripe";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { isSocietyPlan, SOCIETY_PLANS } from "@/lib/societyPlans";
+import { findOrCreateUserIdByEmail } from "./stripeUsers";
+
+const PERMANENT = new Set(["founding", "lifetime"]);
+const KEEPS_ACCESS = new Set(["active", "trialing", "past_due"]);
+const idOf = (x: unknown) => (typeof x === "string" ? x : (x as { id?: string } | null)?.id ?? null);
+
+type Result = { ok: true; note?: string } | { ok: false; error: string };
+
+export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, session: Stripe.Checkout.Session): Promise<Result> {
+  const plan = session.metadata?.plan;
+  const appId = session.metadata?.application_id;
+  if (!isSocietyPlan(plan) || !appId) return { ok: true, note: "not a society checkout" };
+  if (session.payment_status !== "paid") return { ok: true, note: `payment_status ${session.payment_status}, waiting` };
+
+  const { data: app, error: appErr } = await sb.from("gfs_society_applications").select("id, email, status").eq("id", appId).maybeSingle();
+  if (appErr || !app) return { ok: false, error: `application ${appId} not found` };
+  const email = app.email || session.customer_details?.email;
+  if (!email) return { ok: false, error: "no email for society checkout" };
+
+  let userId: string;
+  try {
+    userId = await findOrCreateUserIdByEmail(sb, email);
+  } catch (e) {
+    return { ok: false, error: `user provisioning failed: ${(e as Error).message}` };
+  }
+  const { error: seedErr } = await sb.from("gfs_members").upsert(
+    { user_id: userId, tier: "free", tier_source: "stripe" },
+    { onConflict: "user_id", ignoreDuplicates: true }
+  );
+  if (seedErr) return { ok: false, error: `member seed failed: ${seedErr.message}` };
+  const { data: member } = await sb.from("gfs_members").select("tier, stripe_subscription_id").eq("user_id", userId).maybeSingle();
+
+  const customerId = idOf(session.customer);
+  const subId = idOf(session.subscription);
+  const now = new Date().toISOString();
+  const spec = SOCIETY_PLANS[plan];
+
+  const memberUpdate: Record<string, unknown> = { tier_source: "stripe", stripe_customer_id: customerId, tier_updated_at: now };
+  if (plan === "society-founding") {
+    memberUpdate.tier = "founding";
+    // A monthly member who goes Founding stops being billed monthly. Their
+    // subscription runs to the end of the paid month, then ends; the later
+    // customer.subscription.deleted event never lowers a Founding tier.
+    const oldSub = member?.stripe_subscription_id;
+    if (oldSub) {
+      try { await stripe.subscriptions.update(oldSub, { cancel_at_period_end: true }); }
+      catch (e) { console.error("[society] could not stop monthly billing for new Founding member", oldSub, e); }
+    }
+  } else {
+    if (!PERMANENT.has(member?.tier ?? "")) memberUpdate.tier = "society";
+    memberUpdate.stripe_subscription_id = subId;
+    memberUpdate.subscription_status = "active";
+  }
+  const { error: memErr } = await sb.from("gfs_members").update(memberUpdate).eq("user_id", userId);
+  if (memErr) return { ok: false, error: `member tier write failed: ${memErr.message}` };
+
+  const { error: paidErr } = await sb.from("gfs_society_applications").update({
+    status: "paid", paid_at: now, plan, user_id: userId, stripe_customer_id: customerId,
+    stripe_subscription_id: subId, amount_cents: session.amount_total ?? spec.cents,
+  }).eq("id", app.id);
+  if (paidErr) return { ok: false, error: `application paid write failed: ${paidErr.message}` };
+  return { ok: true };
+}
+
+// customer.subscription.updated / .deleted: keep the tier in step with Stripe.
+export async function handleSocietySubscription(sb: SupabaseClient, sub: Stripe.Subscription, deleted: boolean): Promise<Result> {
+  const { data: member, error } = await sb.from("gfs_members").select("user_id, tier").eq("stripe_subscription_id", sub.id).maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  if (!member) return { ok: true, note: "no society member on this subscription" };
+  const status = deleted ? "canceled" : sub.status;
+  const update: Record<string, unknown> = { subscription_status: status, tier_updated_at: new Date().toISOString() };
+  if (!PERMANENT.has(member.tier)) {
+    if (KEEPS_ACCESS.has(status) && member.tier !== "society") update.tier = "society";
+    if (!KEEPS_ACCESS.has(status) && member.tier === "society") update.tier = "free";
+  }
+  const { error: upErr } = await sb.from("gfs_members").update(update).eq("user_id", member.user_id);
+  if (upErr) return { ok: false, error: upErr.message };
+  return { ok: true };
+}
+
+// invoice.payment_failed: record it. Access stays while Stripe retries the card
+// (past_due); if every retry fails Stripe ends the subscription and the
+// .deleted event above lowers the tier.
+export async function handleSocietyPaymentFailed(sb: SupabaseClient, invoice: Stripe.Invoice): Promise<Result> {
+  const subId = idOf((invoice as unknown as { subscription?: unknown }).subscription);
+  if (!subId) return { ok: true, note: "no subscription on invoice" };
+  const { error } = await sb.from("gfs_members").update({ subscription_status: "past_due", tier_updated_at: new Date().toISOString() }).eq("stripe_subscription_id", subId);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}

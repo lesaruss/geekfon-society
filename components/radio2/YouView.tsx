@@ -15,6 +15,7 @@ import { startLesaruss } from "@/lib/lesarussClient";
 import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RosterData, RosterArtist } from "@/lib/artistPage";
 import { useT } from "@/components/i18n/I18n";
+import { supabase } from "@/lib/supabase";
 
 function titleCase(slug: string): string {
   return slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -27,6 +28,14 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
   const [busy, setBusy] = useState<"google" | "out" | null>(null);
 
   useEffect(() => { setBaseTitle(t("you.title")); }, [setBaseTitle, t]);
+  // Society monthly members manage or cancel billing in Stripe's portal (2026-12-12).
+  async function manageBilling() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    const r = await fetch("/api/society/portal", { method: "POST", headers: { Authorization: `Bearer ${session.access_token}` } });
+    const d = await r.json().catch(() => ({}));
+    if (d.url) window.location.href = d.url; else showToast(d.error || "Couldn't open billing right now.");
+  }
   // The server could not reach the catalog (no service key): ask the API.
   useEffect(() => {
     if (initial.complete) return;
@@ -107,6 +116,7 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
             </div>
             <div className="yact">
               {me.staff ? <a className="pill" href={STAFF_HOME} onClick={onStaffHomeClick}>{t("you.openBrandDesk")}<IcOut size={14} /></a> : null}
+              {me.manageBilling ? <button type="button" className="pill ghost" onClick={manageBilling} disabled={busy !== null}>Manage membership</button> : null}
               <button type="button" className="pill ghost" onClick={out} disabled={busy !== null}>{busy === "out" ? t("you.signingOut") : t("you.signOut")}</button>
             </div>
           </section>
