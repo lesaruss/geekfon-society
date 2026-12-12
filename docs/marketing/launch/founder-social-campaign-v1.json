@@ -1,0 +1,147 @@
+{
+  "batch": "society-launch-founder",
+  "playbook": "gfs-marketing-launch",
+  "status": "proposed: nothing pushes to Metricool until Sean approves in BrandDesk Social",
+  "slot_time": "12:00 PM Eastern, the noon slot (the daily snippet reel stays at 6:30 PM)",
+  "channels": ["instagram", "facebook", "tiktok"],
+  "format": "carousel, 1080 x 1350, one line per slide, end card with the launch date",
+  "posts": [
+    {
+      "date": "2026-12-15",
+      "article": "geekfon-we-dont-need-your-platforms",
+      "title": "Founder 1/9: We built our own",
+      "slides": [
+        "We don't need your platforms.",
+        "We built our own.",
+        "If you make things with AI right now, it feels like the X-Men. Everybody has a reason to come after you.",
+        "In 2000, Netflix offered to sell itself to Blockbuster for $50 million. Blockbuster passed.",
+        "When platforms won't move with innovation, innovation takes over the platform.",
+        "GeekFon Society opens January 1. A home for AI artists. Human artists too."
+      ],
+      "caption": "If you make things with AI, you know the feeling. Everybody has a reason to come after you, and every one of them believes their reason is valid.\n\nOur founder believes in guardrails. He also knows the genie is out of the bottle. So we stopped waiting for room on other people's platforms and built our own.\n\nRead his letter, We Don't Need Your Platforms. We Built Our Own. Link in bio.\n\nGeekFon Society opens January 1, 2027.\n\n#GeekFonSociety #AIMusic #AIArtists #IndependentMusic",
+      "first_comment": "Blockbuster or Netflix: which one are you choosing to be?"
+    },
+    {
+      "date": "2026-12-17",
+      "article": "geekfon-we-dont-need-your-platforms",
+      "title": "Founder 2/9: The most anti-establishment thing",
+      "slides": [
+        "Jumping into AI is the most anti-establishment thing you can do right now.",
+        "For as long as I've been alive, a few big companies decided what gets made, who gets heard, and who gets paid.",
+        "AI is the closest thing to a level playing field we've ever had.",
+        "Should everyone be using AI? Yes.",
+        "Should everyone be building with it? No. Building is the hard part. So is knowing what you're building it for.",
+        "GeekFon Society opens January 1."
+      ],
+      "caption": "A few big companies have decided what gets made, who gets heard and who gets paid for a long time. AI changes who gets a seat at the table.\n\nFrom our founder's letter, We Don't Need Your Platforms. We Built Our Own. Link in bio.\n\nGeekFon Society opens January 1, 2027.\n\n#GeekFonSociety #AIMusic #Creators #BuildInPublic",
+      "first_comment": "What would you build if nobody could tell you no?"
+    },
+    {
+      "date": "2026-12-19",
+      "article": "geekfon-we-dont-need-your-platforms",
+      "title": "Founder 3/9: Cool, without the compromise",
+      "slides": [
+        "I made this music because I couldn't stand what was out there.",
+        "A lot of it is polished and lyrically impressive.",
+        "But the content is so toxic I get embarrassed playing it around someone older than me, or someone much younger.",
+        "So every GeekFon song is about leveling up. Consciousness. Awareness.",
+        "Cool, without the compromise.",
+        "GeekFon Radio is free. The Society opens January 1."
+      ],
+      "caption": "Every GeekFon song is about leveling up. Even Rustblood Prophets, our most controversial artists.\n\nHear it free on GeekFon Radio at geekfon.ai. The Society opens January 1, 2027.\n\nEvery GeekFon artist is AI. Songs written and produced by our founder.\n\n#GeekFonSociety #AIMusic #UpliftingMusic #NewMusic",
+      "first_comment": "What's the one song you play when you need to level up?"
+    },
+    {
+      "date": "2026-12-22",
+      "article": "geekfon-the-rise-of-the-multi-specialist",
+      "title": "Founder 4/9: Master of some",
+      "slides": [
+        "Jack of all trades, master of none. You've heard it.",
+        "Here's the hard truth: every specialist is in trouble right now.",
+        "Not because their skills stopped mattering. Because the gap between them and everyone else just got a lot smaller.",
+        "The multi-specialist looks like a generalist on the surface. Underneath, they've mastered several skills.",
+        "\"Master of none\" turns into \"master of some.\"",
+        "GeekFon Society opens January 1."
+      ],
+      "caption": "For most of his life, our founder was told to pick one thing. He never could. Turns out he was training for this moment.\n\nRead The Rise of the Multi-Specialist. Link in bio.\n\nGeekFon Society opens January 1, 2027.\n\n#GeekFonSociety #MultiSpecialist #Creators #AIMusic",
+      "first_comment": "How many skills are you stacking right now? Drop them below."
+    },
+    {
+      "date": "2026-12-26",
+      "article": "geekfon-the-rise-of-the-multi-specialist",
+      "title": "Founder 5/9: Use it, build with it",
+      "slides": [
+        "Should everyone be using AI? Yes.",
+        "It's the calculator, the search engine and the spell check of this generation, all at once.",
+        "Should everyone be building with it? No.",
+        "If everybody can draw, make videos and make podcasts, the next level is the person who pieces it all together into a universe.",
+        "That's the job now. Not making one thing. Making the whole world it lives in.",
+        "GeekFon Society opens January 1."
+      ],
+      "caption": "Using AI and building with it are two different jobs. The second one takes depth in every piece and the range to see how they fit.\n\nFrom The Rise of the Multi-Specialist. Link in bio.\n\nGeekFon Society opens January 1, 2027.\n\n#GeekFonSociety #AIMusic #Worldbuilding #Creators",
+      "first_comment": "Are you a user or a builder? Be honest."
+    },
+    {
+      "date": "2026-12-28",
+      "article": "geekfon-the-rise-of-the-multi-specialist",
+      "title": "Founder 6/9: Shown, not told",
+      "slides": [
+        "Nobody is going to be told what to do here. We're going to show you.",
+        "When I figure something out about making a video, I show you.",
+        "When a song works, I show you why. When something breaks, you see that too.",
+        "The world told us to choose. We don't have to anymore.",
+        "Founding Member: $111 lifetime. January 1 to 31 only.",
+        "GeekFon Society opens January 1."
+      ],
+      "caption": "GeekFon Society is where we show the work: what worked, what broke and why.\n\nFounding Member is $111 for life, sold January 1 to 31 only. After that it's $11 a month, by application.\n\nRead The Rise of the Multi-Specialist. Link in bio.\n\n#GeekFonSociety #AIMusic #LearnTogether #Creators",
+      "first_comment": "What do you want us to show you first?"
+    },
+    {
+      "date": "2026-12-30",
+      "article": "geekfon-your-environment",
+      "title": "Founder 7/9: Which environment?",
+      "slides": [
+        "People talk about the environment all the time.",
+        "Most of the time, they mean their environment.",
+        "The environment is everything you can't control.",
+        "Your environment is the room you're in, the people you talk to every day, what's on your screen.",
+        "One of them you can complain about. The other one you can change today.",
+        "GeekFon Society opens January 1."
+      ],
+      "caption": "\"It's just a bad environment for creatives right now.\" Which one? The answer to one is patience. The answer to the other is a decision.\n\nRead Your Environment, part 3 of From the Founder. Link in bio.\n\nGeekFon Society opens January 1, 2027.\n\n#GeekFonSociety #Mindset #Creators #AIMusic",
+      "first_comment": "Which one have you been blaming lately?"
+    },
+    {
+      "date": "2026-12-31",
+      "article": "geekfon-your-environment",
+      "title": "Founder 8/9: Change the room",
+      "slides": [
+        "In 2017 I made a declaration: within 100 days, I'd quit my job and become a full-time entrepreneur.",
+        "Nothing about the big environment changed. Same economy. Same bank account.",
+        "What changed was the room I was standing in.",
+        "Put yourself in the right room and you start becoming the person that room expects.",
+        "Tomorrow the room opens.",
+        "GeekFon Society. January 1."
+      ],
+      "caption": "New year, new room. Change what's on your screen, who you talk to and how you show up.\n\nGeekFon Society opens tomorrow, January 1, 2027. Founding Member is $111 for life, January 1 to 31 only.\n\nRead Your Environment. Link in bio.\n\n#GeekFonSociety #NewYear #Creators #AIMusic",
+      "first_comment": "Who's in your room for 2027?"
+    },
+    {
+      "date": "2027-01-01",
+      "article": "launch",
+      "title": "Founder 9/9: GeekFon Society is open",
+      "link": "https://geekfon.ai/apply",
+      "depends_on": "geekfon.ai/apply live (workstream 1). Held until it returns 200.",
+      "slides": [
+        "GeekFon Society is open.",
+        "A home for AI artists. Human artists too.",
+        "The whole catalog. Your own playlists. Your own radio station. A page for your artist.",
+        "Then you climb: the Society, the Underground, Showcases, GeekFon Radio.",
+        "$11 a month, by application. It's a society.",
+        "Founding Member: $111 lifetime, through January 31. Apply at geekfon.ai/apply"
+      ],
+      "caption": "GeekFon Society is open.\n\nApply to join: $11 a month, or Founding Member at $111 for life, through January 31 only. Every member gets the whole catalog, playlists, your own radio station and a page for your artist. Making music without AI? Come on in. Your work gets the Human label.\n\nApply at geekfon.ai/apply. Link in bio.\n\nEvery GeekFon artist is AI. Songs written and produced by our founder.\n\n#GeekFonSociety #AIMusic #AIArtists #NewYear",
+      "first_comment": "Tell us about the artist you're building."
+    }
+  ]
+}
