@@ -3,29 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { creditLesars, creditReferralCommission } from "@/lib/ledger";
+import { findOrCreateUserIdByEmail } from "@/lib/server/stripeUsers";
+import { handleSocietyCheckout, handleSocietySubscription, handleSocietyPaymentFailed } from "@/lib/server/societyMembership";
 
 export const config = { api: { bodyParser: false } };
 
-// Finds an existing Supabase auth user by email, or creates one if none
-// exists yet. Used for guest (no prior account) artist-unlock and
-// season-pass purchases - see the branches below. Uses the Auth Admin
-// listUsers/createUser API rather than querying auth.users directly, since
-// the auth schema isn't exposed over PostgREST. Scans the first page of
-// users, which is fine at GeekFon's current member volume; if the member
-// base grows past ~1000, this needs pagination or a dedicated email index.
-async function findOrCreateUserIdByEmail(supabase: ReturnType<typeof createClient>, email: string): Promise<string> {
-  const { data: list, error: listErr } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  if (listErr) throw listErr;
-  const existing = list?.users?.find(u => u.email?.toLowerCase() === email.toLowerCase());
-  if (existing) return existing.id;
-
-  const { data: created, error: createErr } = await supabase.auth.admin.createUser({
-    email,
-    email_confirm: true,
-  });
-  if (createErr || !created?.user) throw createErr || new Error("createUser returned no user");
-  return created.user.id;
-}
+// findOrCreateUserIdByEmail moved to lib/server/stripeUsers.ts (2026-12-12) so
+// the Society membership handler shares it.
 
 export async function POST(req: NextRequest) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2024-06-20" });
@@ -47,6 +31,17 @@ export async function POST(req: NextRequest) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+
+    // GeekFon Society membership (2026-12-12): society-monthly / society-founding.
+    // Handled first and on its own; it never touches LESARs or artist unlocks.
+    if (session.metadata?.plan?.startsWith("society-")) {
+      const r = await handleSocietyCheckout(stripe, supabase, session);
+      if (!r.ok) {
+        console.error("[webhook] society checkout failed", session.id, r.error);
+        return NextResponse.json({ error: "Society membership write failed" }, { status: 500 });
+      }
+      return NextResponse.json({ received: true, society: r.note || "recorded" });
+    }
     const userId = session.metadata?.user_id;
     const plan = session.metadata?.plan;
     const lesars = parseInt(session.metadata?.lesars || "0", 10);
@@ -261,6 +256,23 @@ export async function POST(req: NextRequest) {
       // $11/mo renewal grants 1,500 points, a locked exception to the
       // universal 100:1 convention used elsewhere (LESARs packs, etc.).
       await creditLesars(supabase, userId, 1500, "all-access-renewal", invoice.id);
+    }
+  }
+
+  // GeekFon Society monthly: keep gfs_members.tier in step with the subscription
+  // (cancellation, card failure, recovery). Founding is never lowered.
+  if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+    const r = await handleSocietySubscription(supabase, event.data.object as Stripe.Subscription, event.type === "customer.subscription.deleted");
+    if (!r.ok) {
+      console.error("[webhook] society subscription update failed", event.id, r.error);
+      return NextResponse.json({ error: "Society subscription write failed" }, { status: 500 });
+    }
+  }
+  if (event.type === "invoice.payment_failed") {
+    const r = await handleSocietyPaymentFailed(supabase, event.data.object as Stripe.Invoice);
+    if (!r.ok) {
+      console.error("[webhook] society payment_failed write failed", event.id, r.error);
+      return NextResponse.json({ error: "Society payment_failed write failed" }, { status: 500 });
     }
   }
 

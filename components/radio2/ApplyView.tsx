@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useShell } from "./RadioShell";
 import { SOCIETY_RULES } from "@/lib/societyRules";
 
-const APPLY_CSS = `
+export const APPLY_CSS = `
 .gfr .gf-apply{max-width:820px;padding-bottom:48px}
 .gfr .gf-apply .lede{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:18px 0 6px}
 .gfr .gf-apply section{margin-top:34px}
