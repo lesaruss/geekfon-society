@@ -9,6 +9,7 @@
 // Actions (JSON body {action}):
 //   get              -> App Store Connect key, Play service account, Android upload key (if saved)
 //   save_upload_key  -> stores the Android upload keystore the first time CI makes one (never overwrites)
+//   save_ios_cert    -> stores the Apple Distribution certificate (p12) the first time CI makes one (never overwrites)
 //   log              -> writes a stream_events row with the build outcome
 import postgres from "npm:postgres@3.4.4";
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
@@ -44,7 +45,8 @@ Deno.serve(async (req) => {
     if (body.action === "get") {
       const rows = await sql`select key, value from lesaruss_secrets where key in
         ('ASC_API_KEY_P8','ASC_KEY_ID','ASC_ISSUER_ID','APPLE_TEAM_ID','GOOGLE_PLAY_SERVICE_JSON',
-         'GFS_ANDROID_UPLOAD_KEYSTORE_B64','GFS_ANDROID_UPLOAD_PASSWORD')`;
+         'GFS_ANDROID_UPLOAD_KEYSTORE_B64','GFS_ANDROID_UPLOAD_PASSWORD',
+         'GFS_IOS_DIST_P12_B64','GFS_IOS_DIST_P12_PASSWORD','GFS_IOS_DIST_CERT_ID')`;
       const s: Record<string, string> = Object.fromEntries(rows.map((r: any) => [r.key, r.value]));
       return json({
         asc_p8: s.ASC_API_KEY_P8 ?? null,
@@ -54,6 +56,9 @@ Deno.serve(async (req) => {
         play_json: s.GOOGLE_PLAY_SERVICE_JSON ?? null,
         upload_keystore_b64: s.GFS_ANDROID_UPLOAD_KEYSTORE_B64 ?? null,
         upload_password: s.GFS_ANDROID_UPLOAD_PASSWORD ?? null,
+        ios_p12_b64: s.GFS_IOS_DIST_P12_B64 ?? null,
+        ios_p12_password: s.GFS_IOS_DIST_P12_PASSWORD ?? null,
+        ios_cert_id: s.GFS_IOS_DIST_CERT_ID ?? null,
       });
     }
     if (body.action === "save_upload_key") {
@@ -68,6 +73,23 @@ Deno.serve(async (req) => {
       if (ins.length) {
         await sql`insert into lesaruss_secrets (key, value, description, updated_at)
           values ('GFS_ANDROID_UPLOAD_PASSWORD', ${body.password}, 'Store and key password for GFS_ANDROID_UPLOAD_KEYSTORE_B64.', now())
+          on conflict (key) do nothing`;
+      }
+      return json({ saved: ins.length > 0 });
+    }
+    if (body.action === "save_ios_cert") {
+      if (typeof body.p12_b64 !== "string" || typeof body.password !== "string" || typeof body.cert_id !== "string" || body.p12_b64.length < 500) {
+        return json({ error: "p12_b64, password and cert_id required" }, 400);
+      }
+      const ins = await sql`insert into lesaruss_secrets (key, value, description, updated_at)
+        select 'GFS_IOS_DIST_P12_B64', ${body.p12_b64},
+          'GeekFon iOS Apple Distribution certificate + key (base64 p12). Made by CI run ' || ${String(claims.run_id)} || ' through the App Store Connect API.', now()
+        where not exists (select 1 from lesaruss_secrets where key = 'GFS_IOS_DIST_P12_B64')
+        returning key`;
+      if (ins.length) {
+        await sql`insert into lesaruss_secrets (key, value, description, updated_at) values
+          ('GFS_IOS_DIST_P12_PASSWORD', ${body.password}, 'Password for GFS_IOS_DIST_P12_B64.', now()),
+          ('GFS_IOS_DIST_CERT_ID', ${body.cert_id}, 'App Store Connect certificate id of GFS_IOS_DIST_P12_B64.', now())
           on conflict (key) do nothing`;
       }
       return json({ saved: ins.length > 0 });
