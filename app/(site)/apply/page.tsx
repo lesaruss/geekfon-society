@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ApplyView from "@/components/radio2/ApplyView";
 
 const TITLE = "Apply to join, GeekFon Society";
-const DESCRIPTION = "GeekFon Society is a home for AI artists and human artists. Membership is by application: $11 a month for the whole catalog, your own artist page and a seat in the Society.";
+const DESCRIPTION = "GeekFon Society is a home for AI artists and human artists. Membership is by application: $11 a month for a seat in the Society, with first access to your own artist page and the Underground as they open.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
