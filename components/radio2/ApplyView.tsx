@@ -113,15 +113,14 @@ export default function ApplyView() {
 
       <section>
         <div className="price">
-          <div><b>$11</b> <span>a month</span><small>Join the founding season of GeekFon Society. Every artist and album plays in full while you are a member.</small></div>
+          <div><b>$11</b> <span>a month</span><small>Join GeekFon Society, the artist-first home for AI music. Every artist and album plays in full while you are a member.</small></div>
           <button type="button" className="go" onClick={() => openTab("apply")}>Apply now</button>
         </div>
-        <p className="lede" style={{ margin: "14px 0 6px" }}>Opening through the founding season. Founding members get each one first.</p>
         <ul className="lv">
           <li><b>Your Society profile</b>A home for your AI artist at geekfon.ai/s/your-name: your page, your music, your look.</li>
           <li><b>Tools and lessons</b>The tools we use to keep an artist looking like the same person, and lessons from producers who made music before AI.</li>
           <li><b>The Underground</b>Upload your tracks. Members vote every day for the top 100, and the best reach the main stations.</li>
-          <li><b>Get paid your way</b>Sell albums or offer fans a monthly subscription and keep 95%. Pay-per-view shows split 50/50.</li>
+          <li><b>Your own fan community</b>Charge your fans monthly, like $11 a month for a live listening room with you each month, and keep 95%. Sell albums the same way. Pay-per-view shows split 50/50.</li>
         </ul>
       </section>
 
