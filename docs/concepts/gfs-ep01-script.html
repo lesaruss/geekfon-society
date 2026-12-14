@@ -52,7 +52,7 @@ li{margin-bottom:6px}
 
 <section class="band"><div class="wrap">
   <h1>Episode 1: The night before</h1>
-  <p class="meta">GeekFon Society, Season 1. 45 seconds. Script v2, December 14, 2026, writers' room (Priya Raman, Gabriel Soto, Darnell Brooks) with shots by Hana Ishida. From the locked outline: <a href="https://claude.ai/artifact/G1wFhkGKoC9kGv2nWfrbjf">first ten episodes</a>.</p>
+  <p class="meta">GeekFon Society, Season 1. 45 seconds. Script v3, December 14, 2026, writers' room (Priya Raman, Gabriel Soto, Darnell Brooks) with shots by Hana Ishida. From the locked outline: <a href="https://claude.ai/artifact/G1wFhkGKoC9kGv2nWfrbjf">first ten episodes</a>.</p>
   <p class="log">A full house screams to life, then we rewind to the night before: Logan alone at 3 am, testing a cable he has already tested, until a stranger texts one word.</p>
 
   <div class="tl" id="tl"></div>
@@ -66,14 +66,15 @@ li{margin-bottom:6px}
     <thead><tr><th>Time</th><th>Shot</th><th>Picture</th><th>Sound and dialogue</th><th>Caption on screen</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="meta" style="margin-top:10px">Line timings are the real lengths of Sean's November 28 takes: ep1-01 4.1 s, ep1-04 3.7 s, ep1-05 2.7 s. Script v2: "Noted." cut from shot 2 (Sean, December 14: Logan says it only when someone tells him what to do and he won't get into it).</p>
+  <p class="meta" style="margin-top:10px">Line timings are the real lengths of Sean's November 28 takes: ep1-01 4.1 s, ep1-04 3.7 s, ep1-05 2.7 s. Script v3: shot 2 is now a deep sigh and "Here we go." (Sean, December 14). "Noted." is kept for when someone tells Logan what to do.</p>
 </div></section>
 
 <section class="band" style="background:var(--plane)"><div class="wrap grid3">
   <div class="panel">
     <h2>Voices</h2>
     <ul>
-      <li>All three lines are already recorded: ep1-01 LoLA, ep1-04 and ep1-05 Logan voice-over.</li>
+      <li>Already recorded: ep1-01 LoLA, ep1-04 and ep1-05 Logan voice-over.</li>
+      <li><b>One new line to record:</b> Logan's sigh and "Here we go." It is waiting in <a href="https://hq.lesaruss.ai/new/branddesk/geekfon-society?view=voices">GeekFon Voices</a>, set "Season 1, Episode 1: The night before (new line)."</li>
       <li><b>Nothing new to record.</b> The text "Ready?" lives on screen.</li>
       <li>Cut: ep1-03 (Lex, "Of course you will."), it answered nothing; ep1-02 (Logan, "Noted."), nobody was telling him what to do. "Noted." is saved for when someone does, like Zorlot in Episode 10.</li>
     </ul>
@@ -81,7 +82,7 @@ li{margin-bottom:6px}
   <div class="panel">
     <h2>Pictures and motion (Hana)</h2>
     <ul>
-      <li>Only one lip-synced shot: LoLA's single on the stairs (1). Everything else is a voice-over or silent, which is where our animation is reliable.</li>
+      <li>Two lip-synced singles: LoLA on the stairs (1) and Logan's "Here we go" (2). Everything else is a voice-over or silent, which is where our animation is reliable.</li>
       <li>House exterior, foyer and Studio A come from the painted house sets; the full-house stills in shot 2 are new frames in the locked GeekFon style.</li>
       <li>Motion is slow pushes and small loops (hands, cable, phone glow). No group animation.</li>
       <li>Every frame checked against the character sheets; every cut swept for pops before Sean sees it.</li>
@@ -104,7 +105,7 @@ li{margin-bottom:6px}
 {
   const S=[
     {n:1,a:0,b:4,k:'d',shot:"LoLA, single, low angle from the foot of the stairs",pic:"Flash-forward. LoLA leans over the banister shouting up, delighted; doors already opening above her.",snd:"LoLA (ep1-01): <span class=line>\"Okay, EVERYBODY downstairs!\"</span> House noise rising.",cap:"Okay, EVERYBODY downstairs!"},
-    {n:2,a:4,b:7.2,k:'',shot:"Four stills, 0.3 s each, then Logan single",pic:"Hard cuts: a door flung open, Likkle Bro with a plate, Roxanne's pink and black luggage on the stairs, Riku's headphones going on. Then Logan in the hallway, holding a clipboard, mid-chaos. He looks down at the clipboard, then up at all of it, and lets out one breath. He is happy and terrified at the same time.",snd:"Each still on a beat hit. No dialogue: his face does the work.",cap:""},
+    {n:2,a:4,b:7.2,k:'d',shot:"Four stills, 0.3 s each, then Logan single",pic:"Hard cuts: a door flung open, Likkle Bro with a plate, Roxanne's pink and black luggage on the stairs, Riku's headphones going on. Then Logan in the hallway with his clipboard, taking it all in. Shoulders rise and fall on the sigh; a small smile on the line.",snd:"Each still on a beat hit. Logan (new, s1e01-herewego): a deep sigh, then <span class=line>\"Here we go.\"</span> The kickoff: it is happening now.",cap:"Here we go."},
     {n:3,a:7.2,b:8.2,k:'',shot:"Freeze, then rewind",pic:"Picture freezes on Logan, desaturates and whips backward.",snd:"Tape-rewind whoosh. All house noise sucked out.",cap:"The night before."},
     {n:4,a:8.2,b:13,k:'d',shot:"Exterior, wide, slow push in",pic:"The house at night. Empty driveway. One window lit, low, at the back: Studio A.",snd:"Crickets, a far-off car. Logan VO (ep1-04), close to the mic: <span class=line>\"Every house is quiet the night before.\"</span>",cap:"Every house is quiet the night before."},
     {n:5,a:13,b:17.5,k:'d',shot:"Foyer, wide, still",pic:"Unopened boxes, furniture still in plastic. The glitter sign leans against the wall by the door, face out.",snd:"Logan VO (ep1-05), a small smile in it: <span class=line>\"This one won't be for long.\"</span>",cap:"This one won't be for long."},
