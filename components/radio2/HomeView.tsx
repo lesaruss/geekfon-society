@@ -20,7 +20,7 @@ import type { PulseStory } from "@/lib/gfsPulse";
 export default function HomeView() {
   const S = useShell();
   const { t, locale } = useI18n();
-  const { R, view, go, tuneTo, openPanel, openLyrics, heart, openUnlock, homeStationOf, hello } = S;
+  const { R, view, go, tuneTo, openPanel, openLyrics, heart, openUnlock, homeStationOf, hello, me } = S;
   const pv = R.preview;
   // Meet the artists (Sean, 2026-11-15 panel): the cast on the home page, one row, in the Artists page card.
   const [cast, setCast] = useState<RosterArtist[]>([]);
@@ -102,6 +102,21 @@ export default function HomeView() {
           </button>
         </div>
       </section>
+      {/* Join (Sean, 2026-12-10: Apply to join). Signed-out visitors only, right under the radio. */}
+      {me.state === "out" ? (
+        <section className="shelf hjoin" aria-labelledby="hJoin">
+          <div className="hjoin-b">
+            <small>{t("home.joinKicker")}</small>
+            <h2 id="hJoin">{t("home.joinTitle")}</h2>
+            <p>{t("home.joinBody")}</p>
+          </div>
+          <div className="hjoin-a">
+            <Link className="pill" href="/apply">{t("home.joinApply")}</Link>
+            <Link className="pill ghost" href="/about">{t("home.joinAbout")}</Link>
+            <Link className="hjoin-in" href="/login">{t("home.joinSignIn")}</Link>
+          </div>
+        </section>
+      ) : null}
       {outSoon}
       {/* Meet the artists (Sean, 2026-12-07): every artist on the home page, not four plus a Show all link people missed. */}
       {cast.length ? (

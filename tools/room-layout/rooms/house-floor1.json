@@ -1,0 +1,3912 @@
+{
+ "room": "house-floor1",
+ "version": 4,
+ "background": "#5f8f4e",
+ "objects": [
+  {
+   "name": "lawn",
+   "min": [
+    -4,
+    -4.5,
+    -0.3
+   ],
+   "max": [
+    32,
+    23,
+    -0.05
+   ],
+   "color": "#5f8f4e",
+   "report": false
+  },
+  {
+   "name": "deck",
+   "min": [
+    0,
+    -3.2,
+    -0.1
+   ],
+   "max": [
+    12,
+    0,
+    0
+   ],
+   "color": "#9a6b45",
+   "report": false
+  },
+  {
+   "name": "front walk",
+   "min": [
+    -4,
+    8.6,
+    -0.1
+   ],
+   "max": [
+    0,
+    10.1,
+    0
+   ],
+   "color": "#cfc6b8",
+   "report": false
+  },
+  {
+   "name": "deck rail S",
+   "min": [
+    0,
+    -3.3,
+    0
+   ],
+   "max": [
+    12,
+    -3.15,
+    1.0
+   ],
+   "color": "#6b4a30",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "deck rail W",
+   "min": [
+    -0.15,
+    -3.3,
+    0
+   ],
+   "max": [
+    0,
+    0,
+    1.0
+   ],
+   "color": "#6b4a30",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "deck rail E",
+   "min": [
+    12,
+    -3.3,
+    0
+   ],
+   "max": [
+    12.15,
+    0,
+    1.0
+   ],
+   "color": "#6b4a30",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "palm",
+   "min": [
+    -3.1,
+    -3.1,
+    0
+   ],
+   "max": [
+    -1.9,
+    -1.9,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "palm",
+   "min": [
+    13.4,
+    -3.1,
+    0
+   ],
+   "max": [
+    14.6,
+    -1.9,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "palm",
+   "min": [
+    -3.4,
+    3.4,
+    0
+   ],
+   "max": [
+    -2.1999999999999997,
+    4.6,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "palm",
+   "min": [
+    29.4,
+    2.4,
+    0
+   ],
+   "max": [
+    30.6,
+    3.6,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "palm",
+   "min": [
+    29.4,
+    17.4,
+    0
+   ],
+   "max": [
+    30.6,
+    18.6,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "palm",
+   "min": [
+    -3.1,
+    20.9,
+    0
+   ],
+   "max": [
+    -1.9,
+    22.1,
+    4
+   ],
+   "color": "#3f7a3a",
+   "report": false
+  },
+  {
+   "name": "kitchen floor",
+   "min": [
+    0,
+    0,
+    -0.1
+   ],
+   "max": [
+    12,
+    7,
+    0
+   ],
+   "color": "#b9773f",
+   "report": false
+  },
+  {
+   "name": "foyer floor",
+   "min": [
+    0,
+    7,
+    -0.1
+   ],
+   "max": [
+    9,
+    13,
+    0
+   ],
+   "color": "#c98d4f",
+   "report": false
+  },
+  {
+   "name": "corridor floor",
+   "min": [
+    9,
+    11,
+    -0.1
+   ],
+   "max": [
+    19,
+    13,
+    0
+   ],
+   "color": "#c98d4f",
+   "report": false
+  },
+  {
+   "name": "hall leg floor",
+   "min": [
+    17,
+    7,
+    -0.1
+   ],
+   "max": [
+    19,
+    19,
+    0
+   ],
+   "color": "#c98d4f",
+   "report": false
+  },
+  {
+   "name": "back hall floor",
+   "min": [
+    19,
+    7,
+    -0.1
+   ],
+   "max": [
+    23.5,
+    10.5,
+    0
+   ],
+   "color": "#c98d4f",
+   "report": false
+  },
+  {
+   "name": "studio a floor",
+   "min": [
+    9.0,
+    7,
+    -0.1
+   ],
+   "max": [
+    13.5,
+    11,
+    0
+   ],
+   "color": "#3a3346",
+   "report": false
+  },
+  {
+   "name": "booth a floor",
+   "min": [
+    13.5,
+    7,
+    -0.1
+   ],
+   "max": [
+    17,
+    11,
+    0
+   ],
+   "color": "#2c2638",
+   "report": false
+  },
+  {
+   "name": "booth b floor",
+   "min": [
+    12,
+    16,
+    -0.1
+   ],
+   "max": [
+    15,
+    19,
+    0
+   ],
+   "color": "#2c2638",
+   "report": false
+  },
+  {
+   "name": "studio b floor",
+   "min": [
+    9,
+    13,
+    -0.1
+   ],
+   "max": [
+    15,
+    19,
+    0
+   ],
+   "color": "#5c4a3e",
+   "report": false
+  },
+  {
+   "name": "confessional floor",
+   "min": [
+    15,
+    13,
+    -0.1
+   ],
+   "max": [
+    17,
+    16,
+    0
+   ],
+   "color": "#8a5a3a",
+   "report": false
+  },
+  {
+   "name": "bath floor",
+   "min": [
+    15,
+    16,
+    -0.1
+   ],
+   "max": [
+    17,
+    19,
+    0
+   ],
+   "color": "#d9dde2",
+   "report": false
+  },
+  {
+   "name": "studio c floor",
+   "min": [
+    19,
+    14,
+    -0.1
+   ],
+   "max": [
+    28,
+    21,
+    0
+   ],
+   "color": "#f4f4f6",
+   "report": false
+  },
+  {
+   "name": "control room floor",
+   "min": [
+    19,
+    10.5,
+    -0.1
+   ],
+   "max": [
+    23.5,
+    14.5,
+    0
+   ],
+   "color": "#3a3048",
+   "report": false
+  },
+  {
+   "name": "garage floor",
+   "min": [
+    1,
+    13,
+    -0.1
+   ],
+   "max": [
+    9,
+    19.5,
+    0
+   ],
+   "color": "#8d8d92",
+   "report": false
+  },
+  {
+   "name": "driveway",
+   "min": [
+    -4,
+    13.3,
+    -0.1
+   ],
+   "max": [
+    1,
+    19.2,
+    0
+   ],
+   "color": "#bdb6aa",
+   "report": false
+  },
+  {
+   "name": "guest floor",
+   "min": [
+    23.5,
+    7,
+    -0.1
+   ],
+   "max": [
+    28,
+    12,
+    0
+   ],
+   "color": "#c9a27a",
+   "report": false
+  },
+  {
+   "name": "guest bath floor",
+   "min": [
+    23.5,
+    12,
+    -0.1
+   ],
+   "max": [
+    28,
+    14,
+    0
+   ],
+   "color": "#d9dde2",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    -0.15,
+    0,
+    0
+   ],
+   "max": [
+    0.15,
+    1.0,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    -0.15,
+    4.5,
+    0
+   ],
+   "max": [
+    0.15,
+    8.6,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    -0.15,
+    10.1,
+    0
+   ],
+   "max": [
+    0.15,
+    13,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "window",
+   "min": [
+    -0.15,
+    1.0,
+    0.9
+   ],
+   "max": [
+    0.15,
+    4.5,
+    2.2
+   ],
+   "color": "#9fd3f0",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "front door",
+   "min": [
+    -0.15,
+    8.6,
+    0
+   ],
+   "max": [
+    0.15,
+    10.1,
+    2.3
+   ],
+   "color": "#7a4520",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0,
+    -0.15,
+    0
+   ],
+   "max": [
+    2,
+    0.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    5,
+    -0.15,
+    0
+   ],
+   "max": [
+    12,
+    0.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "deck slider",
+   "min": [
+    2,
+    -0.1,
+    0
+   ],
+   "max": [
+    5,
+    0.1,
+    2.3
+   ],
+   "color": "#9fd3f0",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    11.85,
+    0,
+    0
+   ],
+   "max": [
+    12.15,
+    2.6,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    11.85,
+    4.4,
+    0
+   ],
+   "max": [
+    12.15,
+    7,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "window",
+   "min": [
+    11.85,
+    2.6,
+    0.9
+   ],
+   "max": [
+    12.15,
+    4.4,
+    2.2
+   ],
+   "color": "#9fd3f0",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    12,
+    6.85,
+    0
+   ],
+   "max": [
+    17,
+    7.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    17,
+    6.85,
+    0
+   ],
+   "max": [
+    26.6,
+    7.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    27.6,
+    6.85,
+    0
+   ],
+   "max": [
+    28,
+    7.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest back door",
+   "min": [
+    26.6,
+    6.88,
+    0
+   ],
+   "max": [
+    27.6,
+    7.12,
+    2.1
+   ],
+   "color": "#8a5530",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest stoop",
+   "min": [
+    26.3,
+    5.6,
+    -0.1
+   ],
+   "max": [
+    27.9,
+    7,
+    0
+   ],
+   "color": "#cfc6b8",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    27.85,
+    7,
+    0
+   ],
+   "max": [
+    28.15,
+    21,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    19,
+    20.85,
+    0
+   ],
+   "max": [
+    28,
+    21.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    9,
+    18.85,
+    0
+   ],
+   "max": [
+    19,
+    19.15,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    8.85,
+    13,
+    0
+   ],
+   "max": [
+    9.15,
+    19,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0,
+    12.925,
+    0
+   ],
+   "max": [
+    1.4,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    2.4,
+    12.925,
+    0
+   ],
+   "max": [
+    9,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage entry door",
+   "min": [
+    1.4,
+    12.95,
+    0
+   ],
+   "max": [
+    2.4,
+    13.05,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    13,
+    0
+   ],
+   "max": [
+    1.15,
+    13.6,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    16.0,
+    0
+   ],
+   "max": [
+    1.15,
+    16.6,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0.85,
+    19.0,
+    0
+   ],
+   "max": [
+    1.15,
+    19.5,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage door",
+   "min": [
+    0.85,
+    13.6,
+    0
+   ],
+   "max": [
+    1.15,
+    16.0,
+    2.4
+   ],
+   "color": "#b8b8bd",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "garage door",
+   "min": [
+    0.85,
+    16.6,
+    0
+   ],
+   "max": [
+    1.15,
+    19.0,
+    2.4
+   ],
+   "color": "#b8b8bd",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    1,
+    19.35,
+    0
+   ],
+   "max": [
+    9,
+    19.65,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    8.85,
+    19,
+    0
+   ],
+   "max": [
+    9.15,
+    19.5,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "car",
+   "min": [
+    2.4,
+    13.95,
+    0
+   ],
+   "max": [
+    7.1,
+    15.799999999999999,
+    1.45
+   ],
+   "color": "#8a2f3a",
+   "report": false
+  },
+  {
+   "name": "car roof",
+   "min": [
+    3.8,
+    14.149999999999999,
+    1.45
+   ],
+   "max": [
+    5.9,
+    15.6,
+    1.5
+   ],
+   "color": "#2a2e36",
+   "report": false
+  },
+  {
+   "name": "car",
+   "min": [
+    2.4,
+    16.95,
+    0
+   ],
+   "max": [
+    7.1,
+    18.8,
+    1.45
+   ],
+   "color": "#e8e4dc",
+   "report": false
+  },
+  {
+   "name": "car roof",
+   "min": [
+    3.8,
+    17.15,
+    1.45
+   ],
+   "max": [
+    5.9,
+    18.599999999999998,
+    1.5
+   ],
+   "color": "#2a2e36",
+   "report": false
+  },
+  {
+   "name": "garage shelves",
+   "min": [
+    8.3,
+    13.4,
+    0
+   ],
+   "max": [
+    8.85,
+    19.1,
+    2.0
+   ],
+   "color": "#7a6a58",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.85,
+    19,
+    0
+   ],
+   "max": [
+    19.15,
+    21,
+    3.0
+   ],
+   "color": "#cfcbd3",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    0,
+    6.925,
+    0
+   ],
+   "max": [
+    3.5,
+    7.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    6.5,
+    6.925,
+    0
+   ],
+   "max": [
+    12,
+    7.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    8.925,
+    7,
+    0
+   ],
+   "max": [
+    9.075,
+    11,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "foyer east door",
+   "min": [
+    8.95,
+    11.15,
+    0
+   ],
+   "max": [
+    9.05,
+    12.85,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    3.0,
+    11.95,
+    0.13
+   ],
+   "max": [
+    3.26,
+    12.93,
+    0.18
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    3.3,
+    11.95,
+    0.31
+   ],
+   "max": [
+    3.5599999999999996,
+    12.93,
+    0.36
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    3.6,
+    11.95,
+    0.49000000000000005
+   ],
+   "max": [
+    3.8600000000000003,
+    12.93,
+    0.54
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    3.9,
+    11.95,
+    0.6699999999999999
+   ],
+   "max": [
+    4.16,
+    12.93,
+    0.72
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    4.2,
+    11.95,
+    0.8499999999999999
+   ],
+   "max": [
+    4.46,
+    12.93,
+    0.8999999999999999
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    4.5,
+    11.95,
+    1.03
+   ],
+   "max": [
+    4.76,
+    12.93,
+    1.08
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    4.8,
+    11.95,
+    1.21
+   ],
+   "max": [
+    5.06,
+    12.93,
+    1.26
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    5.1,
+    11.95,
+    1.39
+   ],
+   "max": [
+    5.359999999999999,
+    12.93,
+    1.44
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    5.4,
+    11.95,
+    1.5699999999999998
+   ],
+   "max": [
+    5.66,
+    12.93,
+    1.6199999999999999
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    5.699999999999999,
+    11.95,
+    1.7499999999999998
+   ],
+   "max": [
+    5.959999999999999,
+    12.93,
+    1.7999999999999998
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.0,
+    11.95,
+    1.93
+   ],
+   "max": [
+    6.26,
+    12.93,
+    1.98
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.3,
+    11.95,
+    2.1100000000000003
+   ],
+   "max": [
+    6.56,
+    12.93,
+    2.16
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.6,
+    11.95,
+    2.29
+   ],
+   "max": [
+    6.859999999999999,
+    12.93,
+    2.34
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    6.9,
+    11.95,
+    2.47
+   ],
+   "max": [
+    7.16,
+    12.93,
+    2.52
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair tread",
+   "min": [
+    7.2,
+    11.95,
+    2.65
+   ],
+   "max": [
+    7.46,
+    12.93,
+    2.6999999999999997
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "stair landing",
+   "min": [
+    7.5,
+    11.0,
+    2.75
+   ],
+   "max": [
+    8.93,
+    12.93,
+    2.85
+   ],
+   "color": "#c07a3e",
+   "report": false
+  },
+  {
+   "name": "closet under landing",
+   "min": [
+    7.55,
+    11.05,
+    0
+   ],
+   "max": [
+    8.9,
+    11.85,
+    2.7
+   ],
+   "color": "#f2f0f4",
+   "report": false
+  },
+  {
+   "name": "stair post 0",
+   "min": [
+    3.05,
+    11.88,
+    0
+   ],
+   "max": [
+    3.0999999999999996,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 1",
+   "min": [
+    3.54,
+    11.88,
+    0
+   ],
+   "max": [
+    3.59,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 2",
+   "min": [
+    4.029999999999999,
+    11.88,
+    0
+   ],
+   "max": [
+    4.079999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 3",
+   "min": [
+    4.52,
+    11.88,
+    0
+   ],
+   "max": [
+    4.569999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 4",
+   "min": [
+    5.01,
+    11.88,
+    0
+   ],
+   "max": [
+    5.06,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 5",
+   "min": [
+    5.5,
+    11.88,
+    0
+   ],
+   "max": [
+    5.55,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 6",
+   "min": [
+    5.99,
+    11.88,
+    0
+   ],
+   "max": [
+    6.04,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 7",
+   "min": [
+    6.4799999999999995,
+    11.88,
+    0
+   ],
+   "max": [
+    6.529999999999999,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 8",
+   "min": [
+    6.97,
+    11.88,
+    0
+   ],
+   "max": [
+    7.02,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair post 9",
+   "min": [
+    7.46,
+    11.88,
+    0
+   ],
+   "max": [
+    7.51,
+    11.94,
+    1.1
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "stair handrail",
+   "min": [
+    3.0,
+    11.86,
+    1.1
+   ],
+   "max": [
+    7.5,
+    11.96,
+    1.16
+   ],
+   "color": "#8a5530",
+   "report": false
+  },
+  {
+   "name": "coat hooks",
+   "min": [
+    0.15,
+    7.5,
+    1.4
+   ],
+   "max": [
+    0.3,
+    8.4,
+    1.9
+   ],
+   "color": "#5c3a22",
+   "report": false
+  },
+  {
+   "name": "jacket",
+   "min": [
+    0.15,
+    7.55,
+    0.9
+   ],
+   "max": [
+    0.45,
+    7.8,
+    1.8
+   ],
+   "color": "#5a6b3a",
+   "report": false
+  },
+  {
+   "name": "jacket",
+   "min": [
+    0.15,
+    7.83,
+    0.9
+   ],
+   "max": [
+    0.45,
+    8.08,
+    1.8
+   ],
+   "color": "#b07a45",
+   "report": false
+  },
+  {
+   "name": "jacket",
+   "min": [
+    0.15,
+    8.11,
+    0.9
+   ],
+   "max": [
+    0.45,
+    8.36,
+    1.8
+   ],
+   "color": "#2f2f36",
+   "report": false
+  },
+  {
+   "name": "counter E",
+   "min": [
+    11.3,
+    0.4,
+    0
+   ],
+   "max": [
+    11.85,
+    6.4,
+    0.95
+   ],
+   "color": "#a8683a",
+   "report": false
+  },
+  {
+   "name": "counter E top",
+   "min": [
+    11.3,
+    0.4,
+    0.95
+   ],
+   "max": [
+    11.85,
+    6.4,
+    1.0
+   ],
+   "color": "#f2efe8",
+   "report": false
+  },
+  {
+   "name": "sink",
+   "min": [
+    11.4,
+    3.1,
+    1.0
+   ],
+   "max": [
+    11.75,
+    3.9,
+    1.02
+   ],
+   "color": "#9aa3ad",
+   "report": false
+  },
+  {
+   "name": "counter S",
+   "min": [
+    7.0,
+    0.15,
+    0
+   ],
+   "max": [
+    11.85,
+    0.7,
+    0.95
+   ],
+   "color": "#a8683a",
+   "report": false
+  },
+  {
+   "name": "counter S top",
+   "min": [
+    7.0,
+    0.15,
+    0.95
+   ],
+   "max": [
+    11.85,
+    0.7,
+    1.0
+   ],
+   "color": "#f2efe8",
+   "report": false
+  },
+  {
+   "name": "stove",
+   "min": [
+    8.9,
+    0.15,
+    0
+   ],
+   "max": [
+    9.8,
+    0.75,
+    1.0
+   ],
+   "color": "#c9ccd2",
+   "report": false
+  },
+  {
+   "name": "island",
+   "min": [
+    7.4,
+    2.8,
+    0
+   ],
+   "max": [
+    9.9,
+    4.2,
+    0.95
+   ],
+   "color": "#d7b07a",
+   "report": false,
+   "label": "island"
+  },
+  {
+   "name": "stool",
+   "min": [
+    7.78,
+    4.5,
+    0
+   ],
+   "max": [
+    8.22,
+    4.94,
+    0.7
+   ],
+   "color": "#7a4a2a",
+   "report": false
+  },
+  {
+   "name": "stool",
+   "min": [
+    8.979999999999999,
+    4.5,
+    0
+   ],
+   "max": [
+    9.42,
+    4.94,
+    0.7
+   ],
+   "color": "#7a4a2a",
+   "report": false
+  },
+  {
+   "name": "rug",
+   "min": [
+    0.8,
+    0.8,
+    0
+   ],
+   "max": [
+    5.2,
+    5.2,
+    0.02
+   ],
+   "color": "#d9c9a8",
+   "report": false
+  },
+  {
+   "name": "sectional long",
+   "min": [
+    1.2,
+    1.2,
+    0
+   ],
+   "max": [
+    2.1,
+    5.0,
+    0.8
+   ],
+   "color": "#c99a5e",
+   "report": false
+  },
+  {
+   "name": "sectional short",
+   "min": [
+    2.1,
+    1.2,
+    0
+   ],
+   "max": [
+    4.6,
+    2.1,
+    0.8
+   ],
+   "color": "#c99a5e",
+   "report": false
+  },
+  {
+   "name": "tv",
+   "min": [
+    0.16,
+    2.0,
+    1.0
+   ],
+   "max": [
+    0.3,
+    4.0,
+    1.7
+   ],
+   "color": "#1d1d22",
+   "report": false
+  },
+  {
+   "name": "lamp 1",
+   "min": [
+    0.9,
+    5.3,
+    0
+   ],
+   "max": [
+    1.3,
+    5.7,
+    1.6
+   ],
+   "color": "#f3e2b0",
+   "report": false
+  },
+  {
+   "name": "lamp 2",
+   "min": [
+    4.8,
+    0.6,
+    0
+   ],
+   "max": [
+    5.2,
+    1.0,
+    1.6
+   ],
+   "color": "#f3e2b0",
+   "report": false
+  },
+  {
+   "name": "easel",
+   "min": [
+    0.5,
+    0.4,
+    0
+   ],
+   "max": [
+    1.2,
+    0.6,
+    1.7
+   ],
+   "color": "#f8f8f8",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    9,
+    10.925,
+    0
+   ],
+   "max": [
+    12.2,
+    11.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    13.3,
+    10.925,
+    0
+   ],
+   "max": [
+    17,
+    11.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    9,
+    12.925,
+    0
+   ],
+   "max": [
+    11.4,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    12.6,
+    12.925,
+    0
+   ],
+   "max": [
+    17,
+    13.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    16.925,
+    7,
+    0
+   ],
+   "max": [
+    17.075,
+    11,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    16.925,
+    13,
+    0
+   ],
+   "max": [
+    17.075,
+    14.0,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    16.925,
+    14.9,
+    0
+   ],
+   "max": [
+    17.075,
+    17.1,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    16.925,
+    18.0,
+    0
+   ],
+   "max": [
+    17.075,
+    19,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    15,
+    15.925,
+    0
+   ],
+   "max": [
+    17,
+    16.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    14.925,
+    13,
+    0
+   ],
+   "max": [
+    15.075,
+    19,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    7,
+    0
+   ],
+   "max": [
+    19.075,
+    8.0,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    9.6,
+    0
+   ],
+   "max": [
+    19.075,
+    10.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    10.5,
+    0
+   ],
+   "max": [
+    19.075,
+    11.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    12.5,
+    0
+   ],
+   "max": [
+    19.075,
+    14.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    14.5,
+    0
+   ],
+   "max": [
+    19.075,
+    17.0,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    18.925,
+    18.1,
+    0
+   ],
+   "max": [
+    19.075,
+    19,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio c door",
+   "min": [
+    18.95,
+    17.0,
+    0
+   ],
+   "max": [
+    19.05,
+    18.1,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "bath door",
+   "min": [
+    16.95,
+    17.1,
+    0
+   ],
+   "max": [
+    17.05,
+    18.0,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "confessional door",
+   "min": [
+    16.95,
+    14.0,
+    0
+   ],
+   "max": [
+    17.05,
+    14.9,
+    2.1
+   ],
+   "color": "#a8642e",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    13.425,
+    7,
+    0
+   ],
+   "max": [
+    13.575,
+    7.5,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    13.425,
+    9.9,
+    0
+   ],
+   "max": [
+    13.575,
+    10.05,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    13.425,
+    10.85,
+    0
+   ],
+   "max": [
+    13.575,
+    11,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "window",
+   "min": [
+    13.45,
+    7.5,
+    0.9
+   ],
+   "max": [
+    13.55,
+    9.9,
+    2.2
+   ],
+   "color": "#9fd3f0",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "booth a door",
+   "min": [
+    13.45,
+    10.05,
+    0
+   ],
+   "max": [
+    13.55,
+    10.85,
+    2.1
+   ],
+   "color": "#4a3a52",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio a door",
+   "min": [
+    12.2,
+    10.9,
+    0
+   ],
+   "max": [
+    13.3,
+    11.0,
+    2.1
+   ],
+   "color": "#4a3a52",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "red light",
+   "min": [
+    12.6,
+    10.85,
+    2.2
+   ],
+   "max": [
+    12.9,
+    11.0,
+    2.4
+   ],
+   "color": "#ff3344",
+   "report": false
+  },
+  {
+   "name": "console A",
+   "min": [
+    12.5,
+    7.6,
+    0
+   ],
+   "max": [
+    13.42,
+    9.8,
+    0.95
+   ],
+   "color": "#3c3f4a",
+   "report": false,
+   "label": "console"
+  },
+  {
+   "name": "console A top",
+   "min": [
+    12.55,
+    7.7,
+    0.95
+   ],
+   "max": [
+    13.37,
+    9.7,
+    1.0
+   ],
+   "color": "#2fb7a8",
+   "report": false
+  },
+  {
+   "name": "chair A",
+   "min": [
+    11.7,
+    8.45,
+    0
+   ],
+   "max": [
+    12.2,
+    8.95,
+    0.95
+   ],
+   "color": "#18181c",
+   "report": false
+  },
+  {
+   "name": "sectional A long",
+   "min": [
+    9.12,
+    7.8,
+    0
+   ],
+   "max": [
+    9.95,
+    10.85,
+    0.8
+   ],
+   "color": "#6c6378",
+   "report": false
+  },
+  {
+   "name": "sectional A return",
+   "min": [
+    9.95,
+    7.8,
+    0
+   ],
+   "max": [
+    11.1,
+    8.6,
+    0.8
+   ],
+   "color": "#6c6378",
+   "report": false
+  },
+  {
+   "name": "bench A",
+   "min": [
+    11.3,
+    7.15,
+    0
+   ],
+   "max": [
+    12.4,
+    7.6,
+    0.75
+   ],
+   "color": "#b07a50",
+   "report": false
+  },
+  {
+   "name": "computer table A",
+   "min": [
+    11.55,
+    7.65,
+    0
+   ],
+   "max": [
+    12.45,
+    8.35,
+    0.72
+   ],
+   "color": "#2a2a30",
+   "report": false,
+   "label": "computer table"
+  },
+  {
+   "name": "display stand A",
+   "min": [
+    11.94,
+    7.7,
+    0.72
+   ],
+   "max": [
+    12.06,
+    7.82,
+    0.95
+   ],
+   "color": "#c9ccd2",
+   "report": false
+  },
+  {
+   "name": "monitor A",
+   "min": [
+    11.68,
+    7.7,
+    0.92
+   ],
+   "max": [
+    12.32,
+    7.76,
+    1.3
+   ],
+   "color": "#1a2a3a",
+   "report": false,
+   "label": "display"
+  },
+  {
+   "name": "desktop computer A",
+   "min": [
+    12.18,
+    7.95,
+    0.72
+   ],
+   "max": [
+    12.4,
+    8.17,
+    0.82
+   ],
+   "color": "#c9ccd2",
+   "report": false,
+   "label": "desktop computer"
+  },
+  {
+   "name": "hard drive A",
+   "min": [
+    12.2,
+    8.2,
+    0.72
+   ],
+   "max": [
+    12.32,
+    8.32,
+    0.75
+   ],
+   "color": "#5a5f6a",
+   "report": false,
+   "label": "hard drive"
+  },
+  {
+   "name": "keyboard A",
+   "min": [
+    11.7,
+    7.98,
+    0.72
+   ],
+   "max": [
+    12.12,
+    8.14,
+    0.74
+   ],
+   "color": "#d8dade",
+   "report": false
+  },
+  {
+   "name": "booth a mic 1",
+   "min": [
+    15.0,
+    8.6,
+    0
+   ],
+   "max": [
+    15.3,
+    8.9,
+    1.6
+   ],
+   "color": "#111114",
+   "report": false
+  },
+  {
+   "name": "booth a mic 2",
+   "min": [
+    15.9,
+    9.6,
+    0
+   ],
+   "max": [
+    16.2,
+    9.9,
+    1.6
+   ],
+   "color": "#111114",
+   "report": false
+  },
+  {
+   "name": "booth a keyboard",
+   "min": [
+    14.0,
+    7.3,
+    0
+   ],
+   "max": [
+    15.6,
+    7.75,
+    0.9
+   ],
+   "color": "#26262c",
+   "report": false
+  },
+  {
+   "name": "keys",
+   "min": [
+    14.05,
+    7.35,
+    0.9
+   ],
+   "max": [
+    15.55,
+    7.55,
+    0.92
+   ],
+   "color": "#f4f4f4",
+   "report": false
+  },
+  {
+   "name": "booth a amp",
+   "min": [
+    16.1,
+    7.3,
+    0
+   ],
+   "max": [
+    16.75,
+    7.8,
+    0.7
+   ],
+   "color": "#3a2a20",
+   "report": false
+  },
+  {
+   "name": "booth a stool",
+   "min": [
+    14.4,
+    9.9,
+    0
+   ],
+   "max": [
+    14.8,
+    10.3,
+    0.7
+   ],
+   "color": "#7a4a2a",
+   "report": false
+  },
+  {
+   "name": "booth a foam",
+   "min": [
+    16.8,
+    7.2,
+    0
+   ],
+   "max": [
+    16.9,
+    10.8,
+    2.6
+   ],
+   "color": "#2b2830",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "frame",
+   "min": [
+    9.7,
+    7.1,
+    1.5
+   ],
+   "max": [
+    10.2,
+    7.18,
+    1.9
+   ],
+   "color": "#e8d3a8",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "frame",
+   "min": [
+    10.35,
+    7.1,
+    1.5
+   ],
+   "max": [
+    10.85,
+    7.18,
+    1.9
+   ],
+   "color": "#e8d3a8",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "frame",
+   "min": [
+    11.0,
+    7.1,
+    1.5
+   ],
+   "max": [
+    11.5,
+    7.18,
+    1.9
+   ],
+   "color": "#e8d3a8",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "frame",
+   "min": [
+    11.649999999999999,
+    7.1,
+    1.5
+   ],
+   "max": [
+    12.149999999999999,
+    7.18,
+    1.9
+   ],
+   "color": "#e8d3a8",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "frame",
+   "min": [
+    12.299999999999999,
+    7.1,
+    1.5
+   ],
+   "max": [
+    12.799999999999999,
+    7.18,
+    1.9
+   ],
+   "color": "#e8d3a8",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "studio b door",
+   "min": [
+    11.4,
+    13.0,
+    0
+   ],
+   "max": [
+    12.6,
+    13.1,
+    2.1
+   ],
+   "color": "#4a3a52",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "producer desk",
+   "min": [
+    12.65,
+    15.2,
+    0
+   ],
+   "max": [
+    14.55,
+    15.92,
+    0.8
+   ],
+   "color": "#6a4a35",
+   "report": false
+  },
+  {
+   "name": "desk screen",
+   "min": [
+    13.2,
+    15.7,
+    0.8
+   ],
+   "max": [
+    14.0,
+    15.85,
+    1.3
+   ],
+   "color": "#43e0c8",
+   "report": false
+  },
+  {
+   "name": "desk chair",
+   "min": [
+    13.35,
+    14.4,
+    0
+   ],
+   "max": [
+    13.85,
+    14.9,
+    0.95
+   ],
+   "color": "#18181c",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    12,
+    15.925,
+    0
+   ],
+   "max": [
+    12.6,
+    16.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    14.6,
+    15.925,
+    0
+   ],
+   "max": [
+    15,
+    16.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "window",
+   "min": [
+    12.6,
+    15.95,
+    0.9
+   ],
+   "max": [
+    14.6,
+    16.05,
+    2.2
+   ],
+   "color": "#9fd3f0",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    11.925,
+    16,
+    0
+   ],
+   "max": [
+    12.075,
+    17.8,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    11.925,
+    18.7,
+    0
+   ],
+   "max": [
+    12.075,
+    19,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "booth b door",
+   "min": [
+    11.95,
+    17.8,
+    0
+   ],
+   "max": [
+    12.05,
+    18.7,
+    2.1
+   ],
+   "color": "#4a3a52",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "booth b mic",
+   "min": [
+    13.4,
+    17.3,
+    0
+   ],
+   "max": [
+    13.7,
+    17.6,
+    1.6
+   ],
+   "color": "#111114",
+   "report": false
+  },
+  {
+   "name": "booth b stool",
+   "min": [
+    13.9,
+    17.9,
+    0
+   ],
+   "max": [
+    14.3,
+    18.3,
+    0.7
+   ],
+   "color": "#7a4a2a",
+   "report": false
+  },
+  {
+   "name": "booth b guitar stand",
+   "min": [
+    14.3,
+    16.4,
+    0
+   ],
+   "max": [
+    14.7,
+    16.8,
+    1.0
+   ],
+   "color": "#a8642e",
+   "report": false
+  },
+  {
+   "name": "booth b foam",
+   "min": [
+    14.85,
+    16.1,
+    0
+   ],
+   "max": [
+    14.92,
+    18.9,
+    2.6
+   ],
+   "color": "#2b2830",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "sofa B",
+   "min": [
+    9.2,
+    14.0,
+    0
+   ],
+   "max": [
+    10.1,
+    16.6,
+    0.8
+   ],
+   "color": "#6d5f8a",
+   "report": false
+  },
+  {
+   "name": "armchair",
+   "min": [
+    9.3,
+    17.6,
+    0
+   ],
+   "max": [
+    10.2,
+    18.6,
+    0.8
+   ],
+   "color": "#8a6f9a",
+   "report": false
+  },
+  {
+   "name": "backdrop",
+   "min": [
+    15.08,
+    13.2,
+    0
+   ],
+   "max": [
+    15.2,
+    15.8,
+    2.4
+   ],
+   "color": "#f08a2c",
+   "report": false
+  },
+  {
+   "name": "cream sofa",
+   "min": [
+    15.25,
+    13.8,
+    0
+   ],
+   "max": [
+    16.0,
+    15.2,
+    0.75
+   ],
+   "color": "#efe2c8",
+   "report": false
+  },
+  {
+   "name": "conf camera",
+   "min": [
+    16.4,
+    14.3,
+    0
+   ],
+   "max": [
+    16.7,
+    14.6,
+    1.4
+   ],
+   "color": "#151518",
+   "report": false
+  },
+  {
+   "name": "tub",
+   "min": [
+    15.1,
+    18.1,
+    0
+   ],
+   "max": [
+    16.9,
+    18.9,
+    0.55
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "vanity",
+   "min": [
+    15.1,
+    16.1,
+    0
+   ],
+   "max": [
+    16.0,
+    16.6,
+    0.85
+   ],
+   "color": "#cfd5db",
+   "report": false
+  },
+  {
+   "name": "toilet",
+   "min": [
+    16.3,
+    16.1,
+    0
+   ],
+   "max": [
+    16.8,
+    16.8,
+    0.45
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "cyc east",
+   "min": [
+    28,
+    16.5,
+    0
+   ],
+   "max": [
+    28.15,
+    21,
+    3.5
+   ],
+   "color": "#ffffff",
+   "label": "white cyc (east)",
+   "wall": true,
+   "desc": "the seamless white cyclorama continuing along the east wall",
+   "report": false
+  },
+  {
+   "name": "south wall",
+   "min": [
+    23.5,
+    13.85,
+    0
+   ],
+   "max": [
+    28.15,
+    14,
+    3.5
+   ],
+   "color": "#d9d9de",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "black acoustic panels",
+   "min": [
+    23.6,
+    14,
+    0
+   ],
+   "max": [
+    28,
+    14.08,
+    2.7
+   ],
+   "color": "#2b2830",
+   "label": "black acoustic panels",
+   "wall": true,
+   "desc": "a wall of black square acoustic foam panels",
+   "report": false
+  },
+  {
+   "name": "west wall a2",
+   "min": [
+    18.85,
+    12.5,
+    0
+   ],
+   "max": [
+    19,
+    15.0,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "label": "west wall",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "west wall cr lintel",
+   "min": [
+    18.85,
+    11.5,
+    2.1
+   ],
+   "max": [
+    19,
+    12.5,
+    3.5
+   ],
+   "color": "#e6e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room front L",
+   "min": [
+    19,
+    14.35,
+    0
+   ],
+   "max": [
+    19.6,
+    14.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "label": "control room",
+   "wall": true,
+   "desc": "the control room: a closed white box built into the back corner, smooth white walls, dark trim",
+   "report": false
+  },
+  {
+   "name": "control room front R",
+   "min": [
+    22.9,
+    14.35,
+    0
+   ],
+   "max": [
+    23.5,
+    14.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "label": "control room",
+   "report": false,
+   "wall": true,
+   "desc": "the control room: a closed white box built into the back corner, smooth white walls, dark trim"
+  },
+  {
+   "name": "control room front sill",
+   "min": [
+    19.6,
+    14.35,
+    0
+   ],
+   "max": [
+    22.9,
+    14.5,
+    0.9
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room front head",
+   "min": [
+    19.6,
+    14.35,
+    2.2
+   ],
+   "max": [
+    22.9,
+    14.5,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control window frame",
+   "min": [
+    19.55,
+    14.47,
+    0.85
+   ],
+   "max": [
+    22.95,
+    14.53,
+    0.9
+   ],
+   "color": "#2a2a30",
+   "label": "WINDOW",
+   "wall": true,
+   "desc": "a wide glass window in the control room front wall with a dark frame and a soft reflection, looking into the dim purple-lit control room",
+   "report": false
+  },
+  {
+   "name": "control room east wall",
+   "min": [
+    23.35,
+    10.5,
+    0
+   ],
+   "max": [
+    23.5,
+    14.35,
+    2.75
+   ],
+   "color": "#f4f4f6",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room back wall a",
+   "min": [
+    19,
+    10.35,
+    0
+   ],
+   "max": [
+    23.5,
+    10.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room door",
+   "min": [
+    18.83,
+    11.5,
+    0
+   ],
+   "max": [
+    19.03,
+    12.5,
+    2.1
+   ],
+   "color": "#8a5530",
+   "label": "CR DOOR",
+   "wall": true,
+   "desc": "the control room's own wooden door in its left side wall, opening onto the hallway, closed",
+   "report": false
+  },
+  {
+   "name": "control room west lining",
+   "min": [
+    19,
+    10.5,
+    0
+   ],
+   "max": [
+    19.04,
+    11.5,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "control room west lining 2",
+   "min": [
+    19,
+    12.5,
+    0
+   ],
+   "max": [
+    19.04,
+    14.35,
+    2.75
+   ],
+   "color": "#5a4c6a",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "console",
+   "min": [
+    20.25,
+    13.55,
+    0
+   ],
+   "max": [
+    22.25,
+    14.2,
+    0.85
+   ],
+   "color": "#3c3f4a",
+   "label": "CONSOLE",
+   "desc": "ONE mixing console centered right behind the window, facing the window, glowing teal faders and one screen, a monitor speaker at each end",
+   "report": false
+  },
+  {
+   "name": "console top",
+   "min": [
+    20.3,
+    13.6,
+    0.85
+   ],
+   "max": [
+    22.2,
+    14.15,
+    0.9
+   ],
+   "color": "#2fb7a8",
+   "report": false
+  },
+  {
+   "name": "screen",
+   "min": [
+    20.85,
+    14.05,
+    0.9
+   ],
+   "max": [
+    21.65,
+    14.15,
+    1.35
+   ],
+   "color": "#43e0c8",
+   "label": "screen",
+   "report": false
+  },
+  {
+   "name": "speaker L",
+   "min": [
+    20.3,
+    14.0,
+    0.9
+   ],
+   "max": [
+    20.55,
+    14.2,
+    1.3
+   ],
+   "color": "#1d1d22",
+   "report": false
+  },
+  {
+   "name": "speaker R",
+   "min": [
+    21.95,
+    14.0,
+    0.9
+   ],
+   "max": [
+    22.2,
+    14.2,
+    1.3
+   ],
+   "color": "#1d1d22",
+   "report": false
+  },
+  {
+   "name": "chair 1",
+   "min": [
+    20.6,
+    12.75,
+    0
+   ],
+   "max": [
+    21.1,
+    13.25,
+    0.95
+   ],
+   "color": "#18181c",
+   "label": "chair",
+   "desc": "an office chair behind the console",
+   "report": false
+  },
+  {
+   "name": "chair 2",
+   "min": [
+    21.4,
+    12.75,
+    0
+   ],
+   "max": [
+    21.9,
+    13.25,
+    0.95
+   ],
+   "color": "#18181c",
+   "label": "chair",
+   "desc": "an office chair behind the console",
+   "report": false
+  },
+  {
+   "name": "couch seat",
+   "min": [
+    19.35,
+    10.5,
+    0
+   ],
+   "max": [
+    21.75,
+    11.35,
+    0.45
+   ],
+   "color": "#6c6378",
+   "label": "3-SEAT COUCH",
+   "desc": "a three-seat sofa against the control room back wall, facing the window",
+   "report": false
+  },
+  {
+   "name": "couch back",
+   "min": [
+    19.35,
+    10.5,
+    0.45
+   ],
+   "max": [
+    21.75,
+    10.75,
+    0.9
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "couch arm L",
+   "min": [
+    19.35,
+    10.5,
+    0.45
+   ],
+   "max": [
+    19.55,
+    11.35,
+    0.65
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "couch arm R",
+   "min": [
+    21.55,
+    10.5,
+    0.45
+   ],
+   "max": [
+    21.75,
+    11.35,
+    0.65
+   ],
+   "color": "#5f5770",
+   "report": false
+  },
+  {
+   "name": "tripod",
+   "min": [
+    26.25,
+    15.05,
+    0
+   ],
+   "max": [
+    26.55,
+    15.35,
+    1.45
+   ],
+   "color": "#151518",
+   "label": "tripod camera",
+   "desc": "a camera on a tripod",
+   "report": false
+  },
+  {
+   "name": "camera body",
+   "min": [
+    26.2,
+    15.0,
+    1.45
+   ],
+   "max": [
+    26.6,
+    15.4,
+    1.7
+   ],
+   "color": "#101012",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    27.55,
+    14,
+    0
+   ],
+   "max": [
+    27.650000000000002,
+    16.5,
+    3.0
+   ],
+   "color": "#26232b",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "cyc N",
+   "min": [
+    19,
+    20.85,
+    0
+   ],
+   "max": [
+    28,
+    20.9,
+    3.0
+   ],
+   "color": "#ffffff",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    17,
+    10.425,
+    0
+   ],
+   "max": [
+    19,
+    10.575,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.425,
+    7,
+    0
+   ],
+   "max": [
+    23.575,
+    8.4,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.425,
+    9.3,
+    0
+   ],
+   "max": [
+    23.575,
+    14,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest inner door",
+   "min": [
+    23.45,
+    8.4,
+    0
+   ],
+   "max": [
+    23.55,
+    9.3,
+    2.1
+   ],
+   "color": "#8a5530",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "washer",
+   "min": [
+    19.2,
+    7.2,
+    0
+   ],
+   "max": [
+    19.9,
+    7.9,
+    0.9
+   ],
+   "color": "#f4f5f7",
+   "report": false
+  },
+  {
+   "name": "washer door",
+   "min": [
+    19.35,
+    7.35,
+    0.9
+   ],
+   "max": [
+    19.75,
+    7.75,
+    0.92
+   ],
+   "color": "#9fb8d0",
+   "report": false
+  },
+  {
+   "name": "dryer",
+   "min": [
+    20.0,
+    7.2,
+    0
+   ],
+   "max": [
+    20.7,
+    7.9,
+    0.9
+   ],
+   "color": "#f4f5f7",
+   "report": false
+  },
+  {
+   "name": "dryer door",
+   "min": [
+    20.15,
+    7.35,
+    0.9
+   ],
+   "max": [
+    20.55,
+    7.75,
+    0.92
+   ],
+   "color": "#9fb8d0",
+   "report": false
+  },
+  {
+   "name": "folding counter",
+   "min": [
+    20.8,
+    7.2,
+    0
+   ],
+   "max": [
+    22.5,
+    7.85,
+    0.9
+   ],
+   "color": "#d9c9a8",
+   "report": false
+  },
+  {
+   "name": "utility sink",
+   "min": [
+    22.6,
+    7.2,
+    0
+   ],
+   "max": [
+    23.3,
+    7.85,
+    0.9
+   ],
+   "color": "#cfd5db",
+   "report": false
+  },
+  {
+   "name": "sink basin",
+   "min": [
+    22.7,
+    7.3,
+    0.9
+   ],
+   "max": [
+    23.2,
+    7.75,
+    0.91
+   ],
+   "color": "#8f9aa5",
+   "report": false
+  },
+  {
+   "name": "laundry baskets",
+   "min": [
+    19.3,
+    9.6,
+    0
+   ],
+   "max": [
+    20.0,
+    10.2,
+    0.55
+   ],
+   "color": "#c99a5e",
+   "report": false
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.5,
+    13.925,
+    0
+   ],
+   "max": [
+    28,
+    14.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    23.5,
+    11.925,
+    0
+   ],
+   "max": [
+    24.0,
+    12.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "wall",
+   "min": [
+    24.8,
+    11.925,
+    0
+   ],
+   "max": [
+    28,
+    12.075,
+    3.0
+   ],
+   "color": "#e8e6ea",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest bed",
+   "min": [
+    25.8,
+    8.9,
+    0
+   ],
+   "max": [
+    27.85,
+    10.6,
+    0.55
+   ],
+   "color": "#efe6d8",
+   "report": false
+  },
+  {
+   "name": "guest blanket",
+   "min": [
+    25.8,
+    8.9,
+    0.55
+   ],
+   "max": [
+    27.0,
+    10.6,
+    0.6
+   ],
+   "color": "#6d8fb0",
+   "report": false
+  },
+  {
+   "name": "pillows",
+   "min": [
+    27.35,
+    9.05,
+    0.55
+   ],
+   "max": [
+    27.8,
+    10.45,
+    0.68
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "nightstand",
+   "min": [
+    27.3,
+    8.35,
+    0
+   ],
+   "max": [
+    27.85,
+    8.8,
+    0.55
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "nightstand",
+   "min": [
+    27.3,
+    10.7,
+    0
+   ],
+   "max": [
+    27.85,
+    11.15,
+    0.55
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "dresser",
+   "min": [
+    24.2,
+    7.2,
+    0
+   ],
+   "max": [
+    25.8,
+    7.75,
+    1.8
+   ],
+   "color": "#8a6a4a",
+   "report": false
+  },
+  {
+   "name": "guest rug",
+   "min": [
+    24.6,
+    8.4,
+    0
+   ],
+   "max": [
+    25.7,
+    11.2,
+    0.01
+   ],
+   "color": "#d9c9a8",
+   "report": false
+  },
+  {
+   "name": "shower",
+   "min": [
+    26.6,
+    12.1,
+    0
+   ],
+   "max": [
+    27.85,
+    13.85,
+    0.1
+   ],
+   "color": "#bcd6e6",
+   "report": false
+  },
+  {
+   "name": "shower glass",
+   "min": [
+    26.55,
+    12.1,
+    0
+   ],
+   "max": [
+    26.6,
+    13.85,
+    2.0
+   ],
+   "color": "#bfe3f2",
+   "report": false,
+   "wall": true
+  },
+  {
+   "name": "guest toilet",
+   "min": [
+    25.6,
+    13.3,
+    0
+   ],
+   "max": [
+    26.05,
+    13.85,
+    0.45
+   ],
+   "color": "#ffffff",
+   "report": false
+  },
+  {
+   "name": "guest vanity",
+   "min": [
+    24.9,
+    13.3,
+    0
+   ],
+   "max": [
+    25.5,
+    13.85,
+    0.85
+   ],
+   "color": "#cfd5db",
+   "report": false
+  }
+ ],
+ "labels": [
+  [
+   "DECK",
+   6.0,
+   -1.6
+  ],
+  [
+   "KITCHEN + LIVING",
+   6.0,
+   3.5
+  ],
+  [
+   "FOYER",
+   4.5,
+   10.0
+  ],
+  [
+   "HALL",
+   14.0,
+   12.0
+  ],
+  [
+   "LAUNDRY",
+   21.25,
+   8.75
+  ],
+  [
+   "STUDIO A",
+   11.25,
+   9.0
+  ],
+  [
+   "BOOTH A",
+   15.25,
+   9.0
+  ],
+  [
+   "BOOTH B",
+   13.5,
+   17.5
+  ],
+  [
+   "STUDIO B",
+   12.0,
+   16.0
+  ],
+  [
+   "CONFESSIONAL",
+   16.0,
+   14.5
+  ],
+  [
+   "BATH",
+   16.0,
+   17.5
+  ],
+  [
+   "STUDIO C",
+   23.5,
+   17.5
+  ],
+  [
+   "CONTROL ROOM",
+   21.25,
+   12.5
+  ],
+  [
+   "DOUBLE GARAGE",
+   5.0,
+   16.25
+  ],
+  [
+   "GUEST ROOM",
+   25.75,
+   9.5
+  ],
+  [
+   "GUEST BATH",
+   25.75,
+   13.0
+  ]
+ ],
+ "cameras": [
+  {
+   "name": "floor1_overhead",
+   "type": "ortho_top",
+   "bounds": [
+    -4,
+    -4.5,
+    32,
+    23
+   ],
+   "cut_height": 1.15,
+   "size": [
+    2000,
+    1528
+   ]
+  }
+ ]
+}
