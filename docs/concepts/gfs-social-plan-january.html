@@ -1,0 +1,194 @@
+<title>GeekFon social plan</title>
+<meta name="claude:search" content="A one-page social media plan for a music community launching in January. It sets social's new job as recruiting AI music producers, lays out a January month calendar with color-coded post types, lists fact-checked claims for a comparison campaign, and defines a weekly scorecard tied to signups and memberships. Reads like a marketing plan or content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan Sean decides on
+   IDEA a studio wall calendar: the month is the plan
+   PICTURE January 2027 month grid, every post as a colored chip by job
+   COLOUR white ground, black ink, concrete planes, safety yellow marks the decision
+   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
+   LAYOUT title and ask across the top, calendar full width beneath; phone stacks days as a list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecebe6);--soft:light-dark(#5b5b57,#a9a8a2);--plane:light-dark(#ececE8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--a:light-dark(#1f4fd8,#7fa2ff);--b:light-dark(#0a8a5a,#4fd19c);--c:light-dark(#b8329a,#f08ad8);--d:light-dark(#c25a00,#ffad5c);--e:light-dark(#555,#bbb)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.meta{color:var(--soft);font-size:14px;margin-bottom:20px}
+.ask{background:var(--yel);color:#111;padding:16px 20px;font-size:17px;max-width:none;margin-bottom:24px}
+.ask b{display:block;font-size:19px;margin-bottom:4px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--plane);padding:12px 14px}
+.stat .n{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1;white-space:nowrap}
+.stat .l{font-size:13px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0 14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dow{font-size:13px;color:var(--soft);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day{min-height:118px;padding:6px 6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day.off{background:var(--plane)}
+.day .d{font-weight:700;font-size:14px}
+.chip{display:block;font-size:13px;line-height:1.3;padding:3px 6px;margin-top:4px;border-left:4px solid var(--k);background:color-mix(in srgb,var(--k) 12%,transparent)}
+.chip i{font-style:normal;color:var(--soft);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.panel{background:var(--plane);padding:16px 18px}
+.panel p:last-child{margin:0}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--b) 18%,transparent)}
+.chk{background:color-mix(in srgb,var(--d) 22%,transparent)}
+a{color:var(--a)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cal{grid-template-columns:minmax(0,1fr)}.dow,.day.off{display:none}.day{min-height:0}.day.empty{display:none}.day .d::after{content:attr(data-w);font-weight:400;color:var(--soft);margin-left:6px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);flex:none;max-width:40%}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Social stops selling songs and starts recruiting AI producers</h1>
+      <p class="meta">GeekFon Society, Session 5 of 5 (Social). Prepared December 14, 2026 by V with Marisol Vance and Jonah Pike. All times Eastern. Nothing here posts without Sean's yes.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">1,830</div><div class="l">views, Nov 18 to Dec 1, three platforms</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">comments in those two weeks</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Society applications today</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">New Talent submission, ever</div></div>
+    </div>
+  </div>
+  <p class="ask" style="margin-top:24px"><b>Decision for Sean: approve social's new job and this January calendar.</b>Recommendation: yes. Default if no answer: the 27 snippets already scheduled through January 6 run as approved, January posts are drafted as proposed in the queue, and nothing new posts.</p>
+
+  <h2>January 2027 at a glance</h2>
+  <div class="legend">
+    <span style="--k:var(--yel)">Launch moment</span><span style="--k:var(--a)">Maker call (recruits producers)</span><span style="--k:var(--c)">Top 100 chart</span><span style="--k:var(--b)">New Finds spotlight</span><span style="--k:var(--d)">We built our own</span><span style="--k:var(--e)">GeekFon Society show</span>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="small" style="margin-top:8px">Daily 6:30 pm showroom snippets run every day and are not drawn. Through January 6 they are already scheduled; after that they continue as the showroom with a producer question pinned.</p>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap grid2">
+  <div>
+    <h2>Social's new job: talk to makers, let listeners follow</h2>
+    <p>Two weeks of "listen to my music" earned views and no conversation. Listeners will mainly arrive through the Society, playlists, the show and outreach. Social now does one thing: show AI producers that the Society is where their songs get heard, and send them to <a href="https://geekfon.ai/apply">geekfon.ai/apply</a>.</p>
+    <ul>
+      <li><b>Showroom.</b> Our artists' daily snippets stay. They prove what a Society artist page, chart spot and show feature look like.</li>
+      <li><b>Maker call.</b> One noon post a day speaks to producers: "Made it on Suno or Udio? Here is where it lives."</li>
+      <li><b>Proof.</b> Top 100 updates and New Finds picks show outside artists winning here, which is the real recruiting pitch.</li>
+      <li><b>Every post</b> carries a tagged link to /apply and a pinned question for makers: "What did you make this week? Drop the link."</li>
+    </ul>
+  </div>
+  <div>
+    <h2>The panel</h2>
+    <div class="panel" style="background:var(--bg);margin-bottom:12px"><h3>Marisol Vance, social and community</h3><p>"Keep the 6:30 pm snippet as the showroom and add a noon maker post. Artists reply in character, and every pinned comment asks producers to drop a link. A reply from a producer is worth more than a thousand views."</p></div>
+    <div class="panel" style="background:var(--bg)"><h3>Jonah Pike, YouTube and video</h3><p>"Producers learn on YouTube. The January 1 premiere and a weekly long-form 'how this song was made' are the recruiting tools. Shorts point to the long-form, the long-form points to /apply."</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>"We built our own": every claim checked before it is used</h2>
+  <p>Rule from Reid's earlier verdict, kept here: state the fact, show the source on screen, never say a platform hates AI. Our side of the story is what we offer: your own page, your downloads, keep 95% of sales, a real chart. Claims marked "re-check" are confirmed by trade press only and get a primary-source check the day the post is drafted.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Post</th><th>Claim</th><th>Source</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Post">#1, Jan 2</td><td data-l="Claim">Udio turned off song downloads on October 29 to 30, 2025, after settling with Universal, moving to a "walled garden."</td><td data-l="Source"><a href="https://www.bloomberg.com/news/articles/2025-10-30/ai-firm-udio-angers-users-with-universal-deal-restricting-songs">Bloomberg</a>, <a href="https://www.digitalmusicnews.com/2025/10/31/udio-downloads-disabled-umg-deal/">Digital Music News</a></td><td data-l="Status"><span class="tag chk">Re-check: still off today?</span></td></tr>
+      <tr><td data-l="Post">#2, Jan 9</td><td data-l="Claim">Deezer tags fully AI-generated tracks and leaves them out of algorithmic recommendations and editorial playlists; AI passed half of new uploads in June 2026.</td><td data-l="Source"><a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/">Deezer newsroom</a></td><td data-l="Status"><span class="tag ok">Verified, primary</span></td></tr>
+      <tr><td data-l="Post">#3, Jan 16</td><td data-l="Claim">Spotify says it removed over 75 million spammy tracks in 12 months and backs a DDEX standard for AI disclosure.</td><td data-l="Source"><a href="https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/">Spotify newsroom</a></td><td data-l="Status"><span class="tag ok">Verified, self-reported figure</span></td></tr>
+      <tr><td data-l="Post">#4, Jan 23</td><td data-l="Claim">Suno downloads need a paid plan, with monthly caps (reported 20 on Pro, 60 on Premier since September 2026).</td><td data-l="Source"><a href="https://about.suno.com/blog/wmg-partnership">Suno blog</a> (paid plan), <a href="https://routenote.com/blog/suno-announces-20-monthly-downloads-and-new-music-industry-models/">RouteNote</a> (caps)</td><td data-l="Status"><span class="tag chk">Re-check caps on suno.com</span></td></tr>
+      <tr><td data-l="Post">#5, Jan 30</td><td data-l="Claim">Our month one: artists joined, songs charted, New Finds picked. Real counts only.</td><td data-l="Source">Our own tables</td><td data-l="Status"><span class="tag chk">Fills from the scorecard</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap grid2">
+  <div>
+    <h2>Weekly scorecard: joins, not views</h2>
+    <p>Mondays at 9 am, on the GeekFon line of the Morning Brief. Views move to one diagnostic row.</p>
+    <div class="scroll"><table class="stack" style="background:var(--bg)">
+      <thead><tr><th>Measure</th><th>Source</th><th>Today</th><th>Jan 31 start target</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Measure">Society applications</td><td data-l="Source">gfs_society_applications</td><td data-l="Today">0</td><td data-l="Target">40</td></tr>
+        <tr><td data-l="Measure">Paid memberships ($11)</td><td data-l="Source">paid_at, plan monthly</td><td data-l="Today">0</td><td data-l="Target">10</td></tr>
+        <tr><td data-l="Measure">Founding lifetimes ($111)</td><td data-l="Source">paid_at, plan founding</td><td data-l="Today">0</td><td data-l="Target">5</td></tr>
+        <tr><td data-l="Measure">New Finds submissions</td><td data-l="Source">gfs_new_talent_submissions</td><td data-l="Today">1</td><td data-l="Target">25</td></tr>
+        <tr><td data-l="Measure">Share of joins from social</td><td data-l="Source">tagged links (to build)</td><td data-l="Today">n/a</td><td data-l="Target">tracked</td></tr>
+        <tr><td data-l="Measure">Diagnostic: views, 3-second holds, replies</td><td data-l="Source">ve_social_slots metrics</td><td data-l="Today">tracked</td><td data-l="Target">no target</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px">Targets are a first guess with no history behind them; reset after week 2.</p>
+  </div>
+  <div>
+    <h2>What Logan builds before January 1</h2>
+    <ul>
+      <li><b>Know where joins come from.</b> Applications and New Talent submissions do not record a source today. Add a source field and capture ?src= on /apply and the New Talent form. Due December 22.</li>
+      <li><b>Tagged links per channel:</b> tiktok, instagram, youtube, show, outreach.</li>
+      <li><b>Scorecard query</b> on the Morning Brief, Mondays at 9 am, first run January 4.</li>
+    </ul>
+    <h2 style="margin-top:20px">Gates that stay closed</h2>
+    <ul>
+      <li>Top 100 posts show real votes only. With no members yet, January 4 is "the chart opens," and the first ranked chart waits for real votes.</li>
+      <li>New Finds spotlights need a person's pick against the uplifting standard. One submission so far, so the January 6 call for songs comes first.</li>
+      <li>Every new caption goes to Sean's queue as proposed; nothing posts without his yes.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+  const ev={
+    1:[["var(--yel)","YouTube premiere, Is AI music the new wave?","noon"],["var(--yel)","Founder 9 of 9: the Society is open; Founding $111 opens",""]],
+    2:[["var(--d)","We built our own 1: where your songs live",""]],
+    4:[["var(--c)","The Top 100 opens: get your song in",""],["var(--a)","Maker call",""]],
+    5:[["var(--a)","Maker call",""]],
+    6:[["var(--b)","New Finds: call for songs",""],["var(--a)","Last pre-scheduled snippet","6:30 pm"]],
+    7:[["var(--e)","Show episode 1",""]],
+    8:[["var(--a)","Maker call: how this song was made",""]],
+    9:[["var(--d)","We built our own 2: Deezer",""]],
+    11:[["var(--c)","Top 100, week 1 (if real votes)",""]],
+    12:[["var(--a)","Maker call",""]],
+    13:[["var(--b)","New Finds spotlight 1",""]],
+    14:[["var(--e)","Show episode 2",""]],
+    15:[["var(--a)","Maker call: how this song was made",""]],
+    16:[["var(--d)","We built our own 3: Spotify",""]],
+    18:[["var(--c)","Top 100 update",""]],
+    19:[["var(--a)","Maker call",""]],
+    20:[["var(--b)","New Finds spotlight 2",""]],
+    21:[["var(--e)","Show episode 3",""]],
+    22:[["var(--a)","Maker call: how this song was made",""]],
+    23:[["var(--d)","We built our own 4: Suno",""]],
+    25:[["var(--c)","Top 100 update",""]],
+    26:[["var(--a)","Maker call",""]],
+    27:[["var(--b)","New Finds spotlight 3",""]],
+    28:[["var(--e)","Show episode 4",""]],
+    29:[["var(--yel)","Founding $111: last three days",""]],
+    30:[["var(--d)","We built our own 5: our month one",""]],
+    31:[["var(--yel)","Founding closes 11:59 pm",""]]
+  };
+  const dows=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const first=new Date(2027,0,1).getDay(); // 5 = Friday
+  const lead=(first+6)%7;
+  let h=dows.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<lead;i++) h+='<div class="day off"></div>';
+  for(let d=1;d<=31;d++){
+    const w=dows[(new Date(2027,0,d).getDay()+6)%7];
+    const items=ev[d]||[];
+    h+=`<div class="day${items.length?'':' empty'}"><div class="d" data-w="${w}, January ${d}">${d}</div>`+items.map(([k,t,tm])=>`<span class="chip" style="--k:${k}">${t}${tm?` <i>${tm}</i>`:''}</span>`).join('')+'</div>';
+  }
+  const tail=(7-((lead+31)%7))%7;
+  for(let i=0;i<tail;i++) h+='<div class="day off"></div>';
+  document.getElementById('cal').innerHTML=h;
+}
+</script>
