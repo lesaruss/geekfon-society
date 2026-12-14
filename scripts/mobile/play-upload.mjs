@@ -40,7 +40,8 @@ console.log(`bundle uploaded, versionCode ${up.versionCode}`);
 async function setTrack(status) {
   return call(`${API}/edits/${edit.id}/tracks/internal`, {
     method: "PUT", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ track: "internal", releases: [{ name: `${versionName} (${up.versionCode})`, versionCodes: [String(up.versionCode)], status }] }),
+    body: JSON.stringify({ track: "internal", releases: [{ name: `${versionName} (${up.versionCode})`, versionCodes: [String(up.versionCode)], status,
+      releaseNotes: [{ language: "en-US", text: `GeekFon Society ${versionName} (${up.versionCode}) internal test build.` }] }] }),
   });
 }
 let status = "completed";
