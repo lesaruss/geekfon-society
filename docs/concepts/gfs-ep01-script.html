@@ -1,0 +1,120 @@
+<title>GeekFon Episode 1 script</title>
+<meta name="claude:search" content="A shooting script for a 45-second animated episode: a timeline strip across the top showing each shot's length, then a shot-by-shot table with picture, sound, dialogue and captions, plus notes on the vertical frame, assets and what to record. Reads like a screenplay crossed with a shot list or animatic plan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shooting script the team builds from and Sean approves
+   IDEA an editor's timeline: 45 seconds as a strip of shots, then the script underneath
+   PICTURE the timeline strip, every shot drawn to its true length, dialogue marked on it
+   COLOUR white ground, black ink, concrete planes, safety yellow for dialogue, deep red for the cliff
+   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
+   LAYOUT title across the top, timeline full width, script table below; phone stacks rows */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecebe6);--soft:light-dark(#5b5b57,#a9a8a2);--plane:light-dark(#ececE8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--red:light-dark(#b3121f,#ff6b75)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:22px;margin:0 0 12px}
+p{margin:0 0 12px;max-width:72ch}
+.meta{color:var(--soft);font-size:14px}
+.log{font-size:18px;max-width:70ch}
+.tl{display:flex;height:84px;border:1px solid var(--line);margin-top:18px}
+.seg{position:relative;border-right:1px solid var(--line);padding:6px;font-size:13px;line-height:1.2;overflow:hidden;background:var(--plane)}
+.seg:last-child{border-right:0}
+.seg b{display:block;font-size:14px}
+.seg.d{background:color-mix(in srgb,var(--yel) 55%,var(--plane))}
+.seg.c{background:color-mix(in srgb,var(--red) 22%,var(--plane))}
+.seg.k{background:light-dark(#111,#000);color:#fff}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--k);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.line{background:color-mix(in srgb,var(--yel) 45%,transparent);padding:0 4px}
+.cliff{color:var(--red);font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.panel{background:var(--bg);padding:16px 18px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.frame{display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:9/16;max-width:220px;background:#111;color:#fff;font-size:12px;padding:10px;gap:8px;margin-top:8px}
+.frame .pic{align-self:center;aspect-ratio:16/9;background:linear-gradient(160deg,#2b3a55,#0d1320);display:grid;place-items:center;color:#cfd6e6}
+.frame .tp{font-weight:700;letter-spacing:.01em}
+.frame .cap{font-size:13px;text-align:center;background:rgba(255,255,255,.08);padding:6px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.tl{height:auto;flex-wrap:wrap}.seg{flex:1 1 30%!important;min-height:56px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--soft);font-size:12px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Episode 1: The night before</h1>
+  <p class="meta">GeekFon Society, Season 1. 45 seconds. Script v1, December 14, 2026, writers' room (Priya Raman, Gabriel Soto, Darnell Brooks) with shots by Hana Ishida. From the locked outline: <a href="https://claude.ai/artifact/G1wFhkGKoC9kGv2nWfrbjf">first ten episodes</a>.</p>
+  <p class="log">A full house screams to life, then we rewind to the night before: Logan alone at 3 am, testing a cable he has already tested, until a stranger texts one word.</p>
+
+  <div class="tl" id="tl"></div>
+  <div class="ticks"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span></div>
+  <div class="legend"><span style="--k:color-mix(in srgb,#ffe600 55%,transparent)">Dialogue</span><span style="--k:var(--plane)">Picture and sound</span><span style="--k:color-mix(in srgb,#b3121f 30%,transparent)">The cliff</span><span style="--k:#111">Title</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Shot by shot</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Time</th><th>Shot</th><th>Picture</th><th>Sound and dialogue</th><th>Caption on screen</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="meta" style="margin-top:10px">Line timings are the real lengths of Sean's November 28 takes: ep1-01 4.1 s, ep1-02 1.9 s, ep1-04 3.7 s, ep1-05 2.7 s.</p>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap grid3">
+  <div class="panel">
+    <h2>Voices</h2>
+    <ul>
+      <li>All four lines are already recorded: ep1-01 LoLA, ep1-02 Logan, ep1-04 and ep1-05 Logan voice-over.</li>
+      <li><b>Nothing new to record.</b> The text "Ready?" lives on screen.</li>
+      <li>Pilot line ep1-03 (Lex, "Of course you will.") is cut; it answered nothing.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Pictures and motion (Hana)</h2>
+    <ul>
+      <li>Only one lip-synced shot: LoLA's single on the stairs (1). Everything else is a voice-over or silent, which is where our animation is reliable.</li>
+      <li>House exterior, foyer and Studio A come from the painted house sets; the full-house stills in shot 2 are new frames in the locked GeekFon style.</li>
+      <li>Motion is slow pushes and small loops (hands, cable, phone glow). No group animation.</li>
+      <li>Every frame checked against the character sheets; every cut swept for pops before Sean sees it.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>The vertical frame</h2>
+    <div class="frame"><div class="tp">GEEKFON SOCIETY<br><span style="font-weight:400">Episode 1, The night before</span></div><div class="pic">16:9 picture</div><div class="cap">Every house is quiet the night before.</div></div>
+    <p class="meta" style="margin-top:8px">Picture stays 16:9 in the middle of a 1080 by 1920 frame; name on top, big captions below. YouTube gets the 16:9 alone.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid3">
+  <div><h2>Post copy</h2><p><b>Caption:</b> Every house is quiet the night before. Episode 1.</p><p><b>Pinned comment:</b> Who's texting Logan?</p><p class="meta">Link to geekfon.ai in the profile, not the caption. Nothing posts without Sean's yes.</p></div>
+  <div><h2>Music</h2><p>A low instrumental bed under shots 4 to 6, cut from Logan's own Back in the Day, if its release is confirmed live before we lock the edit. If not, original room tone and the test tone carry it.</p></div>
+  <div><h2>What it sets up</h2><ul><li>The unknown number (pays off in Episodes 4 and 10).</li><li>The glitter sign by the door (Episodes 5 and 7).</li><li>The checklist of names (the faces in Episode 2).</li><li>Logan working alone, the season question.</li></ul></div>
+</div></section>
+
+<script>
+{
+  const S=[
+    {n:1,a:0,b:4,k:'d',shot:"LoLA, single, low angle from the foot of the stairs",pic:"Flash-forward. LoLA leans over the banister shouting up, delighted; doors already opening above her.",snd:"LoLA (ep1-01): <span class=line>\"Okay, EVERYBODY downstairs!\"</span> House noise rising.",cap:"Okay, EVERYBODY downstairs!"},
+    {n:2,a:4,b:7.2,k:'d',shot:"Four stills, 0.3 s each, then Logan single",pic:"Hard cuts: a door flung open, Likkle Bro with a plate, Roxanne's pink and black luggage on the stairs, Riku's headphones going on. Then Logan in the hallway, holding a clipboard, mid-chaos.",snd:"Each still on a beat hit. Logan (ep1-02), flat, under his breath: <span class=line>\"Noted.\"</span>",cap:"Noted."},
+    {n:3,a:7.2,b:8.2,k:'',shot:"Freeze, then rewind",pic:"Picture freezes on Logan, desaturates and whips backward.",snd:"Tape-rewind whoosh. All house noise sucked out.",cap:"The night before."},
+    {n:4,a:8.2,b:13,k:'d',shot:"Exterior, wide, slow push in",pic:"The house at night. Empty driveway. One window lit, low, at the back: Studio A.",snd:"Crickets, a far-off car. Logan VO (ep1-04), close to the mic: <span class=line>\"Every house is quiet the night before.\"</span>",cap:"Every house is quiet the night before."},
+    {n:5,a:13,b:17.5,k:'d',shot:"Foyer, wide, still",pic:"Unopened boxes, furniture still in plastic. The glitter sign leans against the wall by the door, face out.",snd:"Logan VO (ep1-05), a small smile in it: <span class=line>\"This one won't be for long.\"</span>",cap:"This one won't be for long."},
+    {n:6,a:17.5,b:29,k:'',shot:"Studio A: wide, then three inserts",pic:"Logan alone at the console. Insert: his hands plug a cable in, test tone, unplug, plug it in again. Insert: the monitor clock, 3:07 AM. Insert: a paper checklist of first names taped to the desk, every box ticked.",snd:"Room tone. A clean 1 kHz test tone each time the cable seats. No dialogue.",cap:""},
+    {n:7,a:29,b:33,k:'c',shot:"Insert, the phone on the console",pic:"The phone lights up in the dark. Unknown number. One word.",snd:"A single vibration against the desk. The test tone keeps going.",cap:"Unknown: Ready?"},
+    {n:8,a:33,b:40,k:'c',shot:"Logan, close-up, slow push",pic:"He reads it. Doesn't move. Then turns the phone face down.",snd:"At the flip, the test tone cuts out. Silence.",cap:""},
+    {n:9,a:40,b:45,k:'k',shot:"Title",pic:"Black. GeekFon Society. Episode 1: The night before. Then: Episode 2 tomorrow.",snd:"One low note from the house, then nothing.",cap:"Who's texting Logan?"}
+  ];
+  const T=45,f=x=>{const s=Math.floor(x),d=Math.round((x-s)*10);return '0:'+String(s).padStart(2,'0')+(d?'.'+d:'')};
+  document.getElementById('tl').innerHTML=S.map(s=>`<div class="seg ${s.k}" style="flex:${(s.b-s.a)/T*100} 0 0"><b>${s.n}</b>${(s.b-s.a)>=4?s.shot.split(',')[0]:''}</div>`).join('');
+  document.getElementById('rows').innerHTML=S.map(s=>`<tr><td class="t" data-l="Time">${f(s.a)} to ${f(s.b)}</td><td data-l="Shot"><b>${s.n}.</b> ${s.shot}</td><td data-l="Picture"${s.k==='c'?' class="cliff"':''}>${s.pic}</td><td data-l="Sound and dialogue">${s.snd}</td><td data-l="Caption">${s.cap||'<span class="meta">none</span>'}</td></tr>`).join('');
+}
+</script>
