@@ -36,14 +36,24 @@ export default function AppBridge() {
       const m = (navigator as any).mediaSession?.metadata;
       return { title: m?.title || "GeekFon Radio", artist: m?.artist || "GeekFon Society" };
     };
+    // Silent primers (useLiveRadio plays a 0.1 s data: WAV on the first tap) are not music:
+    // they never start the service and never count as playing.
+    const isMusic = (m: HTMLMediaElement) => !(m.currentSrc || m.src || "").startsWith("data:");
     const check = () => {
       if (stopTimer) clearTimeout(stopTimer);
       // Give a track change a moment before letting the service go.
       stopTimer = setTimeout(() => {
-        if (![...tracked].some((m) => !m.paused)) NowPlaying.stop().catch(() => {});
+        if (![...tracked].some((m) => !m.paused && isMusic(m))) NowPlaying.stop().catch(() => {});
       }, 1500);
     };
-    const onPlaying = () => { if (stopTimer) clearTimeout(stopTimer); NowPlaying.start(meta()).catch(() => {}); };
+    // Two-element radio (claude/radio-lockscreen-2): at a song change one element plays and the
+    // other pauses; check() only stops when no music element has played for 1.5 s.
+    const onPlaying = (e: Event) => {
+      const m = e.target as HTMLMediaElement;
+      if (!isMusic(m)) return;
+      if (stopTimer) clearTimeout(stopTimer);
+      NowPlaying.start(meta()).catch(() => {});
+    };
     const watch = (el: HTMLMediaElement) => {
       if (tracked.has(el)) return;
       tracked.add(el);
