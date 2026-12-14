@@ -107,7 +107,7 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
   const onPulse = pathname === "/pulse";
   const onAbout = pathname === "/about";
   const onNewFinds = pathname === "/new-finds";
-  const onArtists = pathname === "/roster" || (!onHome && !onYou && !onPulse && !onAbout && pathname !== "/apply" && !onNewFinds && pathname.split("/").filter(Boolean).length === 1);
+  const onArtists = pathname === "/roster" || (!onHome && !onYou && !onPulse && !onAbout && pathname !== "/apply" && pathname !== "/underground" && !onNewFinds && pathname.split("/").filter(Boolean).length === 1);
   const { me, signOut } = useMe();
   const [view, setView] = useState<View>("home");
   const [hello, setHello] = useState("Good evening");
