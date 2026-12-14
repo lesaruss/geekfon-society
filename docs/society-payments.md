@@ -16,6 +16,17 @@ Workstream 2 of the Jan 1 2027 launch (2026-12-12). Locked pricing: canon-geekfo
    - `founding` forever; no subscription event lowers it. A monthly member who goes Founding has monthly billing stopped at the end of the paid month.
    - The application moves to `paid` with plan, amount, customer and subscription.
 6. Members manage or cancel from geekfon.ai/you (Manage membership opens the Stripe billing portal).
+7. Emails (edge function `gfs-society-email`, kinds `pay-link`, `welcome-monthly`, `welcome-founding`, `cancelled`): a confirmation when someone pays (renewal terms, next charge date, how to cancel; Founding says it never renews) and a confirmation on every cancel (no further charges, access end date). Each is sent once per application (`welcome_email_id`, `cancel_email_id`).
+
+## Auto-renew disclosure (Fla. Stat. 501.165, ROSCA)
+
+Readings verified 2026-11-25 in canon-legal-primer (payments). For a month-to-month plan: disclose the automatic renewal clearly and conspicuously before taking card details, get express consent, and make cancelling simple. The 30 to 60 day advance notice applies only to terms of 12 months or longer, so not to this plan. Where the terms appear:
+
+- Start page, under each button (components/radio2/JoinView.tsx).
+- Stripe Checkout, beside the pay button where the card is entered (`custom_text.submit` in app/api/checkout/route.ts).
+- Confirmation email on payment, and a confirmation email on cancel.
+
+Wording is pending Sean's sign-off, including the refund line (no refunds for part of a month).
 
 Access (`lib/server/entitlements.ts`): Founding reads like Lifetime (every artist, downloads). Society streams every artist; downloads stay with albums they bought.
 

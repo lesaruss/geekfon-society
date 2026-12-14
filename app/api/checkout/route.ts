@@ -83,6 +83,11 @@ export async function POST(req: NextRequest) {
         cancel_url: `${origin}/start/${encodeURIComponent(payToken)}?checkout=cancelled`,
         metadata: meta,
         client_reference_id: app.id,
+        // Renewal terms beside Stripe's pay button, where the card is entered
+        // (ROSCA: disclose before taking billing details; Fla. Stat. 501.165).
+        custom_text: { submit: { message: plan === "society-monthly"
+          ? "You'll be charged $11 today and $11 every month after that until you cancel. Cancel any time at geekfon.ai/you (Manage membership); you keep access to the end of the month you paid for. No refunds for part of a month."
+          : "One payment of $111. Your Founding Membership never renews and you will not be charged for it again." } },
         ...(plan === "society-monthly"
           ? { subscription_data: { metadata: meta } }
           : { customer_creation: "always" as const, payment_intent_data: { metadata: meta } }),

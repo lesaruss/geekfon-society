@@ -11,6 +11,7 @@ import type Stripe from "stripe";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSocietyPlan, SOCIETY_PLANS } from "@/lib/societyPlans";
 import { findOrCreateUserIdByEmail } from "./stripeUsers";
+import { sendSocietyEmail, easternDate } from "./societyPay";
 
 const PERMANENT = new Set(["founding", "lifetime"]);
 const KEEPS_ACCESS = new Set(["active", "trialing", "past_due"]);
@@ -24,7 +25,7 @@ export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, 
   if (!isSocietyPlan(plan) || !appId) return { ok: true, note: "not a society checkout" };
   if (session.payment_status !== "paid") return { ok: true, note: `payment_status ${session.payment_status}, waiting` };
 
-  const { data: app, error: appErr } = await sb.from("gfs_society_applications").select("id, email, status").eq("id", appId).maybeSingle();
+  const { data: app, error: appErr } = await sb.from("gfs_society_applications").select("id, email, name, status, welcome_email_id").eq("id", appId).maybeSingle();
   if (appErr || !app) return { ok: false, error: `application ${appId} not found` };
   const email = app.email || session.customer_details?.email;
   if (!email) return { ok: false, error: "no email for society checkout" };
@@ -71,11 +72,28 @@ export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, 
     stripe_subscription_id: subId, amount_cents: session.amount_total ?? spec.cents,
   }).eq("id", app.id);
   if (paidErr) return { ok: false, error: `application paid write failed: ${paidErr.message}` };
+
+  // Confirmation email with the renewal terms (Fla. Stat. 501.165, ROSCA). Sent
+  // once; a failure is logged and never fails the webhook (the membership is
+  // already recorded, and a Stripe retry would re-run the writes above anyway).
+  if (!app.welcome_email_id) {
+    let emailId: string | null = null;
+    if (plan === "society-monthly" && subId) {
+      try {
+        const sub = await stripe.subscriptions.retrieve(subId);
+        emailId = await sendSocietyEmail("welcome-monthly", email, app.name, { nextChargeDate: easternDate(sub.current_period_end) });
+      } catch (e) { console.error("[society] welcome email: subscription lookup failed", subId, e); }
+    } else if (plan === "society-founding") {
+      emailId = await sendSocietyEmail("welcome-founding", email, app.name);
+    }
+    if (emailId) await sb.from("gfs_society_applications").update({ welcome_email_id: emailId }).eq("id", app.id);
+    else console.error("[society] welcome email did not send", app.id);
+  }
   return { ok: true };
 }
 
 // customer.subscription.updated / .deleted: keep the tier in step with Stripe.
-export async function handleSocietySubscription(sb: SupabaseClient, sub: Stripe.Subscription, deleted: boolean): Promise<Result> {
+export async function handleSocietySubscription(sb: SupabaseClient, sub: Stripe.Subscription, deleted: boolean, previous?: Partial<Stripe.Subscription>): Promise<Result> {
   const { data: member, error } = await sb.from("gfs_members").select("user_id, tier").eq("stripe_subscription_id", sub.id).maybeSingle();
   if (error) return { ok: false, error: error.message };
   if (!member) return { ok: true, note: "no society member on this subscription" };
@@ -87,6 +105,19 @@ export async function handleSocietySubscription(sb: SupabaseClient, sub: Stripe.
   }
   const { error: upErr } = await sb.from("gfs_members").update(update).eq("user_id", member.user_id);
   if (upErr) return { ok: false, error: upErr.message };
+
+  // Cancellation confirmation (canon-legal-primer: an email on every cancel). Sent
+  // when the member schedules the cancel (portal: ends at period end) or, if the
+  // subscription ends without that step, when it ends. Once per application.
+  const scheduled = !deleted && sub.cancel_at_period_end && previous?.cancel_at_period_end === false;
+  if (scheduled || deleted) {
+    const { data: app } = await sb.from("gfs_society_applications").select("id, email, name, cancel_email_id").eq("stripe_subscription_id", sub.id).maybeSingle();
+    if (app && !app.cancel_email_id) {
+      const emailId = await sendSocietyEmail("cancelled", app.email, app.name, scheduled ? { accessUntil: easternDate(sub.current_period_end) } : {});
+      if (emailId) await sb.from("gfs_society_applications").update({ cancel_email_id: emailId }).eq("id", app.id);
+      else console.error("[society] cancel email did not send", app.id);
+    }
+  }
   return { ok: true };
 }
 

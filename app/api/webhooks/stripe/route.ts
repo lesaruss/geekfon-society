@@ -262,7 +262,7 @@ export async function POST(req: NextRequest) {
   // GeekFon Society monthly: keep gfs_members.tier in step with the subscription
   // (cancellation, card failure, recovery). Founding is never lowered.
   if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
-    const r = await handleSocietySubscription(supabase, event.data.object as Stripe.Subscription, event.type === "customer.subscription.deleted");
+    const r = await handleSocietySubscription(supabase, event.data.object as Stripe.Subscription, event.type === "customer.subscription.deleted", (event.data as { previous_attributes?: Partial<Stripe.Subscription> }).previous_attributes);
     if (!r.ok) {
       console.error("[webhook] society subscription update failed", event.id, r.error);
       return NextResponse.json({ error: "Society subscription write failed" }, { status: 500 });

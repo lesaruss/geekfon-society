@@ -92,7 +92,8 @@ export default function JoinView({ token, state, test }: { token: string; state:
               <h2>Society Member</h2>
               <div className="amt">$11<span>a month</span></div>
               <p>Stream the whole GeekFon catalog, every artist and every album, plus your seat in the Society.</p>
-              <p className="fine">Renews every month until you cancel. Cancel any time; purchases you make stay yours.</p>
+              {/* Renewal terms beside the button (Fla. Stat. 501.165, ROSCA; canon-legal-primer payments). */}
+              <p className="fine">$11 today, then $11 every month on the same date until you cancel. To cancel, go to geekfon.ai/you and choose Manage membership; you won&apos;t be charged again and you keep access to the end of the month you paid for. No refunds for part of a month. Albums you buy stay yours.</p>
               <button type="button" disabled={!!busy} onClick={() => start("society-monthly")}>{busy === "society-monthly" ? "Opening checkout..." : "Join for $11 a month"}</button>
             </div>
             {state.foundingOpen ? (
@@ -100,7 +101,7 @@ export default function JoinView({ token, state, test }: { token: string; state:
                 <h2>Founding Member</h2>
                 <div className="amt">$111<span>once</span></div>
                 <p>Everything a Society Member gets, for good. One payment, no monthly bill, and you&apos;re one of the founders.</p>
-                <p className="fine">Founding membership closes {FOUNDING_CLOSES_LABEL}.</p>
+                <p className="fine">One payment of $111. It never renews and you won&apos;t be charged for it again. Founding membership closes {FOUNDING_CLOSES_LABEL}.</p>
                 <button type="button" disabled={!!busy} onClick={() => start("society-founding")}>{busy === "society-founding" ? "Opening checkout..." : "Become a Founding Member"}</button>
               </div>
             ) : null}

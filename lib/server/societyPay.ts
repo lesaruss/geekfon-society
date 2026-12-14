@@ -25,17 +25,32 @@ export async function issuePayLink(sb: SupabaseClient, app: App, origin: string)
     const { error } = await sb.from("gfs_society_applications").update({ pay_token: token }).eq("id", app.id);
     if (error) return { payUrl, emailed: false, error: "Could not save the pay link" };
   }
+  const emailId = await sendSocietyEmail("pay-link", app.email, app.name, { payUrl, foundingOpen: foundingOpen() });
+  if (!emailId) return { payUrl, emailed: false, error: "The email did not send. Copy the link and send it yourself." };
+  await sb.from("gfs_society_applications").update({ pay_link_sent_at: new Date().toISOString(), pay_link_email_id: emailId }).eq("id", app.id);
+  return { payUrl, emailed: true };
+}
+
+// Sends one membership email through the gfs-society-email edge function and
+// returns the Resend id, or null if it did not send. Kinds and wording live in
+// supabase/functions/gfs-society-email/index.ts.
+export async function sendSocietyEmail(
+  kind: "pay-link" | "welcome-monthly" | "welcome-founding" | "cancelled",
+  to: string, name: string, vars: Record<string, unknown> = {},
+): Promise<string | null> {
   try {
     const r = await fetch(`${SB_URL}/functions/v1/gfs-society-email`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${SB_SVC}` },
-      body: JSON.stringify({ to: app.email, name: app.name, payUrl, foundingOpen: foundingOpen(), test: stripeTestMode() }),
+      body: JSON.stringify({ kind, to, name, test: stripeTestMode(), ...vars }),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.email_id) return { payUrl, emailed: false, error: "The email did not send. Copy the link and send it yourself." };
-    await sb.from("gfs_society_applications").update({ pay_link_sent_at: new Date().toISOString(), pay_link_email_id: d.email_id }).eq("id", app.id);
-    return { payUrl, emailed: true };
+    return r.ok && d.email_id ? String(d.email_id) : null;
   } catch {
-    return { payUrl, emailed: false, error: "The email did not send. Copy the link and send it yourself." };
+    return null;
   }
 }
+
+// "January 14, 2027" in Eastern time, for renewal and access-end dates in emails.
+export const easternDate = (unixSeconds: number) =>
+  new Date(unixSeconds * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
