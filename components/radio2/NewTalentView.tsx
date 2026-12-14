@@ -260,7 +260,7 @@ function NewFindsTerms() {
       <ol>
         <li><b>Free.</b> There is no fee to send music, now or later. We never charge to be considered or to be played.</li>
         <li><b>You keep your rights.</b> Your songs stay yours. You give GeekFon Society a free, non-exclusive permission to play the songs you send on GeekFon Radio and the GeekFon Society show, and to show your artist name, picture, lyrics and a link to you with them. You can still release your music anywhere else.</li>
-        <li><b>It has to be yours.</b> You made the songs or have permission from everyone who did, including the rights to any samples, lyrics and voices. No cloned voices of real people without their permission.</li>
+        <li><b>It has to be yours.</b> You made the songs or have permission from everyone who did, including the rights to any samples, lyrics and voices. If you made it with an AI tool, your plan with that tool lets you use the song this way (some free plans do not). No cloned voices of real people without their permission. You are 18 or older, or a parent or guardian is sending for you.</li>
         <li><b>Tell us how it was made.</b> AI, AI-assisted or no AI. We label it honestly on the radio.</li>
         <li><b>A person decides.</b> Someone on the GeekFon team listens to every song. We pick songs that lift you up by the end; they do not have to be happy. No hate music. Sending does not promise airplay, a feature or payment.</li>
         <li><b>Take it down any time.</b> Ask with the form below and the song comes off the air within 2 business days. If someone else claims a song you sent, we take it down while we sort it out.</li>
