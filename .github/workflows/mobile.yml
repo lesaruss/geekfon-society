@@ -213,7 +213,7 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Build app bundle
         working-directory: android
-        run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease > "$RUNNER_TEMP/step.log" 2>&1 || { tail -n 60 "$RUNNER_TEMP/step.log"; exit 1; }
+        run: chmod +x gradlew && ./gradlew --no-daemon --stacktrace bundleRelease > "$RUNNER_TEMP/step.log" 2>&1 || { tail -n 60 "$RUNNER_TEMP/step.log"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: geekfon-android-${{ env.GF_VERSION_CODE }}
@@ -230,7 +230,7 @@ jobs:
           echo "::add-mask::$OIDC"
           S=completed; [ "${{ job.status }}" = "success" ] && [ "${{ steps.play.outcome }}" = "success" ] || S=blocked
           MSG="GeekFon Android CI: build ${{ job.status }}, Play upload ${{ steps.play.outcome }}. versionCode $GF_VERSION_CODE, branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. When the build passed, the signed AAB is saved as a run artifact."
-          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $( { grep -E '^e: |error:|\.java:[0-9]+' "$RUNNER_TEMP/step.log" | head -n 8; grep -A6 'What went wrong' "$RUNNER_TEMP/step.log" | head -n 8; grep -iE 'denied|not found|permission' "$RUNNER_TEMP/step.log" | tail -n 3; } | cut -c1-240 | tr '\n' ' ' || true)"; fi
+          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $( { grep -E '^e: |error:|\.java:[0-9]+' "$RUNNER_TEMP/step.log" | head -n 8; grep -A6 'What went wrong' "$RUNNER_TEMP/step.log" | head -n 8; grep -E 'Caused by|build\.gradle' "$RUNNER_TEMP/step.log" | head -n 6; grep -iE 'denied|not found|permission' "$RUNNER_TEMP/step.log" | tail -n 3; } | cut -c1-240 | tr '\n' ' ' || true)"; fi
           curl -sS -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" \
             -d "$(jq -n --arg s "$MSG" --arg st "$S" '{action:"log",platform:"android",status:$st,summary:$s}')" || true
           rm -rf "$RUNNER_TEMP/keys"
