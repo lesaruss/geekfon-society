@@ -117,6 +117,12 @@ jobs:
           open(p, "w").write(s2)
           print("App Release config set to manual signing")
           PY
+      - name: Use Xcode 26 (App Store uploads need the iOS 26 SDK)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          test -n "$X" || { echo "No Xcode 26 on this runner image"; ls -d /Applications/Xcode*.app; exit 1; }
+          sudo xcode-select -s "$X"
+          xcodebuild -version
       - name: Archive
         run: |
           xcodebuild -version
@@ -156,7 +162,7 @@ jobs:
           echo "::add-mask::$OIDC"
           S=completed; [ "${{ job.status }}" = "success" ] || S=blocked
           MSG="GeekFon iOS CI: ${{ job.status }}. Version $VERSION_NAME build $BUILD_NUMBER, branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Success means uploaded to App Store Connect (TestFlight processing next)."
-          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $(grep -iE 'error|failed|denied|missing|no profile|certificate' "$RUNNER_TEMP/step.log" | tail -n 12 | cut -c1-220 | tr '\n' ' ')"; fi
+          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $(grep -iE 'error|failed|denied|missing|no profile|certificate' "$RUNNER_TEMP/step.log" | tail -n 12 | cut -c1-220 | tr '\n' ' ' || true)"; fi
           curl -sS -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" \
             -d "$(jq -n --arg s "$MSG" --arg st "$S" '{action:"log",platform:"ios",status:$st,summary:$s}')" || true
           rm -rf "$RUNNER_TEMP/keys"
@@ -224,7 +230,7 @@ jobs:
           echo "::add-mask::$OIDC"
           S=completed; [ "${{ job.status }}" = "success" ] && [ "${{ steps.play.outcome }}" = "success" ] || S=blocked
           MSG="GeekFon Android CI: build ${{ job.status }}, Play upload ${{ steps.play.outcome }}. versionCode $GF_VERSION_CODE, branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. When the build passed, the signed AAB is saved as a run artifact."
-          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $( { grep -E '^e: |error:|\.java:[0-9]+' "$RUNNER_TEMP/step.log" | head -n 8; grep -A6 'What went wrong' "$RUNNER_TEMP/step.log" | head -n 8; grep -iE 'denied|not found|permission' "$RUNNER_TEMP/step.log" | tail -n 3; } | cut -c1-240 | tr '\n' ' ')"; fi
+          if [ "$S" = blocked ] && [ -f "$RUNNER_TEMP/step.log" ]; then MSG="$MSG Last errors: $( { grep -E '^e: |error:|\.java:[0-9]+' "$RUNNER_TEMP/step.log" | head -n 8; grep -A6 'What went wrong' "$RUNNER_TEMP/step.log" | head -n 8; grep -iE 'denied|not found|permission' "$RUNNER_TEMP/step.log" | tail -n 3; } | cut -c1-240 | tr '\n' ' ' || true)"; fi
           curl -sS -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" \
             -d "$(jq -n --arg s "$MSG" --arg st "$S" '{action:"log",platform:"android",status:$st,summary:$s}')" || true
           rm -rf "$RUNNER_TEMP/keys"
