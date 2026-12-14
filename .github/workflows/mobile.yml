@@ -1,0 +1,163 @@
+# GeekFon Society app builds (2026-12-14). iOS goes to TestFlight, Android to Play internal testing.
+# Nothing here submits to App Review or Play production: that stays a step Sean approves.
+#
+# Keys: no repository secrets. Each job asks the gfs-ci-keys Supabase function for the store
+# keys with this job's GitHub OIDC token; the function only answers this repository's
+# .github/workflows/mobile.yml. Keys go straight to files and env, never to the log.
+name: Mobile build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/geekfon-app-store-**", "mobile/**"]
+    paths:
+      - "ios/**"
+      - "android/**"
+      - "mobile/**"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/mobile/**"
+      - ".github/workflows/mobile.yml"
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  RELAY: https://fwbhwfxpncrsfhttimna.supabase.co/functions/v1/gfs-ci-keys
+  VERSION_NAME: "1.0"
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Store keys
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gfs-ci-keys" | jq -r .value)
+          echo "::add-mask::$OIDC"
+          echo "OIDC=$OIDC" >> "$GITHUB_ENV"
+          curl -sS -f -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" -d '{"action":"get"}' > "$RUNNER_TEMP/k.json"
+          KID=$(jq -r .asc_key_id "$RUNNER_TEMP/k.json"); ISS=$(jq -r .asc_issuer_id "$RUNNER_TEMP/k.json")
+          echo "::add-mask::$KID"; echo "::add-mask::$ISS"
+          mkdir -p "$RUNNER_TEMP/keys"
+          P8="$RUNNER_TEMP/keys/AuthKey_$KID.p8"
+          jq -r .asc_p8 "$RUNNER_TEMP/k.json" > "$RUNNER_TEMP/raw.p8"
+          if grep -q "BEGIN PRIVATE KEY" "$RUNNER_TEMP/raw.p8"; then cp "$RUNNER_TEMP/raw.p8" "$P8"; else
+            { echo "-----BEGIN PRIVATE KEY-----"; tr -d ' \r\n' < "$RUNNER_TEMP/raw.p8" | fold -w 64; echo; echo "-----END PRIVATE KEY-----"; } | sed '/^$/d' > "$P8"; fi
+          rm -f "$RUNNER_TEMP/k.json" "$RUNNER_TEMP/raw.p8"
+          { echo "ASC_KEY_PATH=$P8"; echo "ASC_KEY_ID=$KID"; echo "ASC_ISSUER_ID=$ISS"; } >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 10))" >> "$GITHUB_ENV"
+      - name: Archive
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" MARKETING_VERSION="$VERSION_NAME" \
+            DEVELOPMENT_TEAM=Z7956TA48N CODE_SIGN_STYLE=Automatic \
+            archive | tail -n 80
+          test -d "$RUNNER_TEMP/App.xcarchive"
+      - name: Upload to App Store Connect (TestFlight)
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>Z7956TA48N</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -n 60
+      - name: Report
+        if: always()
+        run: |
+          S=completed; [ "${{ job.status }}" = "success" ] || S=blocked
+          MSG="GeekFon iOS CI: ${{ job.status }}. Version $VERSION_NAME build $BUILD_NUMBER, branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Success means uploaded to App Store Connect (TestFlight processing next)."
+          curl -sS -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg s "$MSG" --arg st "$S" '{action:"log",platform:"ios",status:$st,summary:$s}')" || true
+          rm -rf "$RUNNER_TEMP/keys"
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Store keys
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gfs-ci-keys" | jq -r .value)
+          echo "::add-mask::$OIDC"
+          echo "OIDC=$OIDC" >> "$GITHUB_ENV"
+          get() { curl -sS -f -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" -d '{"action":"get"}' > "$RUNNER_TEMP/k.json"; }
+          get
+          mkdir -p "$RUNNER_TEMP/keys"
+          if [ "$(jq -r .upload_keystore_b64 "$RUNNER_TEMP/k.json")" = "null" ]; then
+            # First build ever: make the permanent upload key and store it in the key room.
+            PW=$(openssl rand -hex 24); echo "::add-mask::$PW"
+            keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/keys/new.p12" -alias upload \
+              -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=LESARUSS Inc, O=LESARUSS Inc, C=US" \
+              -storepass "$PW" -keypass "$PW" >/dev/null 2>&1
+            jq -n --arg k "$(base64 -w0 "$RUNNER_TEMP/keys/new.p12")" --arg p "$PW" '{action:"save_upload_key",keystore_b64:$k,password:$p}' > "$RUNNER_TEMP/save.json"
+            curl -sS -f -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" -d @"$RUNNER_TEMP/save.json" | jq -c .
+            rm -f "$RUNNER_TEMP/save.json" "$RUNNER_TEMP/keys/new.p12"
+            get
+          fi
+          PW=$(jq -r .upload_password "$RUNNER_TEMP/k.json"); echo "::add-mask::$PW"
+          jq -r .upload_keystore_b64 "$RUNNER_TEMP/k.json" | base64 -d > "$RUNNER_TEMP/keys/upload.p12"
+          jq -r .play_json "$RUNNER_TEMP/k.json" > "$RUNNER_TEMP/keys/play.json"
+          rm -f "$RUNNER_TEMP/k.json"
+          {
+            echo "GF_UPLOAD_KEYSTORE=$RUNNER_TEMP/keys/upload.p12"
+            echo "GF_UPLOAD_STORE_PASSWORD=$PW"; echo "GF_UPLOAD_KEY_PASSWORD=$PW"; echo "GF_UPLOAD_KEY_ALIAS=upload"
+            echo "GF_VERSION_CODE=$((GITHUB_RUN_NUMBER + 10))"; echo "GF_VERSION_NAME=$VERSION_NAME"
+          } >> "$GITHUB_ENV"
+      - name: Build app bundle
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geekfon-android-${{ env.GF_VERSION_CODE }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+      - name: Upload to Play internal testing
+        id: play
+        continue-on-error: true
+        run: node scripts/mobile/play-upload.mjs "$RUNNER_TEMP/keys/play.json" android/app/build/outputs/bundle/release/app-release.aab "$VERSION_NAME"
+      - name: Report
+        if: always()
+        run: |
+          S=completed; [ "${{ job.status }}" = "success" ] && [ "${{ steps.play.outcome }}" = "success" ] || S=blocked
+          MSG="GeekFon Android CI: build ${{ job.status }}, Play upload ${{ steps.play.outcome }}. versionCode $GF_VERSION_CODE, branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. The signed AAB is saved as a run artifact."
+          curl -sS -X POST "$RELAY" -H "Authorization: Bearer $OIDC" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg s "$MSG" --arg st "$S" '{action:"log",platform:"android",status:$st,summary:$s}')" || true
+          rm -rf "$RUNNER_TEMP/keys"
