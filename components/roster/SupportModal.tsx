@@ -10,6 +10,8 @@
 // Commerce items in the geekfon-launch playbook.
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { isApp } from "@/lib/appMode";
+import { startSupportCheckout } from "./checkout";
 import type { PublicAlbum, PublicSong } from "@/lib/server/depot";
 import type { RadioStation } from "@/lib/server/radio";
 import "./roster.css";
@@ -42,6 +44,13 @@ export default function SupportModal({ artistName, slug, albums, albumId, signed
     if (!album) return;
     setBusy(true);
     setError(null);
+    // In the app this is the App Store / Google Play $11 artist unlock (checkout.ts).
+    if (isApp()) {
+      const err = await startSupportCheckout(album.id, slug);
+      if (err) setError(err);
+      setBusy(false);
+      return;
+    }
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const res = await fetch("/api/checkout", {
