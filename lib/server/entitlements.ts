@@ -35,6 +35,11 @@ export type Entitlement = {
   // songs on these albums (Sean, 2026-10-05: the $11 buys an album, and a
   // new album is a new release of its own).
   albumIds: Set<string> | null;
+  // Society members only (2026-12-14): the membership streams every album, but
+  // they OWN only what they bought. null = owns nothing of this artist's,
+  // "all" = an artist-wide unlock, else the album ids they bought. Drives the
+  // Owned badges, the Buy album buttons and downloads.
+  ownedAlbumIds?: Set<string> | "all" | null;
   reason: "staff" | "lifetime" | "pro" | "society" | "support" | "none";
 };
 
@@ -73,8 +78,13 @@ export async function entitlementFor(viewer: Viewer | null, artistSlug: string):
   if (isStaff) return { supporter: true, allArtists: true, download: true, ownedTitles, albumIds: null, reason: "staff" };
   if (member?.tier && ALL_ARTIST_TIERS.has(member.tier)) return { supporter: true, allArtists: true, download: true, ownedTitles, albumIds: null, reason: "lifetime" };
   if (member?.tier === "society") {
-    const rows = (unlocks ?? []) as { download_enabled: boolean | null }[];
-    return { supporter: true, allArtists: true, download: rows.some(u => u.download_enabled !== false), ownedTitles, albumIds: null, reason: "society" };
+    // Streams everything while subscribed; owns (and downloads) only what was bought,
+    // and still sees Buy album on the rest (Sean 2026-12-07: stop paying and streaming
+    // ends, purchases stay).
+    const rows = (unlocks ?? []) as { download_enabled: boolean | null; album_id: string | null }[];
+    const ownedAlbumIds: Set<string> | "all" | null = rows.length === 0 ? null
+      : rows.some(u => !u.album_id) ? "all" : new Set(rows.map(u => u.album_id!));
+    return { supporter: true, allArtists: true, download: rows.some(u => u.download_enabled !== false), ownedTitles, albumIds: null, ownedAlbumIds, reason: "society" };
   }
   if (member?.is_pro) return { supporter: true, allArtists: true, download: false, ownedTitles, albumIds: null, reason: "pro" };
   if (unlocks && unlocks.length > 0) {

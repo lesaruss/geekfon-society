@@ -51,6 +51,8 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
   const [saved, setSaved] = useState(false);
   const access = useRosterAccess(A.slug);
   const supporter = access.supporter;
+  // $11 a month Society member: streams every song, owns only the albums they bought (2026-12-14).
+  const society = access.reason === "society";
   const [soc, setSoc] = useState<SocFilter>("all");
   // One viewer for social posts and album videos: a picture or a video over the page.
   const [viewing, setViewing] = useState<{ kind: "video" | "photo"; url: string; poster?: string | null; text?: string | null } | null>(null);
@@ -238,7 +240,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
             ? t("artist.everyAlbumFull", { name: A.name })
             : gridAlbums.some(a => owns(a.id))
               ? t("artist.ownedAlbums", { count: gridAlbums.filter(a => owns(a.id)).length, titles: gridAlbums.filter(a => owns(a.id)).map(a => a.title).join(` ${t("artist.and")} `), price: PRICE })
-              : t("artist.pickAlbum", { price: PRICE })}</p>
+              : society ? t("artist.societyPickAlbum", { price: PRICE }) : t("artist.pickAlbum", { price: PRICE })}</p>
           <div className="albg">
             {gridAlbums.map(a => {
               const n = a.songIds.filter(id => originals.some(o => o.id === id)).length;
@@ -275,7 +277,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
         </div>
       ) : null}
       {gridAlbums.length && !picked ? null : <>
-      <div className="shelf-h" style={{ margin: "28px 0 12px" }}><h2>{picked ? t("artist.songs") : t("artist.songs")}</h2><span className="tag">{(picked ? owns(picked.id) : supporter) ? t("artist.unlocked") : t("artist.previewsFree")}</span></div>
+      <div className="shelf-h" style={{ margin: "28px 0 12px" }}><h2>{picked ? t("artist.songs") : t("artist.songs")}</h2><span className="tag">{(picked ? owns(picked.id) || society : supporter) ? t("artist.unlocked") : t("artist.previewsFree")}</span></div>
       {picked ? null : <p className="msub">{supporter
         ? t("artist.supporterSongsNote")
         : t("artist.freeSongsNote", { name: A.name })}</p>}
@@ -463,7 +465,14 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
       <div className="aact">
         <button type="button" className="pill acp" onClick={() => tuneTo(myRadio)}>{radioPlaying ? <><IcPause />{t("artist.pauseRadio", { name: A.name })}</> : <><IcPlay />{t("artist.playRadio", { name: A.name })}</>}</button>
         <button type="button" className="pill ghost" onClick={toggleSave} aria-pressed={saved}><IcHeart on={saved} />{saved ? t("artist.saved") : t("artist.saveArtist")}</button>
-        {supporter
+        {society
+          ? <>
+              <span className="pill sup"><IcCheck />{t("artist.societyStreaming")}</span>
+              {access.ownedAlbums !== "all" && !(A.album && owns(A.album.id)) && !gridAlbums.length
+                ? <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.ownAlbumFor", { price: PRICE })}</button>
+                : null}
+            </>
+          : supporter
           ? <span className="pill sup"><IcCheck />{access.allArtists ? t("artist.lifetimeUnlocked") : t("artist.unlocked")}</span>
           : <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.unlockFor", { name: A.name, price: PRICE })}</button>}
       </div>
