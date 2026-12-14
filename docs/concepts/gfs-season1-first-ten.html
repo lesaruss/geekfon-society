@@ -1,0 +1,107 @@
+<title>GeekFon first ten episodes</title>
+<meta name="claude:search" content="An outline for ten 45-second episodes of an animated music series set in a shared house in Los Angeles. Each episode card shows its opening hook, what happens, and the cliffhanger that leads to the next, with notes from a writers' room. Reads like a TV writers' room beat board or series outline.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a writers' room outline Sean reads and decides on
+   IDEA the beat board on a writers' room wall: ten cards, each a hook, a turn and a cliff
+   PICTURE the ten cards themselves, with a thread line running card to card showing the open loop handed on
+   COLOUR white ground, black ink, concrete planes, safety yellow on the hooks, one deep red for Zorlot
+   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
+   LAYOUT title and season question across the top; cards in two columns on a laptop, one on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecebe6);--soft:light-dark(#5b5b57,#a9a8a2);--plane:light-dark(#ececE8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--red:light-dark(#b3121f,#ff6b75)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:19px;line-height:1.25;margin:0}
+p{margin:0 0 12px;max-width:72ch}
+.meta{color:var(--soft);font-size:14px}
+.q{background:var(--yel);color:#111;padding:16px 20px;font-size:18px;margin:20px 0 0;max-width:none}
+.q b{display:block;font-size:14px;font-weight:500;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:ep}
+.card{border:1px solid var(--line);padding:16px 18px;display:grid;gap:8px;align-content:start}
+.card.z{border-color:var(--red);border-width:2px}
+.top{display:flex;gap:12px;align-items:baseline}
+.n{font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--soft)}
+.z .n{color:var(--red)}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;font-size:15px}
+.row span:first-child{color:var(--soft);font-size:13px;padding-top:2px}
+.hook span:last-child{background:color-mix(in srgb,var(--yel) 45%,transparent);padding:0 4px}
+.z .cliff span:last-child{color:var(--red);font-weight:500}
+.foot{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.room{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panel{background:var(--bg);padding:14px 16px}
+.panel h3{font-size:16px;margin-bottom:4px}
+.panel p{font-size:15px;margin:0}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:1000px){.room{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cards,.grid2,.room{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Ten 45-second episodes people will want the next one of</h1>
+  <p class="meta">GeekFon Society, Season 1 opening. Writers' room draft, December 14, 2026: Gabriel Soto (structure), Priya Raman (hooks), Darnell Brooks (comedy and voice), Hana Ishida (what animation can do). Built from the Episode 1 pilot and the LA house chats; nothing posts without Sean's yes.</p>
+  <p class="q"><b>The season question</b>Logan built everything alone, the new way, one producer doing the work of a hundred. Can he lead a house full of artists, and when Lord Zorlot comes for it, whose way wins?</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap">
+  <h2>What the room changed, and why</h2>
+  <div class="room">
+    <div class="panel"><h3>Priya Raman, hooks</h3><p>"The pilot told us people were arriving. Nobody owes us the next scene for that. Every episode now opens mid-moment in the first two seconds and ends on a question the next one answers."</p></div>
+    <div class="panel"><h3>Gabriel Soto, structure</h3><p>"The pilot had no engine. Now it does: Logan alone versus Logan leading, and a stranger who thinks the house is a mistake. Every episode moves one of those."</p></div>
+    <div class="panel"><h3>Darnell Brooks, comedy</h3><p>"Keep the runners that work: Noted, the glitter sign, don't call me boss, shoes don't count. The curry is a two-second button now, not a scene. Funny comes from who they are."</p></div>
+    <div class="panel"><h3>Hana Ishida, animation</h3><p>"Group shots are where our animation broke. Every dialogue beat here is written as a single or a two-shot; crowds are stills and quick montage. That makes it shootable now."</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Rules for every episode</h2>
+    <ul>
+      <li>45 seconds. 16:9 picture inside a designed vertical frame: episode name on top, captions below.</li>
+      <li>First two seconds: a face and a line, never a logo.</li>
+      <li>One laugh or one feeling, then a cliff. Cut anything that does neither.</li>
+      <li>Your recorded pilot lines are reused wherever they fit. New lines are marked and you record them in Voices.</li>
+      <li>The pinned comment asks a question about the cliff ("Who sent the text?"), not "listen now."</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What stays locked</h2>
+    <ul>
+      <li>Zorlot is never named as Logan's father in these ten. He is a stranger with history.</li>
+      <li>Zorlot aims at the old system and at Logan's way, never at people who make music differently.</li>
+      <li>Zorlot needs a voice: you design it in ElevenLabs, the way you did Logan's, before Episode 10.</li>
+      <li>Songs only appear once they are out, in a scene where they make sense.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+  const eps=[
+    {t:"The night before",h:"LoLA, shouting up a staircase: \"Okay, EVERYBODY downstairs!\" Full house, total chaos. Freeze.",w:"Smash to weeks earlier: the house empty, Logan alone in Studio A at 3 am testing the same cable. \"Every house is quiet the night before. This one won't be for long.\"",c:"His phone lights up. Unknown number, one word: \"Ready?\" He doesn't answer.",l:"Pilot lines 01, 04, 05. New: none."},
+    {t:"Don't call me boss",h:"LoLA slaps a photo on the wall: \"Lex. Friday, ten-forty. I've got him.\"",w:"The war room: one fast card for every artist coming, face, name and sound, one second each (this is our roster, shown as story). \"Eighth.\" \"Okay, boss.\" \"Please don't call me boss.\"",c:"The last card on the board is face down. LoLA: \"The girls. You'll see.\" Logan: \"Noted.\"",l:"Pilot 07 to 20, cut tight. New: LoLA's face-down line."},
+    {t:"Go be famous",h:"Likkle Sis, finger in Lex's face: \"Text us when you land. When you land.\"",w:"Brixton, the Mad Tings goodbye. \"Go on then, bruv. Go be famous.\" \"Save me the kitchen.\" On the plane, a two-second button: the plant-based curry, \"Mad tings.\"",c:"Lex opens his laptop. A file from Logan, named \"finish this.\" He grins and puts his headphones on.",l:"Pilot 22 to 32. New: none, the file name is on screen."},
+    {t:"You built the house",h:"Logan, too fast: \"And if the Studio A light sticks again, the switch is behind the...\" LoLA: \"Logan.\"",w:"The heart of it. LoLA: \"You built the house. Now you just get to live in it.\" New, Logan: \"I've done everything alone for ten years. Tomorrow I find out if I can do it with people.\"",c:"LoLA leaves. Logan alone. A second text from the unknown number: \"With people? Cute.\"",l:"Pilot 33 to 42. New: Logan's ten years line; the text is on screen."},
+    {t:"The sign has glitter",h:"A starstruck traveler at LAX: \"Wait. Lex? From Brixton?\"",w:"Lex, deadpan: \"Eleven hours. No sleep. The sign has glitter.\" LoLA: \"And you're SMILING!\" \"This is my smile now.\" At the house: \"Rest? There's a studio downstairs.\"",c:"Lex plays Logan the finished file. Logan goes still. \"How did you hear that in it?\" Lex: \"You left it there.\"",l:"Pilot 43 to 48. New: Logan and Lex's last exchange."},
+    {t:"He did not rest",h:"LoLA's text fills the screen: GO TO BED. Lex: \"Five more minutes.\"",w:"2 am, Studio A, the first time Logan isn't working alone. A real Mad Tings song playing under them as they build it (a song moment inside the story).",c:"Logan VO: \"He did not rest.\" Lex: \"Neither did you.\" Behind them, a door down the hall that was open yesterday is closed, light under it.",l:"Pilot 49 to 54. New: none."},
+    {t:"Shoes don't count",h:"Roxanne, buried in pink and black luggage: \"Logan! You brought a sign?\"",w:"\"How many bags?\" \"Three. Four if you count the garment bag.\" \"That's seven.\" \"Those are shoes. Shoes don't count.\" Riku: \"is the studio free?\" and vanishes.",c:"From Studio A, Riku plays something nobody has heard. The whole house stops. Roxanne, quietly: \"...that's new.\"",l:"Pilot 55 to 68. New: Roxanne's last line."},
+    {t:"The girls",h:"LoLA in a Seoul taxi, filming herself: \"I'm about to meet them. Don't tell Logan I'm nervous.\"",w:"First look at Shamanic Resin, the face-down card from Episode 2: wrapping a video shoot, Aoi greeting LoLA in Korean (subtitled), their energy in eight seconds. LoLA: \"Logan. Who do you think you're talking to.\"",c:"Back in LA, Logan reads the group chat: four new faces join. Then a fifth name joins and leaves in the same second.",l:"Pilot 69. New: LoLA's taxi line, Aoi's greeting."},
+    {t:"House rules",h:"Logan in the garage, to camera: \"House rules. One: clean up after yourselves.\"",w:"Rules, then contractors, closed doors that stay closed, huge wrapped panels carried past the RV. The house starts guessing: a pool, a bowling alley, \"a bigger kitchen\" (Likkle Bro).",c:"Drilling stops. Every speaker in the house crackles at once, one second of a station nobody tuned to.",l:"New: Logan's rules, the guesses. From the chats, Nov 14 and Nov 25 to 27."},
+    {t:"Lord Zorlot",z:1,h:"Black screen. A voice on every speaker in the house: \"Cute house, Logan.\"",w:"Lord Zorlot, live on his own underground station, Rustblood Prophets behind him, Vuka bored on a throne. \"One man building a home for artists? Artists don't need a landlord. Bring me your best song. I'll bring mine.\"",c:"Every screen in the house shows the same clock, counting down. Logan, alone in Studio A: \"Noted.\" End of the first ten.",l:"New: all of Zorlot (his voice first), Logan's last line. Ties to the countdown already in the chats."}
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('cards').innerHTML=eps.map((e,i)=>`<article class="card${e.z?' z':''}"><div class="top"><span class="n">${i+1}</span><h3>${esc(e.t)}</h3></div><div class="row hook"><span>Hook</span><span>${esc(e.h)}</span></div><div class="row"><span>Episode</span><span>${esc(e.w)}</span></div><div class="row cliff"><span>Cliff</span><span>${esc(e.c)}</span></div><div class="foot">${esc(e.l)}</div></article>`).join('');
+}
+</script>
