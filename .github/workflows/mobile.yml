@@ -1,5 +1,7 @@
 # GeekFon Society app builds (2026-12-14). iOS goes to TestFlight, Android to Play internal testing.
 # Nothing here submits to App Review or Play production: that stays a step Sean approves.
+# Play Console: LESARUSS Inc. account 5154985357477749293, app com.lesaruss.geekfon (created 2026-12-14).
+# App Store Connect: app 6789909860.
 #
 # Keys: no repository secrets. Each job asks the gfs-ci-keys Supabase function for the store
 # keys with this job's GitHub OIDC token; the function only answers this repository's
