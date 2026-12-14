@@ -18,13 +18,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLiveRadio, songOf, sameSong, fmtTime, PREVIEW_SECONDS, FALLBACK_MAIN, isArtistStation, type Song, type Station, type LiveRadio } from "./useLiveRadio";
-import { useArtist, useLyrics, useLyricView, lyricPreview, stColor, stInk, greeting } from "./radioData";
+import { useArtist, useLyrics, useLyricView, lyricPreview, stColor, stInk, greeting, NEW_TALENT } from "./radioData";
 import { LyricToggle } from "./LyricToggle";
 import { LanguagePicker, useT } from "@/components/i18n/I18n";
 import { RADIO_CSS } from "./radioCss";
 import { ARTIST_CSS } from "./artistCss";
 import UnlockSheet from "./UnlockSheet";
 import { YOU_CSS } from "./youCss";
+import { NT_CSS } from "./ntCss";
 import { useMe, type Me } from "./useMe";
 import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RadioTrack } from "@/lib/radioSchedule";
@@ -105,7 +106,8 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
   const onYou = pathname === "/you";
   const onPulse = pathname === "/pulse";
   const onAbout = pathname === "/about";
-  const onArtists = pathname === "/roster" || (!onHome && !onYou && !onPulse && !onAbout && pathname !== "/apply" && pathname.split("/").filter(Boolean).length === 1);
+  const onNewFinds = pathname === "/new-finds";
+  const onArtists = pathname === "/roster" || (!onHome && !onYou && !onPulse && !onAbout && pathname !== "/apply" && !onNewFinds && pathname.split("/").filter(Boolean).length === 1);
   const { me, signOut } = useMe();
   const [view, setView] = useState<View>("home");
   const [hello, setHello] = useState("Good evening");
@@ -284,6 +286,7 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
         <style>{RADIO_CSS}</style>
         <style>{ARTIST_CSS}</style>
         <style>{YOU_CSS}</style>
+        <style>{NT_CSS}</style>
         <div className="app">
           <nav className="rail" aria-label="GeekFon Society">
             <Link className="brand" href="/" onClick={e => { if (onHome) { e.preventDefault(); go("home"); } }}>
@@ -312,6 +315,10 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
                   </button>
                 );
               })}
+              <Link href="/new-finds" className="soon" aria-current={onNewFinds ? "page" : undefined} aria-label={`${NEW_TALENT.name}: send your music, free`}>
+                <span className="sw" style={{ boxShadow: `inset 0 0 0 2px ${NEW_TALENT.color}` }} />
+                <span><span className="nm">{NEW_TALENT.name}</span><span className="sub">Send your music · Free</span></span>
+              </Link>
             </div>
             <RailAccount me={me} />
           </nav>
