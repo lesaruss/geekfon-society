@@ -45,6 +45,9 @@ const LS_STATION = "gfr-station";
 const LS_HEARTS = "gfr-hearts-v1";
 const RESYNC_MS = 5000;
 const DRIFT_SEC = 2;
+// A song whose file runs out this close to its scheduled end is left to its
+// own "ended" event to change songs (see the lead note below).
+const END_GUARD_SEC = 3;
 
 /* ---------- small device store: never throws (private windows, blocked storage) ---------- */
 export function readStore<T>(key: string, fallback: T): T {
@@ -110,9 +113,20 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const curPath = useRef<string | null>(null);
   const previewRef = useRef<Preview | null>(null);
   const sessionId = useRef<string>("");
+  // How far this listener runs ahead of the shared clock, in ms (radio fix,
+  // Sean 2026-12-14: songs replayed for a second or two, and the radio stopped
+  // on a locked phone after a few songs). Audio files can end a fraction of a
+  // second before their scheduled slot does. The old "ended" handler then
+  // asked the clock, got the same song, and play() restarted it from the top
+  // until the 5-second resync moved on. That later change of song happened in
+  // a timer, which a locked phone may refuse to play from, so the radio went
+  // silent. Now, when a file ends early, this listener steps the clock forward
+  // to the next song inside the "ended" event itself (the one place a locked
+  // phone always lets the next song start), and stays that far ahead.
+  const lead = useRef(0);
 
   const current = (): Schedule => schedRef.current[stationRef.current] ?? { rotation: [], overrides: [] };
-  const resolveNow = () => { const s = current(); return resolvePlayhead(Date.now(), s.rotation, s.overrides); };
+  const resolveNow = () => { const s = current(); return resolvePlayhead(Date.now() + lead.current, s.rotation, s.overrides); };
 
   const liveAudio = useCallback(() => {
     if (!liveRef.current) { const a = new Audio(); a.preload = "auto"; liveRef.current = a; }
@@ -133,8 +147,14 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     if (!r) return;
     setOnAir(prev => (prev && prev.path === r.path && prev.type === r.type ? prev : r));
     const a = liveAudio();
+    // The song on the clock already finished playing here: never restart it
+    // (play() on an ended element starts it over). The "ended" handler moves on.
+    if (curPath.current === r.path && a.ended) return;
     try {
       if (curPath.current !== r.path) {
+        // The clock moved on while the file still has its last few seconds:
+        // let it finish, and let its "ended" event start the next song.
+        if (curPath.current && !a.paused && !a.ended && isFinite(a.duration) && a.duration - a.currentTime < END_GUARD_SEC) return;
         curPath.current = r.path;
         const asked = Date.now();
         a.onloadedmetadata = () => { try { a.currentTime = r.offsetSeconds + (Date.now() - asked) / 1000; } catch { /* next resync */ } };
@@ -145,7 +165,12 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
       }
     } catch { /* retried by onloadedmetadata or the next resync */ }
     if (autoplay && a.paused) {
-      a.play().then(() => announcePlay()).catch(() => { wantLive.current = false; setLive(false); });
+      a.play().then(() => announcePlay()).catch(() => {
+        // A phone that is locked may refuse play() from here: keep the radio
+        // on and try again the moment the page is back (visibility handler).
+        if (typeof document !== "undefined" && document.hidden) return;
+        wantLive.current = false; setLive(false);
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveAudio]);
@@ -164,6 +189,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const startLive = useCallback(() => {
     if (!current().rotation.length) return;
     if (previewRef.current) { pausePreviewAudio(); setPv(null); }
+    if (liveRef.current?.paused ?? true) lead.current = 0; // a fresh start joins the shared clock again
     wantLive.current = true;
     setLive(true);
     tuneToNow(true);
@@ -274,6 +300,18 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Back from a locked screen or another app: if the radio should be playing
+  // and the phone stopped it, pick it straight back up.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden || !wantLive.current) return;
+      const a = liveRef.current;
+      if (a && (a.paused || a.ended)) tuneToNow(true);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [tuneToNow]);
+
   // Keep the live stream locked to the clock while it plays.
   useEffect(() => {
     if (!live) return;
@@ -284,7 +322,13 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   // One handler set for each element's whole life.
   useEffect(() => {
     const a = liveAudio();
-    a.onended = () => { if (wantLive.current) tuneToNow(true); };
+    a.onended = () => {
+      if (!wantLive.current) return;
+      // Still the same song on the clock: step ahead to where the next one starts.
+      const r = resolveNow();
+      if (r && r.path === curPath.current) lead.current += Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
+      tuneToNow(true);
+    };
     a.onerror = () => { curPath.current = null; };
 
     const p = pvAudio();
