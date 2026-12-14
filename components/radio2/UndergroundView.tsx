@@ -19,6 +19,18 @@ type Me = { member: boolean; staff: boolean; votesLeft: number; votedToday: stri
 type Data = { chartDay: string | null; chart: UgSong[]; door: UgSong[]; seed: number; me: Me | null };
 
 const C = "#B04BFF"; // Underground purple
+// Preview only (never on geekfon.ai): ?demo=1 fills an empty Underground with sample songs so the
+// layout can be reviewed before any member has submitted. No audio, no votes are saved.
+const DEMO_NAMES: [string, string, MadeWith][] = [["Neon Tide", "Lumen Kid", "ai"], ["Paper Satellites", "Oro Vale", "both"], ["Bassline Prayer", "MC Halcyon", "ai"], ["Glass Garden", "Sora Nine", "ai"], ["Rise Up Slow", "Dub Lantern", "human"], ["Static Hearts", "Velvet Circuit", "ai"], ["Tomorrow's Kids", "Kairo", "both"], ["Run the Light", "Ama Echo", "ai"]];
+function demoData(): Pick<Data, "chart" | "door" | "chartDay"> {
+  const mk = (i: number, extra: Partial<UgSong> = {}): UgSong => ({ id: "demo" + i, title: DEMO_NAMES[i % 8][0], artist: DEMO_NAMES[i % 8][1], madeWith: DEMO_NAMES[i % 8][2], stream: null, cover: null, own: false, ...extra });
+  const moves: Move[] = [{ kind: "same", by: 0 }, { kind: "up", by: 3 }, { kind: "new", by: 0 }, { kind: "down", by: 1 }, { kind: "up", by: 1 }, { kind: "down", by: 4 }];
+  return {
+    chartDay: new Date().toISOString().slice(0, 10),
+    chart: Array.from({ length: 6 }, (_, i) => mk(i, { rank: i + 1, weeks: [5, 3, 1, 7, 2, 9][i], move: moves[i], peak: i === 3 ? 1 : i + 1 })),
+    door: [mk(6), mk(7)],
+  };
+}
 const STATUS: Record<string, string> = { pending: "Waiting for the rules check", live: "In the Underground", alum: "Underground Alum", rejected: "Not accepted", removed: "Removed" };
 
 async function token(): Promise<string | null> {
@@ -40,7 +52,11 @@ export default function UndergroundView() {
     const t = await token();
     const seed = data?.seed ?? Math.floor(Math.random() * 1e9);
     const r = await fetch(`/api/underground?seed=${seed}`, { headers: t ? { Authorization: `Bearer ${t}` } : {}, cache: "no-store" }).catch(() => null);
-    if (r?.ok) { const d = (await r.json()) as Data; setData(d); if (d.me) setHeard(h => ({ ...d.me!.listened, ...h })); }
+    if (r?.ok) {
+      let d = (await r.json()) as Data;
+      const demo = typeof window !== "undefined" && window.location.hostname !== "geekfon.ai" && new URLSearchParams(window.location.search).get("demo") === "1";
+      if (demo && !d.chart.length && !d.door.length) d = { ...d, ...demoData() };
+      setData(d); if (d.me) setHeard(h => ({ ...d.me!.listened, ...h })); }
   }, [data?.seed]);
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
