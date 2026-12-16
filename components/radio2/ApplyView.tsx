@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useShell } from "./RadioShell";
 import { SOCIETY_RULES } from "@/lib/societyRules";
+import { useIsApp } from "@/lib/appMode";
 
 const APPLY_CSS = `
 .gfr .gf-apply{max-width:820px;padding-bottom:48px}
@@ -75,6 +76,7 @@ const MAKES = [
 ];
 
 export default function ApplyView() {
+  const app = useIsApp(); // in the GeekFon app: no price, payment is arranged after approval by email (App Store 3.1.1 / 3.1.3)
   const { setBaseTitle } = useShell();
   useEffect(() => { setBaseTitle("Apply to join, GeekFon Society"); }, [setBaseTitle]);
   const [f, setF] = useState({ name: "", email: "", city: "", makes: "", artistName: "", artistUrl: "", genres: "", links: "", reason: "", rulesAgreed: false, website: "" });
@@ -113,7 +115,9 @@ export default function ApplyView() {
 
       <section>
         <div className="price">
-          <div><b>$11</b> <span>a month</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>
+          {app
+            ? <div><span>Membership is by application</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>
+            : <div><b>$11</b> <span>a month</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>}
           <button type="button" className="go" onClick={() => openTab("apply")}>Apply now</button>
         </div>
         <ul className="lv">
@@ -135,7 +139,7 @@ export default function ApplyView() {
           <ol>
             <li><b>Apply</b>Tell us who you are and what you make. It takes a few minutes.</li>
             <li><b>We review</b>A real person reads every application.</li>
-            <li><b>Start your membership</b>Approved? You get a link to start at $11 a month. You only pay once you&apos;re in.</li>
+            <li><b>Start your membership</b>{app ? "Approved? We email you how to start your membership." : <>Approved? You get a link to start at $11 a month. You only pay once you&apos;re in.</>}</li>
           </ol>
           <p>We&apos;re building the profile, tools and Underground with our first members, and they roll out as they&apos;re ready. Not making music? Members who come to listen and learn are welcome too.</p>
           <button type="button" className="pill next" onClick={() => setTab("rules")}>Next: the rules</button>

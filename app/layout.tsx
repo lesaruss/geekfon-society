@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import RegisterSW from "../components/RegisterSW";
 import RevenueCatBootstrap from "../components/RevenueCatBootstrap";
+import AppBridge from "../components/AppBridge";
 import AudioFocus from "../components/AudioFocus";
 import RadioProvider from "../components/radio/RadioProvider";
 import EmbedBridge, { EMBED_PREPAINT, EMBED_CSS } from "../components/EmbedBridge";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <EmbedBridge />
         <RegisterSW />
         <RevenueCatBootstrap />
+        <AppBridge />
         <AudioFocus />
         {/* One radio for the whole site, so the music keeps going between pages (2026-10-10). */}
         <RadioProvider>{children}</RadioProvider>
