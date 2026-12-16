@@ -48,6 +48,16 @@ const DRIFT_SEC = 2;
 // A song whose file runs out this close to its scheduled end is left to its
 // own "ended" event to change songs (see the lead note below).
 const END_GUARD_SEC = 3;
+// Gapless handoff (round 2, Sean 2026-12-14: "it doesn't repeat, but now it
+// just stops"). A locked phone only lets a page start sound while sound is
+// already playing; the split second of silence between two songs was enough
+// for it to refuse the next one. So the next song loads into a second audio
+// element ahead of time and starts just before the current one ends: the
+// phone never hears silence. The second element is unlocked by the
+// listener's own tap (a 0.1 s silent clip), which phones require.
+const PRELOAD_SEC = 25;
+const HANDOFF_SEC = 1.5;
+const SILENT_CLIP = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 
 /* ---------- small device store: never throws (private windows, blocked storage) ---------- */
 export function readStore<T>(key: string, fallback: T): T {
@@ -106,6 +116,10 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const [artistStations, setArtistStations] = useState<Record<string, ArtistStation>>({});
 
   const liveRef = useRef<HTMLAudioElement | null>(null);
+  const spareRef = useRef<HTMLAudioElement | null>(null);
+  const sparePrimed = useRef(false);
+  const nextPath = useRef<string | null>(null);
+  const handoffAt = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pvRef = useRef<HTMLAudioElement | null>(null);
   const schedRef = useRef<Record<string, Schedule>>({});
   const stationRef = useRef(MAIN_SLUG);
@@ -132,6 +146,11 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     if (!liveRef.current) { const a = new Audio(); a.preload = "auto"; liveRef.current = a; }
     return liveRef.current;
   }, []);
+  const spareAudio = useCallback(() => {
+    if (!spareRef.current) { const a = new Audio(); a.preload = "auto"; spareRef.current = a; }
+    return spareRef.current;
+  }, []);
+  const clearHandoff = () => { if (handoffAt.current) { clearTimeout(handoffAt.current); handoffAt.current = null; } nextPath.current = null; };
   const pvAudio = useCallback(() => {
     if (!pvRef.current) { const a = new Audio(); a.preload = "none"; pvRef.current = a; }
     return pvRef.current;
@@ -156,6 +175,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
         // let it finish, and let its "ended" event start the next song.
         if (curPath.current && !a.paused && !a.ended && isFinite(a.duration) && a.duration - a.currentTime < END_GUARD_SEC) return;
         curPath.current = r.path;
+        clearHandoff();
         const asked = Date.now();
         a.onloadedmetadata = () => { try { a.currentTime = r.offsetSeconds + (Date.now() - asked) / 1000; } catch { /* next resync */ } };
         a.src = r.path;
@@ -178,7 +198,9 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const stopLive = useCallback(() => {
     wantLive.current = false;
     setLive(false);
+    clearHandoff();
     liveRef.current?.pause();
+    spareRef.current?.pause();
   }, []);
 
   const pausePreviewAudio = useCallback(() => {
@@ -190,6 +212,16 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     if (!current().rotation.length) return;
     if (previewRef.current) { pausePreviewAudio(); setPv(null); }
     if (liveRef.current?.paused ?? true) lead.current = 0; // a fresh start joins the shared clock again
+    // Unlock the second player inside this tap, for the gapless handoff.
+    if (!sparePrimed.current) {
+      const sp = spareAudio();
+      try {
+        sp.src = SILENT_CLIP;
+        sp.play().then(() => { sparePrimed.current = true; sp.pause(); }).catch(() => { /* handoff falls back to "ended" */ });
+      } catch { /* old browsers */ }
+    }
+    // iPhone (Safari 16.4+): ask for a music session, so sound keeps going with the screen off.
+    try { const as = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (as) as.type = "playback"; } catch { /* unsupported */ }
     wantLive.current = true;
     setLive(true);
     tuneToNow(true);
@@ -225,6 +257,8 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     }
     const keepPlaying = autoplay || wantLive.current;
     liveRef.current?.pause();
+    spareRef.current?.pause();
+    clearHandoff();
     curPath.current = null;
     if (previewRef.current) { pausePreviewAudio(); setPv(null); }
     stationRef.current = slug;
@@ -319,17 +353,61 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     return () => clearInterval(t);
   }, [live, tuneToNow]);
 
-  // One handler set for each element's whole life.
+  // Start the preloaded next song on the second element, then retire this one.
+  const handoff = useCallback(() => {
+    handoffAt.current = null;
+    const a = liveRef.current, b = spareRef.current;
+    if (!a || !b || !wantLive.current || a.paused || !nextPath.current) return;
+    const r = resolveNow();
+    if (!r || r.path !== curPath.current) return;
+    const bump = Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
+    const to = nextPath.current;
+    lead.current += bump;
+    liveRef.current = b; spareRef.current = a; curPath.current = to; nextPath.current = null;
+    b.onloadedmetadata = null;
+    try { if (b.currentTime > 0.5) b.currentTime = 0; } catch { /* starts where it is */ }
+    b.play().then(() => { announcePlay(); a.pause(); }).catch(() => {
+      // Refused: put things back; this song's "ended" event moves on instead.
+      liveRef.current = a; spareRef.current = b; curPath.current = r.path; lead.current -= bump;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // One handler set for each element's whole life (both live elements, since they swap).
   useEffect(() => {
-    const a = liveAudio();
-    a.onended = () => {
-      if (!wantLive.current) return;
-      // Still the same song on the clock: step ahead to where the next one starts.
-      const r = resolveNow();
-      if (r && r.path === curPath.current) lead.current += Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
-      tuneToNow(true);
+    const wire = (a: HTMLAudioElement) => {
+      a.onended = () => {
+        if (a !== liveRef.current || !wantLive.current) return;
+        // Still the same song on the clock: step ahead to where the next one starts.
+        const r = resolveNow();
+        if (r && r.path === curPath.current) lead.current += Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
+        tuneToNow(true);
+      };
+      a.onerror = () => { if (a === liveRef.current) curPath.current = null; };
+      a.ontimeupdate = () => {
+        if (a !== liveRef.current || !wantLive.current || a.paused || handoffAt.current || !sparePrimed.current) return;
+        if (!isFinite(a.duration)) return;
+        const r = resolveNow();
+        if (!r || r.path !== curPath.current) return;
+        const slotLeft = Math.max(0, r.durationSeconds - r.offsetSeconds);
+        const left = Math.min(slotLeft, a.duration - a.currentTime);
+        if (left > PRELOAD_SEC) return;
+        if (!nextPath.current) {
+          const s = current();
+          const n = resolvePlayhead(Date.now() + lead.current + slotLeft * 1000 + 50, s.rotation, s.overrides);
+          if (!n || n.path === curPath.current) return;
+          const b = spareAudio();
+          b.onloadedmetadata = null;
+          b.pause();
+          b.src = n.path;
+          try { b.load(); } catch { /* loads on play */ }
+          nextPath.current = n.path;
+        }
+        if (left <= HANDOFF_SEC) handoffAt.current = setTimeout(handoff, Math.max(0, left * 1000 - 250));
+      };
     };
-    a.onerror = () => { curPath.current = null; };
+    wire(liveAudio());
+    wire(spareAudio());
 
     const p = pvAudio();
     const end = () => {
@@ -360,7 +438,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     p.onplay = () => { const cur = previewRef.current; if (cur) setPv({ ...cur, playing: true }); };
     p.onpause = () => { const cur = previewRef.current; if (cur && !cur.ended) setPv({ ...cur, playing: false }); };
     p.onerror = () => { const cur = previewRef.current; if (cur) setPv({ ...cur, playing: false, failed: true }); };
-  }, [liveAudio, pvAudio, tuneToNow, setPv]);
+  }, [liveAudio, spareAudio, handoff, pvAudio, tuneToNow, setPv]);
 
   /* ---------- previews (Hearted songs) ---------- */
   /** Play a song off the radio: its 30-second preview, or with `fullUrl` (a supporter's stream) the whole song on demand. */
@@ -488,7 +566,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   }, [onAir, preview, live, stationInfo]);
 
   // Clean up audio when the page goes away (client navigation).
-  useEffect(() => () => { liveRef.current?.pause(); pvRef.current?.pause(); }, []);
+  useEffect(() => () => { clearHandoff(); liveRef.current?.pause(); spareRef.current?.pause(); pvRef.current?.pause(); }, []);
 
   return {
     stations, station, stationInfo, schedules, loading,
