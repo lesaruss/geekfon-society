@@ -45,9 +45,14 @@ export function isNative() {
 export async function configureRevenueCat(appUserId: string | null) {
   if (!isNative() || configured) return;
 
-  const apiKey = process.env.NEXT_PUBLIC_REVENUECAT_API_KEY;
+  // RevenueCat public SDK keys are per platform: appl_... for iOS, goog_... for Android.
+  // NEXT_PUBLIC_REVENUECAT_API_KEY has always held the iOS key.
+  const platform = Capacitor.getPlatform();
+  const apiKey = platform === "android"
+    ? process.env.NEXT_PUBLIC_REVENUECAT_ANDROID_KEY
+    : process.env.NEXT_PUBLIC_REVENUECAT_IOS_KEY || process.env.NEXT_PUBLIC_REVENUECAT_API_KEY;
   if (!apiKey) {
-    console.error("[revenuecat] NEXT_PUBLIC_REVENUECAT_API_KEY is not set, skipping configure");
+    console.error(`[revenuecat] no RevenueCat key for ${platform}, skipping configure`);
     return;
   }
 
@@ -180,6 +185,7 @@ export const ARTIST_UNLOCK_PRODUCTS: Record<string, string> = {
   "unlock_straight_and_narrow": "straight-and-narrow",
   "unlock_v":                   "v",
   "unlock_vuka":                "vuka",
+  "unlock_vow":                 "vow", // added 2026-12-17 with the store products
 };
 
 function artistUnlockProductId(artistSlug: string): string | undefined {

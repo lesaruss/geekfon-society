@@ -70,3 +70,20 @@ CI (.github/workflows/mobile.yml)
 5. Store listings, screenshots (6.9 inch iPhone, Play phone), privacy labels, review notes and a review
    sign-in account. App Privacy and the review account are console steps for Sean at submission.
 6. Translate the Delete my account strings (English only today; the site has 6 languages).
+
+## In-app products (2026-12-17)
+
+- App Store Connect: 13 non-consumables created by API, unlock_<artist slug with underscores> (roxanne, lex_from_brixton,
+  shamanic_resin, riku, straight_and_narrow, nilo_wave, rustblood_prophets, mad_tings, vuka, likkle_bro, likkle_sis,
+  mr_russell, vow). Name "Unlock <Artist>", description "Every song by <Artist>, forever.", $11.00 USD base,
+  175 territories. State MISSING_METADATA until each has a review screenshot.
+- Google Play: the old inappproducts API is retired; the new monetization.onetimeproducts call is in
+  scripts/mobile/store-products.edge.ts. It stopped at pricing:convertRegionPrices with "Precondition check failed",
+  most likely because the Play account has no payments profile yet.
+- The $111 Founding offer is part of Society membership (PR #20, paid by web link after approval), so it is not an
+  in-app product.
+- Code: RevenueCat webhook now grants unlocks on NON_RENEWING_PURCHASE (the event RevenueCat sends for one-time
+  purchases); unlock_vow added; RevenueCat key chosen per platform (NEXT_PUBLIC_REVENUECAT_ANDROID_KEY for Android,
+  NEXT_PUBLIC_REVENUECAT_IOS_KEY or the existing NEXT_PUBLIC_REVENUECAT_API_KEY for iOS). The live site only has the
+  iOS key (appl_...).
+- Still to do: RevenueCat products and current offering, Android RevenueCat app and key, Play products, review screenshots.

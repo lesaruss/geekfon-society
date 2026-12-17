@@ -102,7 +102,9 @@ export async function POST(req: NextRequest) {
   if (
     userId &&
     source &&
-    (event.type === "NON_SUBSCRIPTION" || event.type === "INITIAL_PURCHASE") &&
+    // RevenueCat sends one-time purchases as NON_RENEWING_PURCHASE (2026-12-17 fix: the
+    // older names alone never matched, so a paid unlock was never written).
+    ["NON_RENEWING_PURCHASE", "NON_SUBSCRIPTION", "INITIAL_PURCHASE"].includes(event.type) &&
     event.product_id in ARTIST_UNLOCK_PRODUCTS
   ) {
     const artistSlug = ARTIST_UNLOCK_PRODUCTS[event.product_id as keyof typeof ARTIST_UNLOCK_PRODUCTS];
