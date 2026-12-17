@@ -21,7 +21,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resolvePlayhead, type RadioTrack, type ResolvedPlayhead, type ScheduleOverride } from "@/lib/radioSchedule";
 import { announcePlay, onOtherTabPlay } from "@/lib/audioFocus";
-import { startListenHeartbeat } from "@/lib/radioListen";
+import { startListenHeartbeat, sendRadioHeart, syncRadioHearts, onSignedIn } from "@/lib/radioListen";
 
 export type Station = { slug: string; name: string; tagline: string | null; color?: string | null; ink?: string | null; seasonal?: boolean };
 export type Song = { songId?: string; title: string; artist: string; slug?: string; coverUrl?: string | null; durationSeconds?: number };
@@ -501,8 +501,28 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
       : all.filter(h => h.songId !== s.songId);
     writeStore(LS_HEARTS, next);
     setHearts(next);
+    // Counted on our side for everyone, saved to the account when signed in (2026-12-17).
+    sendRadioHeart({ songId: s.songId, title: s.title, artist: s.artist, slug: s.slug, coverUrl: s.coverUrl ?? null }, on, stationRef.current);
     return on;
   }, [hearts]);
+  // Send this device's hearts once per visit and on sign-in; a signed-in listener gets their
+  // account's hearts from other devices merged into this device's list.
+  useEffect(() => {
+    let on = true;
+    const merge = (fromAccount: Heart[]) => {
+      if (!on || !fromAccount.length) return;
+      const local = readStore<Heart[]>(LS_HEARTS, []);
+      const have = new Set(local.map(h => h.songId));
+      const add = fromAccount.filter(h => h && h.songId && h.title && !have.has(h.songId));
+      if (!add.length) return;
+      const next = [...local, ...add].sort((a, b) => (b.at || 0) - (a.at || 0));
+      writeStore(LS_HEARTS, next);
+      setHearts(next);
+    };
+    syncRadioHearts(readStore<Heart[]>(LS_HEARTS, [])).then(merge);
+    const unsub = onSignedIn(() => syncRadioHearts(readStore<Heart[]>(LS_HEARTS, [])).then(merge));
+    return () => { on = false; unsub(); };
+  }, []);
   useEffect(() => {
     const onStorage = (e: StorageEvent) => { if (e.key === LS_HEARTS) setHearts(readStore<Heart[]>(LS_HEARTS, [])); };
     window.addEventListener("storage", onStorage);
