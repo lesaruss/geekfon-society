@@ -123,3 +123,47 @@ export async function claimRadioDevice(): Promise<void> {
     if (res.ok) ls?.setItem(LS_CLAIMED, uid);
   } catch { /* try again next visit */ }
 }
+
+// ---------- Radio hearts (Sean, 2026-12-17) ----------
+// Anyone can heart, no sign-in. Every heart is counted at /api/radio/hearts (the popularity signal
+// for a Top 10 or countdown); a signed-in listener's hearts are also saved to their account.
+// Team devices still send hearts but the counts leave them out.
+type HeartSong = { songId: string; title: string; artist: string; slug?: string; coverUrl?: string | null; at?: number };
+
+async function authHeader(): Promise<Record<string, string>> {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    return session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {};
+  } catch { return {}; }
+}
+
+export function sendRadioHeart(song: HeartSong, on: boolean, station: string): void {
+  (async () => {
+    try {
+      await fetch("/api/radio/hearts", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", ...(await authHeader()) },
+        body: JSON.stringify({ device: radioDeviceId(), song, on, station }),
+      });
+    } catch { /* best effort: the listener's own list is already saved */ }
+  })();
+}
+
+/** Sends this device's saved hearts; returns the account's hearts when signed in, else []. */
+export async function syncRadioHearts<T extends HeartSong>(local: T[]): Promise<T[]> {
+  try {
+    const res = await fetch("/api/radio/hearts", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...(await authHeader()) },
+      body: JSON.stringify({ device: radioDeviceId(), hearts: local.slice(0, 300) }),
+    });
+    const d = res.ok ? await res.json() : null;
+    return Array.isArray(d?.hearts) ? (d.hearts as T[]) : [];
+  } catch { return []; }
+}
+
+/** Calls back when someone signs in in this tab. Returns an unsubscribe. */
+export function onSignedIn(cb: () => void): () => void {
+  const { data } = supabase.auth.onAuthStateChange(e => { if (e === "SIGNED_IN") cb(); });
+  return () => data.subscription.unsubscribe();
+}
