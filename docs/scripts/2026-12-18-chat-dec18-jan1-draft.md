@@ -1,0 +1,534 @@
+# GeekFon group chat, Dec 18 2026 to Jan 1 2027 (DRAFT, word for word)
+
+Status at export (2026-12-18): every day below is a DRAFT in gfs_chat_days / gfs_chat_messages (Supabase fwbhwfxpncrsfhttimna). Nothing is approved or published. Ep 8 = Dec 18 and 19; Eps 9 to 12 = Dec 20 to Jan 1.
+Exported from the live tables so the next chat can read the full text. Times: LA (story time) and Eastern. Lines marked [NEW ws3] were added 2026-12-12 for the Dec 26 Real Dream streaming tie-in. Lines marked [PHOTO] carry a photo prompt.
+Review page: https://claude.ai/artifact/Sqdk7dYa7Mp5LG5duuPWa4
+
+
+## 2026-12-18
+
+- 00:00 LA / 03:00 ET, **LoLA**: IT'S OUT 💜🇯🇲🇵🇷 Stronger Together AND De Borinquen pa' Jamaica, everywhere, right now!!
+- 00:01 LA / 03:01 ET, **Roxanne**: I can't stop shaking 😭💜
+- 00:01 LA / 03:01 ET, **Riku**: it sounds right. it sounds like us
+- 00:02 LA / 03:02 ET, **Roxanne**: It opens my album. With you. I'm crying, Riku
+- 00:02 LA / 03:02 ET, **Riku**: i know. i can hear you through the wall
+- 00:03 LA / 03:03 ET, **Nilo Wave**: BRO. we're OUT 🇵🇷🇯🇲
+- 00:03 LA / 03:03 ET, **Likkle Bro**: we're out. i'm hungry
+- 00:04 LA / 03:04 ET, **Logan**: Two songs out on the same night. Proud of all four of you. Sleep.
+- 08:15 LA / 11:15 ET, **Nilo Wave**: heads up. my mom is going to call every one of you today
+- 08:15 LA / 11:15 ET, **Lex**: every one?
+- 08:16 LA / 11:16 ET, **Nilo Wave**: she has a list
+- 09:30 LA / 12:30 ET, **Roxanne**: Nilo's mom just called me to say Stronger Together made her cry in the car 😭💜
+- 10:45 LA / 13:45 ET, **Straight and Narrow**: She called the RV. Narrow answered. He said nothing for four minutes. She said he's a good listener.
+- 11:20 LA / 14:20 ET, **Logan**: Your mother called me.
+- 11:20 LA / 14:20 ET, **Nilo Wave**: what did she say jefe
+- 11:21 LA / 14:21 ET, **Logan**: Make sure you eat. Then she asked if I'm eating.
+- 11:21 LA / 14:21 ET, **Lex**: she called me twice
+- 12:30 LA / 15:30 ET, **LoLA** [PHOTO]: THE LESARUSS CREW IS HERE 🎥🎥🎥 real cameras. real cables. real headsets. I have never been happier
+  - Photo prompt: Studio C with a professional broadcast crew setting up: cameras on tripods aimed at the white cyc, cable runs taped to the floor, a crew member on a ladder adjusting a light, LoLA in the doorway in a headset she has clearly borrowed, beaming (tagged: none)
+- 12:32 LA / 15:32 ET, **Likkle Bro**: i have not touched a single cable
+- 12:32 LA / 15:32 ET, **Lex**: it's 12:32
+- 15:00 LA / 18:00 ET, **Likkle Bro**: two island party 6pm. kitchen. ital stew, rice and peas, festival
+- 15:00 LA / 18:00 ET, **Nilo Wave**: and from my side: arroz con gandules, jackfruit pernil, tostones. and my mom's pasteles. she sent a box
+- 15:01 LA / 18:01 ET, **LoLA**: Moving the party sign-up to the board 📋🎉
+- 18:40 LA / 21:40 ET, **LoLA** [PHOTO]: Two island party in full swing 🇯🇲🇵🇷 the crew is eating with us
+  - Photo prompt: The kitchen packed for a food party: pots of ital stew, rice and peas, tostones and pasteles on the counter, Likkle Bro and Nilo in aprons serving side by side, the LESARUSS crew in headsets holding plates, Roxanne laughing with Riku next to her for once (tagged: none)
+- 18:42 LA / 21:42 ET, **Roxanne**: Riku came out of their room for the party 🥹
+- 18:42 LA / 21:42 ET, **Riku**: for the tostones
+- 19:05 LA / 22:05 ET, **Likkle Sis**: where are the girls
+- 19:05 LA / 22:05 ET, **Lex**: patio. still
+- 19:06 LA / 22:06 ET, **LoLA**: Saving them four plates 🍽️
+- 23:55 LA / 02:55 ET, **Aoi (Shamanic Resin)**: last run. from the top
+- 23:55 LA / 02:55 ET, **Ren (Shamanic Resin)**: From the top.
+- 23:58 LA / 02:58 ET, **Logan**: Don't stop on my account.
+- 23:58 LA / 02:58 ET, **Momo (Shamanic Resin)**: how long have you been in the hall
+- 23:59 LA / 02:59 ET, **Logan**: Long enough. Go to bed. Tomorrow's yours.
+- 23:59 LA / 02:59 ET, **Likkle Sis**: the screens say 13. i'm just saying
+
+## 2026-12-19
+
+- 08:00 LA / 11:00 ET, **LoLA**: TELETHON DAY 📺🎶 Wrist timers ON. Hydrate. Breathe. I'm not crying yet
+- 08:02 LA / 11:02 ET, **Lex**: yet
+- 08:30 LA / 11:30 ET, **Likkle Bro**: the crew from LESARUSS brought snacks. i'm fine with all of this
+- 10:15 LA / 13:15 ET, **Aoi (Shamanic Resin)**: we're on the patio. we need the whole day
+- 10:16 LA / 13:16 ET, **Logan**: Take it. You're last.
+- 10:16 LA / 13:16 ET, **Momo (Shamanic Resin)**: last??
+- 10:17 LA / 13:17 ET, **Logan**: Last.
+- 17:45 LA / 20:45 ET, **LoLA** [PHOTO]: Studio B is a TV studio now and I have a desk 🥹 We go live at 6
+  - Photo prompt: Studio B turned into a small TV set: a desk with two chairs, Logan in a dark jacket straightening his cue cards, LoLA beside him in her headset, both glancing at matching wrist timers, LESARUSS crew cameras and a monitor showing the empty white room of Studio C (tagged: none)
+- 17:59 LA / 20:59 ET, **Logan**: Places.
+- 18:04 LA / 21:04 ET, **LoLA**: We are LIVE. Straight and Narrow, you're up first 🤠
+- 18:05 LA / 21:05 ET, **Straight and Narrow**: Narrow is ready. Narrow was ready at noon.
+- 18:07 LA / 21:07 ET, **LoLA**: Timer says 3:50. I'm checking on Mad Tings, you check the girls
+- 18:09 LA / 21:09 ET, **Logan**: Patio door is locked.
+- 18:09 LA / 21:09 ET, **Vera (Shamanic Resin)**: sorry!! focus mode
+- 18:10 LA / 21:10 ET, **LoLA**: LOGAN WHERE ARE YOU 40 SECONDS
+- 18:11 LA / 21:11 ET, **Logan**: Tripped over the RV hose. I'm fine. Coming.
+- 18:11 LA / 21:11 ET, **LoLA**: and go 😮‍💨
+- 18:22 LA / 21:22 ET, **Lex**: mad tings done. brixton baby in the white room. bro did the dance
+- 18:22 LA / 21:22 ET, **Likkle Bro**: i always do the dance
+- 18:35 LA / 21:35 ET, **Nilo Wave**: Así, Así with my favorite feature. Lex said just this once. Lex is smiling. Lex can't hide it 💛
+- 18:36 LA / 21:36 ET, **Lex**: just this once
+- 18:36 LA / 21:36 ET, **Likkle Sis**: he said it twice so it counts as twice
+- 18:48 LA / 21:48 ET, **Riku**: make my body move done. i moved. a little
+- 18:48 LA / 21:48 ET, **LoLA**: RIKU DANCED ON TELEVISION 😭
+- 19:02 LA / 22:02 ET, **Roxanne** [PHOTO]: Stronger Together, live, with Riku next to me. I kept the one bell 💜
+  - Photo prompt: The white room of Studio C during a live take: Roxanne at the mic in soft light, Riku beside her at a small rig with a single sleigh bell hanging from the mic stand, LESARUSS crew camera in the foreground (tagged: none)
+- 19:03 LA / 22:03 ET, **LoLA**: Okay Logan. When are you gonna play
+- 19:03 LA / 22:03 ET, **Logan**: I'm hosting.
+- 19:04 LA / 22:04 ET, **LoLA**: You've been hosting for an hour. Girls, are you coming?
+- 19:05 LA / 22:05 ET, **Ren (Shamanic Resin)**: ten more minutes
+- 19:05 LA / 22:05 ET, **LoLA**: I can't even check on you, I'm on camera 😩
+- 19:09 LA / 22:09 ET, **Logan**: And coming up next.
+- 19:09 LA / 22:09 ET, **LoLA**: ...it's YOU?? 😱
+- 19:10 LA / 22:10 ET, **Logan**: It's me.
+- 19:16 LA / 22:16 ET, **Likkle Bro**: I NEED A SYSTEM. LIVE. the whole house is dancing
+- 19:16 LA / 22:16 ET, **Nilo Wave**: JEFE 🔥🔥
+- 19:17 LA / 22:17 ET, **Lex**: alright. alright. he can sing
+- 19:18 LA / 22:18 ET, **LoLA**: I knew it. I KNEW it 🥹
+- 19:21 LA / 22:21 ET, **Logan**: Girls.
+- 19:21 LA / 22:21 ET, **Aoi (Shamanic Resin)**: we're ready.
+- 19:22 LA / 22:22 ET, **Straight and Narrow**: Aoi has Narrow's guitar. Narrow handed it to her himself. Somebody write that down.
+- 19:22 LA / 22:22 ET, **Lex**: writing it down
+- 19:30 LA / 22:30 ET, **LoLA** [PHOTO]: Hasta La Vista Maybe 🤍
+  - Photo prompt: The white room during Shamanic Resin's performance: Ren at the center mic mid-song, Aoi playing Narrow's guitar, Momo at the drums, Vera on her repaired keytar, all four in a new darker, rockier look; the rest of the house watching on the monitor in Studio B, frozen (tagged: none)
+- 19:34 LA / 22:34 ET, **Straight and Narrow**: Narrow just said "wow." Out loud. Second time ever.
+- 19:34 LA / 22:34 ET, **Roxanne**: Nobody in Studio B is talking. Nobody 😭💜
+- 19:35 LA / 22:35 ET, **Riku**: that's the record
+- 19:35 LA / 22:35 ET, **Likkle Sis**: i'm crying. bro is crying. bro says he's not crying
+- 19:36 LA / 22:36 ET, **Likkle Bro**: i'm not crying
+- 19:37 LA / 22:37 ET, **Ren (Shamanic Resin)**: thank you. all of you. really
+- 19:38 LA / 22:38 ET, **Logan**: That's who you are now. Proud of you.
+- 21:00 LA / 00:00 ET, **Logan**: One more thing. Everyone goes home tomorrow. Family, rest, the holidays. No work until the new year.
+- 21:01 LA / 00:01 ET, **LoLA**: Not even a little bit of work??
+- 21:01 LA / 00:01 ET, **Logan**: No.
+- 21:02 LA / 00:02 ET, **Nilo Wave**: my mom is going to be so happy 💛
+- 21:02 LA / 00:02 ET, **Riku**: noted
+- 23:40 LA / 02:40 ET, **Likkle Sis**: the screens say 12 now
+- 23:41 LA / 02:41 ET, **Lex**: go to sleep
+
+## 2026-12-20
+
+- 07:02 LA / 10:02 ET, **Logan**: Morning. Rides and flights are in LoLA's sheet. Check your name, check your time.
+- 07:04 LA / 10:04 ET, **LoLA**: Sheet is PINNED 📌 every ride, every gate, every terminal. If you miss a flight it is not on the sheet, it is on you 😌
+- 07:06 LA / 10:06 ET, **Lex**: lola. we leave at 11. is that on the sheet
+- 07:06 LA / 10:06 ET, **LoLA**: it is on the sheet
+- 07:07 LA / 10:07 ET, **Lex**: ok. it is on the sheet
+- 07:20 LA / 10:20 ET, **Likkle Bro**: has anyone seen my other shoe
+- 07:21 LA / 10:21 ET, **Likkle Sis**: it is on your foot
+- 07:21 LA / 10:21 ET, **Likkle Bro**: that is the first shoe
+- 07:21 LA / 10:21 ET, **Likkle Sis**: bro
+- 07:40 LA / 10:40 ET, **Nilo Wave**: my ride is here 🚗 my mom has texted four times asking if I have eaten. I am standing in the driveway eating a tostón 💛
+- 07:55 LA / 10:55 ET, **Aoi (Shamanic Resin)**: the girls are packed. we are in the van. nobody has said a word since the gate 🌸
+- 08:00 LA / 11:00 ET, **Ren (Shamanic Resin)**: we said it. we said it in the kitchen. it is fine
+- 08:05 LA / 11:05 ET, **Momo (Shamanic Resin)**: i left my headphones. never mind. found them
+- 08:20 LA / 11:20 ET, **Vera (Shamanic Resin)**: seoul by tomorrow. i can't feel my feet. is that normal
+- 08:22 LA / 11:22 ET, **Aoi (Shamanic Resin)**: it is the van
+- 08:30 LA / 11:30 ET, **Roxanne**: Tokyo bound ✈️ Logan, thank you for everything. All of you. I mean it 💜
+- 08:31 LA / 11:31 ET, **Riku**: thank you. noted. see you in the new year
+- 08:32 LA / 11:32 ET, **LoLA**: Riku wrote a WHOLE SENTENCE 🥹
+- 08:40 LA / 11:40 ET, **Straight and Narrow**: RV is packed. Narrow is at the wheel. He has not said where we are going. We are going to Florida.
+- 08:41 LA / 11:41 ET, **Lex**: how does he know the way
+- 08:41 LA / 11:41 ET, **Straight and Narrow**: He does not. There is a GPS. He does not trust it.
+- 09:10 LA / 12:10 ET, **LoLA**: The crew is wrapping cables. They told me the whole broadcast went out for the Foundation and the phone lines never stopped. I am not crying 🥹📺
+- 09:11 LA / 12:11 ET, **Lex**: yet
+- 09:12 LA / 12:12 ET, **LoLA**: LEX
+- 10:00 LA / 13:00 ET, **LoLA** [PHOTO]: Last photo on the front steps. Everyone, bags and all 🥹 safe travels, family 📸
+  - Photo prompt: The front steps of the Los Angeles house on a bright winter morning: Logan in a dark jacket and LoLA in pink beside a pile of suitcases and an RV parked behind, with Shamanic Resin (Aoi, Ren, Momo, Vera), Roxanne, Riku, Lex, Likkle Sis, Likkle Bro, Nilo Wave and Straight and Narrow squeezed together on the steps, everyone smiling and waving, taken by a production crew camera on a tripod from the lawn. Everyone has exactly two arms and two hands, no phone visible, flat cel-shaded anime comic style. (tagged: roxanne, riku, lex-from-brixton, nilo-wave, likkle-bro, likkle-sis, straight-and-narrow, aoi, ren, momo, vera)
+- 10:05 LA / 13:05 ET, **Logan**: Good. Go home. Rest.
+- 10:20 LA / 13:20 ET, **Nilo Wave**: jefe, you are staying?
+- 10:21 LA / 13:21 ET, **Logan**: Studio B first. Then home to my family. Tomorrow.
+- 10:22 LA / 13:22 ET, **LoLA**: I am at my parents' in forty minutes. My mom has been cooking since Thursday. She says I look tired. I hosted a live broadcast
+- 13:30 LA / 16:30 ET, **Lex**: wheels up. heathrow by morning. bro is asleep on my shoulder
+- 13:31 LA / 16:31 ET, **Likkle Sis**: he drools
+- 13:31 LA / 16:31 ET, **Likkle Bro**: i do not
+- 15:10 LA / 18:10 ET, **Straight and Narrow**: Day one of the road. Narrow ate a whole bag of pistachios. Plant-based. Allowed. Somebody tell him it is allowed.
+- 16:40 LA / 19:40 ET, **Roxanne**: Layover. Snow in the window. I keep checking my phone to see if anyone needs me. Nobody does. It is wonderful and weird 💜
+- 16:41 LA / 19:41 ET, **Logan**: That is the point.
+- 19:30 LA / 22:30 ET, **Nilo Wave**: landed in Orlando 💛 my mom is at the gate with a sign. a sign. it says NILO 🇵🇷 like I would miss her
+- 20:30 LA / 23:30 ET, **Logan**: Check-in. Proud of every one of you. No songs, no sessions, no lyric notebooks. Rest is the assignment. Back on the fourth of January. Not before.
+- 21:15 LA / 00:15 ET, **LoLA**: first night of the timelapse. I left the house cams on. empty living room, empty studios, the whole house asleep 🏠 the screens still say 11
+
+## 2026-12-21
+
+- 07:15 LA / 10:15 ET, **Aoi (Shamanic Resin)**: we landed in Seoul!! 🌸 it is already tomorrow here and it is FREEZING
+- 07:16 LA / 10:16 ET, **Ren (Shamanic Resin)**: my grandmother met us at arrivals with four scarves
+- 07:17 LA / 10:17 ET, **Momo (Shamanic Resin)**: she put one on me before hello
+- 07:17 LA / 10:17 ET, **Vera (Shamanic Resin)**: she put one on the keytar case. it has a scarf
+- 07:40 LA / 10:40 ET, **LoLA**: Good morning from my childhood bedroom 😭 same glow stars on the ceiling. My mom made plant-based waffles. She looked it up. I almost cried
+- 07:41 LA / 10:41 ET, **Roxanne**: LoLA!! 💜 that is the sweetest thing
+- 08:30 LA / 11:30 ET, **Lex**: london is grey. i love it. my mum made me eat three plates before i had taken my coat off
+- 08:31 LA / 11:31 ET, **Likkle Sis**: my abuela has a list of everything she is feeding me. she checked it twice. nothing with a face
+- 08:32 LA / 11:32 ET, **Likkle Bro**: mine is making rice and peas on a monday. she only does that on sundays. so she is celebrating
+- 09:10 LA / 12:10 ET, **Nilo Wave**: pasteles in the kitchen like a factory. I am on tostón duty. dad called to say he is proud. then he asked if there was food 😂
+- 10:00 LA / 13:00 ET, **Straight and Narrow**: Day two on the road. Narrow has said Georgia. That is his entire speech for the state.
+- 10:01 LA / 13:01 ET, **Lex**: iconic
+- 11:20 LA / 14:20 ET, **Riku**: home. quiet. good
+- 11:21 LA / 14:21 ET, **LoLA**: RIKU HOME QUIET GOOD 🥹 a full review
+- 11:30 LA / 14:30 ET, **Roxanne**: Tokyo is so bright. Everything glows and I am in my pajamas by three 💜
+- 13:00 LA / 16:00 ET, **LoLA**: Fun fact: I left the house cams on for a holiday timelapse. Empty living room, empty studios, a snow globe of nothing. I am obsessed 📹
+- 13:02 LA / 16:02 ET, **Logan**: Turn them off. Nobody needs to watch an empty house.
+- 13:03 LA / 16:03 ET, **LoLA**: it is a TIMELAPSE. a house sleeping. it will be so cute
+- 13:05 LA / 16:05 ET, **Logan**: Fine. Leave them on. We will want to see the house when we are back.
+- 14:40 LA / 17:40 ET, **LoLA**: Logan's status says IN THE LAB 🔬
+- 14:41 LA / 17:41 ET, **LoLA**: LOGAN. you said no work
+- 14:44 LA / 17:44 ET, **Logan**: It is not work. It is mine.
+- 14:44 LA / 17:44 ET, **Lex**: it is a song
+- 14:45 LA / 17:45 ET, **Logan**: It is not a song yet.
+- 14:45 LA / 17:45 ET, **Nilo Wave**: it is a song 😂
+- 14:46 LA / 17:46 ET, **Logan**: Eat something. All of you.
+- 17:10 LA / 20:10 ET, **Aoi (Shamanic Resin)**: grandmother says we eat at her table at six every night until we leave. nobody argues 🌸
+- 17:10 LA / 20:10 ET, **Ren (Shamanic Resin)**: nobody argues with her
+- 18:00 LA / 21:00 ET, **Likkle Bro**: sis and i are on the sofa. nan is asleep on the other sofa. the tv is on mute. best night of the year
+- 18:01 LA / 21:01 ET, **Likkle Sis**: nan snores in key
+- 19:40 LA / 22:40 ET, **Logan**: Check-in. Everyone in one piece? Thumbs up if you are home.
+- 19:41 LA / 22:41 ET, **Roxanne**: 👍💜
+- 19:41 LA / 22:41 ET, **Lex**: 👍
+- 19:42 LA / 22:42 ET, **Nilo Wave**: 👍💛
+- 19:42 LA / 22:42 ET, **Riku**: 👍
+- 19:43 LA / 22:43 ET, **Aoi (Shamanic Resin)**: 👍 all four 🌸
+- 19:44 LA / 22:44 ET, **Straight and Narrow**: Florida. Narrow says thumbs. Narrow demonstrated.
+- 20:30 LA / 23:30 ET, **Logan**: Good. Sleep. Tomorrow is not an assignment either.
+- 21:20 LA / 00:20 ET, **LoLA**: night two of the timelapse. quiet house. the screens say 10 🌙
+
+## 2026-12-22
+
+- 06:50 LA / 09:50 ET, **LoLA**: Weather alert for LA tomorrow night. Big storm, rare. My mom made me promise to stay inside. I told her I am not a cat
+- 07:30 LA / 10:30 ET, **Straight and Narrow**: Davie, Florida. Narrow's family asked what Narrow does for a living. Narrow said music. They asked what else.
+- 07:31 LA / 10:31 ET, **Lex**: what else
+- 07:31 LA / 10:31 ET, **Straight and Narrow**: He said more music.
+- 08:00 LA / 11:00 ET, **Nilo Wave**: we are folding the pasteles. I am the folder. my mom says my folds look like confessions 😭
+- 08:01 LA / 11:01 ET, **Likkle Sis**: what does that mean
+- 08:02 LA / 11:02 ET, **Nilo Wave**: crooked and full of secrets 💛
+- 09:00 LA / 12:00 ET, **Roxanne**: Tokyo does Christmas Eve as a date night. Every café is full of couples. I am on a bench with a plant-based strawberry cake, alone, perfectly happy 💜🍰
+- 09:01 LA / 12:01 ET, **Riku**: i know the café. second floor. eat the corner
+- 09:02 LA / 12:02 ET, **Roxanne**: Riku knows every café in Japan 😭
+- 10:20 LA / 13:20 ET, **Aoi (Shamanic Resin)**: we helped grandmother wrap gifts. momo's wrapping looks like a crime scene 🌸
+- 10:21 LA / 13:21 ET, **Momo (Shamanic Resin)**: it is modern
+- 10:21 LA / 13:21 ET, **Vera (Shamanic Resin)**: it is tape
+- 12:00 LA / 15:00 ET, **Lex**: my mum put a bowl of fruit on every flat surface. is this normal. is it a trap
+- 15:00 LA / 18:00 ET, **Likkle Bro**: christmas jumper count is 4 and it is the 22nd
+- 17:30 LA / 20:30 ET, **LoLA**: Counting down to Christmas 🎄 and the other countdown. The timelapse says 9
+- 17:31 LA / 20:31 ET, **Lex**: lola
+- 17:31 LA / 20:31 ET, **LoLA**: I am just saying it is STILL ticking even when we are gone
+- 17:35 LA / 20:35 ET, **Logan**: It is a clock. Clocks tick.
+- 17:36 LA / 20:36 ET, **Likkle Sis**: who set it though
+- 17:37 LA / 20:37 ET, **Logan**: Enjoy your family.
+- 20:45 LA / 23:45 ET, **Logan**: Check-in. Storm in LA tomorrow night. LoLA, if the cams drop, let them. Nobody goes near the house. Everyone else: stay warm, eat well.
+- 21:10 LA / 00:10 ET, **LoLA**: copy that. 9 on the screens. sleep tight little house 🏠
+
+## 2026-12-23
+
+- 08:00 LA / 11:00 ET, **Aoi (Shamanic Resin)**: it is snowing in seoul 🌸 grandmother says it is a good sign. i asked for what. she said for everything
+- 09:20 LA / 12:20 ET, **Straight and Narrow**: Narrow played the sad Christmas one for his family. His mom cried. His dad cried. Narrow looked at the floor. Somebody tell him it worked.
+- 09:21 LA / 12:21 ET, **Lex**: it worked
+- 09:22 LA / 12:22 ET, **Straight and Narrow**: He says thank you. He did not say it.
+- 11:00 LA / 14:00 ET, **LoLA**: STORM WATCH ⛈️ LA is getting rain like it forgot how. I have blankets, a flashlight and the timelapse. I am a professional
+- 13:30 LA / 16:30 ET, **Nilo Wave**: pasteles done. two hundred. that is not a typo 💛
+- 14:00 LA / 17:00 ET, **Likkle Bro**: we made a plant-based trifle. nan said it is too much. she is eating it
+- 18:10 LA / 21:10 ET, **LoLA**: rain on the cam is SO cinematic 📹 the front porch looks like a movie
+- 19:30 LA / 22:30 ET, **LoLA**: wind is wild. the palm outside the studio is doing a dance
+- 20:15 LA / 23:15 ET, **Logan**: Everyone inside? LoLA, away from the windows.
+- 20:16 LA / 23:16 ET, **LoLA**: I am in a blanket fort. it is a good fort
+- 20:58 LA / 23:58 ET, **LoLA**: backyard cam just went to static
+- 21:00 LA / 00:00 ET, **LoLA**: not black static. brown static?? is that a thing
+- 21:01 LA / 00:01 ET, **Lex**: it is mud on the lens
+- 21:01 LA / 00:01 ET, **LoLA**: it is mounted on the fence. who throws mud at a fence
+- 21:02 LA / 00:02 ET, **Logan**: Storm. It will clear.
+- 21:40 LA / 00:40 ET, **LoLA**: all the other cams are fine. studio, porch, living room. the screens say 8
+- 21:41 LA / 00:41 ET, **Logan**: Go to sleep, LoLA.
+- 22:15 LA / 01:15 ET, **Likkle Sis**: it is 6 in the morning in london and you are typing about mud. thank you for the content
+- 22:16 LA / 01:16 ET, **Logan**: Check-in. Everyone safe. Merry Christmas Eve tomorrow. Sleep.
+
+## 2026-12-24
+
+- 03:40 LA / 06:40 ET, **LoLA**: woke up to a door cam ping. 3:33 AM. motion. the clip is eleven seconds of porch. the porch light flickers. and one very long shadow
+- 03:41 LA / 06:41 ET, **LoLA**: it is tall
+- 03:43 LA / 06:43 ET, **Logan**: Raccoon.
+- 03:44 LA / 06:44 ET, **LoLA**: Logan.
+- 03:44 LA / 06:44 ET, **Logan**: Tall raccoon.
+- 03:45 LA / 06:45 ET, **LoLA**: in LA?
+- 03:45 LA / 06:45 ET, **Logan**: Deer.
+- 03:46 LA / 06:46 ET, **LoLA**: 🫤
+- 07:00 LA / 10:00 ET, **Roxanne**: Christmas Eve in Tokyo: the whole city lines up for the same holiday bucket, it is a tradition. I am eating a convenience store plant sandwich with a bow on it 💜🎄
+- 07:01 LA / 10:01 ET, **Riku**: respect the sandwich
+- 08:30 LA / 11:30 ET, **Nilo Wave**: Nochebuena!! my mom made jackfruit pernil for the whole street. the whole street. I am sweating 💛
+- 10:00 LA / 13:00 ET, **Lex**: christmas eve in brixton. sorrel on the stove. the whole house smells like cloves
+- 10:02 LA / 13:02 ET, **Likkle Sis**: sorrel with ginger. do not argue
+- 12:00 LA / 15:00 ET, **Aoi (Shamanic Resin)**: christmas eve in seoul is for couples so we have decided we are each other's couple 🌸
+- 12:01 LA / 15:01 ET, **Ren (Shamanic Resin)**: it is a vera and keytar situation
+- 12:01 LA / 15:01 ET, **Vera (Shamanic Resin)**: i am in a throuple with the keytar
+- 14:00 LA / 17:00 ET, **Straight and Narrow**: Narrow's mom made a nut roast. Narrow had seconds. That is a Christmas miracle in this family.
+- 16:00 LA / 19:00 ET, **Logan**: Merry Christmas Eve. I am at the table with my family. My mother wants to know who all of you are. I said you are my colleagues. She said that is not a word for people you text this much.
+- 16:01 LA / 19:01 ET, **LoLA**: 🥹🥹🥹
+- 16:02 LA / 19:02 ET, **Logan**: I am putting the phone down now.
+- 18:00 LA / 21:00 ET, **LoLA** [PHOTO]: Merry Christmas Eve from my family's living room 🎄 my cousins are making me do the telethon dance
+  - Photo prompt: LoLA in a matching bright holiday sweater in her parents' cozy Los Angeles living room beside a decorated Christmas tree, laughing, with two young cousins in sweaters mid-dance beside her; plant-based cookies on a plate on the table, string lights glowing. LoLA has exactly two arms and two hands, no phone visible, flat cel-shaded anime comic style. (tagged: none)
+- 20:50 LA / 23:50 ET, **Likkle Bro**: santa is not real. the cookies are in the bin. nan ate them
+- 21:10 LA / 00:10 ET, **LoLA**: just checked the timelapse. all good. the screens say 7 ✨
+- 21:20 LA / 00:20 ET, **Logan**: Check-in. Merry Christmas, team. Good night.
+
+## 2026-12-25
+
+- 05:00 LA / 08:00 ET, **LoLA**: MERRY CHRISTMAS 🎄🎁 I love every single one of you. I am wearing the pajamas. you know the ones
+- 05:05 LA / 08:05 ET, **Aoi (Shamanic Resin)**: merry christmas!!! 🌸 it is night here and we are all up
+- 05:10 LA / 08:10 ET, **Ren (Shamanic Resin)**: it is 10 pm. but merry christmas
+- 05:30 LA / 08:30 ET, **Logan**: Merry Christmas. Thank you for this year. Eat well.
+- 06:00 LA / 09:00 ET, **Nilo Wave**: lex sent me a gift. a very serious notebook 💛
+- 06:01 LA / 09:01 ET, **Lex**: i said it is for lyrics. not for jokes. he will put jokes in it
+- 06:02 LA / 09:02 ET, **Nilo Wave**: it is already jokes
+- 07:30 LA / 10:30 ET, **Riku**: my mother gave me a scarf. it is red. i wore it
+- 07:31 LA / 10:31 ET, **LoLA**: RIKU WORE A SCARF AND TOLD US 🥹
+- 08:00 LA / 11:00 ET, **Straight and Narrow**: Gift swap in the RV. Straight gave Narrow socks. Narrow gave Straight socks. They are the same socks.
+- 09:00 LA / 12:00 ET, **Roxanne**: Tokyo Christmas morning. Snow, and a light I cannot describe. I am calling my mother 💜
+- 11:00 LA / 14:00 ET, **Likkle Sis**: nan's present to me: a bobble hat. she says it is so i do not catch a cold. it is very big
+- 11:01 LA / 14:01 ET, **Likkle Bro**: she got me the same hat. it is a duo hat
+- 12:00 LA / 15:00 ET, **Likkle Bro** [PHOTO]: the duo hats 🎄 nan insisted
+  - Photo prompt: Two siblings side by side at a Brixton family table in matching oversized knitted bobble hats, a woman's hands setting down a plant-based Christmas spread of rice and peas, roasted vegetables and a trifle, string lights, warm kitchen. Likkle Sis and Likkle Bro each have exactly two arms and two hands, no phone visible, flat cel-shaded anime comic style. (tagged: likkle-bro, likkle-sis)
+- 14:00 LA / 17:00 ET, **Vera (Shamanic Resin)**: the keytar got a mini scarf from grandmother. i am not joking
+- 14:01 LA / 17:01 ET, **Aoi (Shamanic Resin)**: it is cute 🌸
+- 16:30 LA / 19:30 ET, **LoLA**: okay. the cam. the Studio C lights are ON. they were off this morning. I checked three times
+- 16:32 LA / 19:32 ET, **Logan**: Timer. I set a holiday timer on Studio C.
+- 16:32 LA / 19:32 ET, **LoLA**: you did not
+- 16:33 LA / 19:33 ET, **Logan**: It is possible I did.
+- 16:35 LA / 19:35 ET, **LoLA**: LOGAN. the lights have a blue tint?? I do not think a holiday timer does that
+- 16:36 LA / 19:36 ET, **Logan**: I will look into it.
+- 17:10 LA / 20:10 ET, **LoLA**: also the number did not tick. 7 yesterday. 7 today. the countdown took Christmas off 🎄
+- 17:11 LA / 20:11 ET, **Likkle Sis**: even the countdown?
+- 17:11 LA / 20:11 ET, **Logan**: Good for the countdown.
+- 19:00 LA / 22:00 ET, **Nilo Wave**: mom made me say grace in two languages. I got through it. barely 💛
+- 20:30 LA / 23:30 ET, **Logan**: Closing out Christmas. Thank you for being the best crew I could have asked for. Tomorrow is for sleeping.
+- 21:15 LA / 00:15 ET, **LoLA**: timelapse update: Studio C lights are STILL on. nobody can tell me why 🫥 the screens say 7
+
+## 2026-12-26
+
+- 06:30 LA / 09:30 ET, **Lex**: boxing day. the entire country is on a sofa. i am on a sofa. this is the national sport
+- 06:40 LA / 09:40 ET, **LoLA** [NEW ws3]: REAL DREAM IS ON EVERY STREAMING APP TODAY 🥹🌸 the whole album. the one that started it. go
+- 06:42 LA / 09:42 ET, **Lex** [NEW ws3]: on in the kitchen. mum is nodding along
+- 06:45 LA / 09:45 ET, **Aoi (Shamanic Resin)** [NEW ws3]: grandmother found it on her phone by herself. she has played track one three times 🌸
+- 06:46 LA / 09:46 ET, **Ren (Shamanic Resin)** [NEW ws3]: the old us. still sounds good
+- 07:00 LA / 10:00 ET, **Likkle Bro**: how many plates have you had
+- 07:01 LA / 10:01 ET, **Lex**: it is boxing day. we do not count
+- 07:30 LA / 10:30 ET, **Aoi (Shamanic Resin)**: grandmother took us to a street market. the girls are in a line for tteokbokki. plant-based stall. she checked 🌸
+- 08:00 LA / 11:00 ET, **Riku**: i have started writing again. small. quiet. nobody ask
+- 08:01 LA / 11:01 ET, **Roxanne**: I will not ask 💜
+- 08:01 LA / 11:01 ET, **LoLA**: I will not either 🤐
+- 09:30 LA / 12:30 ET, **Nilo Wave**: day after christmas. my mom is turning the leftovers into new food. it is a cycle. it is beautiful 💛
+- 10:00 LA / 13:00 ET, **Straight and Narrow**: Passing through Alabama. Narrow said huh. That is two words in two days. He is on a roll.
+- 11:20 LA / 14:20 ET, **LoLA**: okay I need everyone calm. a CRATE showed up on the front porch of the house. wooden. big. unmarked
+- 11:21 LA / 14:21 ET, **LoLA**: no courier. no truck. the cam just cuts, and then there is a crate
+- 11:22 LA / 14:22 ET, **Logan**: Do not touch it.
+- 11:22 LA / 14:22 ET, **LoLA**: I am in LA. I cannot touch it. I am a person watching a crate
+- 11:23 LA / 14:23 ET, **Lex**: what is in it
+- 11:23 LA / 14:23 ET, **LoLA**: IT HAS NO LABEL. no signature, no return address
+- 11:24 LA / 14:24 ET, **Likkle Bro**: could be merch. humble cabbage. surprise
+- 11:25 LA / 14:25 ET, **LoLA**: it is not Humble Cabbage. Humble Cabbage uses boxes. this is a CRATE. with ROPE
+- 11:26 LA / 14:26 ET, **Logan**: Leave it where it is. We will deal with it when we are back.
+- 11:27 LA / 14:27 ET, **LoLA**: when we are back?? it is DECEMBER 26
+- 11:28 LA / 14:28 ET, **Logan**: Then in six days. Rest.
+- 12:10 LA / 15:10 ET, **Nilo Wave**: in my head it is a pinata
+- 14:00 LA / 17:00 ET, **Vera (Shamanic Resin)**: grandmother is making us watch a drama marathon. sixteen episodes. we are on episode nine of the first one
+- 14:01 LA / 17:01 ET, **Momo (Shamanic Resin)**: someone is about to cry. it is me
+- 16:00 LA / 19:00 ET, **Roxanne** [PHOTO]: Tokyo lights tonight 💜 I wish you were all here
+  - Photo prompt: Roxanne taking a front-camera selfie on a bridge over a river in Tokyo at night, upright portrait framing, her arm reaching toward the lens from the lower frame corner, winter coat and scarf, glowing city lights and soft snow behind her, no phone visible, no one else in frame. Exactly two arms and two hands, flat cel-shaded anime comic style. (tagged: roxanne)
+- 19:30 LA / 22:30 ET, **Logan**: Check-in. Everyone fed? LoLA, the crate stays shut. Nobody goes near it. That is not a request.
+- 19:31 LA / 22:31 ET, **LoLA**: yes boss
+- 19:32 LA / 22:32 ET, **Logan**: LoLA.
+- 19:32 LA / 22:32 ET, **LoLA**: yes, Logan.
+- 21:30 LA / 00:30 ET, **LoLA**: timelapse says 6 🌙 the crate is just sitting there. polite.
+
+## 2026-12-27
+
+- 07:00 LA / 10:00 ET, **Nilo Wave**: christmas hangover!! I am wearing the same sweater for the third day and it is still the right call 💛
+- 08:00 LA / 11:00 ET, **Lex**: on the third day of christmas my mum gave me a second dinner
+- 09:30 LA / 12:30 ET, **Ren (Shamanic Resin)**: i wrote a bridge on a napkin at grandmother's table. she folded it into her purse. she says it is a keepsake. it is not for anyone
+- 09:31 LA / 12:31 ET, **Aoi (Shamanic Resin)**: it is for us
+- 09:31 LA / 12:31 ET, **Ren (Shamanic Resin)**: it is a napkin
+- 11:00 LA / 14:00 ET, **Likkle Bro**: in london it is dark at four. this is not a complaint. this is a lifestyle
+- 11:01 LA / 14:01 ET, **Likkle Sis**: it is a complaint
+- 13:30 LA / 16:30 ET, **LoLA**: okay okay okay. the entry cam. the crew jackets are on the hooks by the front door. one hook is empty
+- 13:31 LA / 16:31 ET, **LoLA**: everyone check yours. who has their jacket
+- 13:32 LA / 16:32 ET, **Lex**: i am wearing mine
+- 13:32 LA / 16:32 ET, **Nilo Wave**: wearing it 💛
+- 13:32 LA / 16:32 ET, **Likkle Bro**: wearing it. sis too
+- 13:32 LA / 16:32 ET, **Likkle Sis**: wearing it
+- 13:33 LA / 16:33 ET, **Roxanne**: Mine is in my suitcase 💜
+- 13:33 LA / 16:33 ET, **Riku**: on a hook in my room. in japan
+- 13:34 LA / 16:34 ET, **Aoi (Shamanic Resin)**: all four in seoul. we counted 🌸
+- 13:34 LA / 16:34 ET, **Straight and Narrow**: Both here. In the RV. On Narrow. On Straight. Narrow slept in his.
+- 13:35 LA / 16:35 ET, **Logan**: Mine is on my chair.
+- 13:35 LA / 16:35 ET, **LoLA**: mine is on ME
+- 13:36 LA / 16:36 ET, **Lex**: so whose is gone
+- 13:37 LA / 16:37 ET, **LoLA**: there are no more jackets. everyone has theirs. there is a hook with a hanger and no jacket and I do not know whose hook it is
+- 13:38 LA / 16:38 ET, **Logan**: I will check on the first.
+- 13:38 LA / 16:38 ET, **LoLA**: LOGAN. THERE IS A MISSING JACKET
+- 13:39 LA / 16:39 ET, **Logan**: A hanger fell. Hangers fall.
+- 13:40 LA / 16:40 ET, **Lex**: logan
+- 15:00 LA / 18:00 ET, **Straight and Narrow**: Narrow wants it on the record that he did not take a jacket that is not his. He wishes everyone to know.
+- 17:00 LA / 20:00 ET, **Momo (Shamanic Resin)**: i am sleeping in my jacket tonight. just in case
+- 20:20 LA / 23:20 ET, **Logan**: Check-in. Nobody panic about a hanger. Every jacket is accounted for. LoLA, close the cam app and go to sleep.
+- 20:21 LA / 23:21 ET, **LoLA**: I will close it after one more look
+- 20:22 LA / 23:22 ET, **Logan**: LoLA.
+- 20:22 LA / 23:22 ET, **LoLA**: ONE more look
+- 21:10 LA / 00:10 ET, **LoLA**: 5 on the screens ⏳ and the crate is still there. sitting. politely.
+
+## 2026-12-28
+
+- 06:00 LA / 09:00 ET, **LoLA**: GOOD MORNING 🌞 only 4 on the screens now
+- 06:02 LA / 09:02 ET, **Likkle Bro**: is it a surprise from logan
+- 06:03 LA / 09:03 ET, **Logan**: No.
+- 06:03 LA / 09:03 ET, **Likkle Bro**: is it a surprise from the crew
+- 06:04 LA / 09:04 ET, **Logan**: No.
+- 06:04 LA / 09:04 ET, **Likkle Sis**: is it a surprise from lola
+- 06:05 LA / 09:05 ET, **LoLA**: I WISH. I would have done balloons 🎈
+- 06:10 LA / 09:10 ET, **Ren (Shamanic Resin)**: is it a game. a game we do not know we are in
+- 06:11 LA / 09:11 ET, **Momo (Shamanic Resin)**: that would be the worst game
+- 06:20 LA / 09:20 ET, **Lex**: logan. real talk. what is it
+- 06:30 LA / 09:30 ET, **Logan**: I do not know.
+- 06:30 LA / 09:30 ET, **Logan**: The clock is not mine. The crate is not mine. The jacket is not mine. I will know more on the first.
+- 06:31 LA / 09:31 ET, **LoLA**: you are being very calm about this
+- 06:32 LA / 09:32 ET, **Logan**: I am being calm about this on purpose.
+- 06:33 LA / 09:33 ET, **Roxanne**: Logan, you are allowed to be nervous 💜
+- 06:34 LA / 09:34 ET, **Logan**: I am not nervous. I am being thoughtful.
+- 06:35 LA / 09:35 ET, **Nilo Wave**: jefe has a thoughtful face. I can hear it 🫡
+- 08:00 LA / 11:00 ET, **Riku**: the clock has my fingerprints on it. i tried to delete it. it would not go. just noting
+- 09:00 LA / 12:00 ET, **Straight and Narrow**: Narrow thinks it is a ghost. Narrow does not believe in ghosts. Narrow believes in this one.
+- 10:30 LA / 13:30 ET, **Aoi (Shamanic Resin)**: new idea. we stop theorizing. it is christmas week. we drink hot tea and trust Logan 🌸
+- 10:31 LA / 13:31 ET, **Logan**: Thank you, Aoi.
+- 10:32 LA / 13:32 ET, **Aoi (Shamanic Resin)**: always 🌸
+- 12:00 LA / 15:00 ET, **Nilo Wave**: my mom wants to know who set the clock. I told her nobody knows. she said someone knows and went back to cooking
+- 15:00 LA / 18:00 ET, **Likkle Sis**: four days. then everyone is back. and logan opens the door and it is a bouncy castle
+- 15:01 LA / 18:01 ET, **Likkle Bro**: that would be the best outcome
+- 17:00 LA / 20:00 ET, **Vera (Shamanic Resin)**: grandmother's neighbors saw us on the telethon feed. we are doing karaoke in a stranger's living room tomorrow 🎤
+- 17:01 LA / 20:01 ET, **Aoi (Shamanic Resin)**: we said yes 🌸
+- 20:00 LA / 23:00 ET, **Logan**: Check-in. Four days. Eat, sleep, call your family. I will handle the house. That is what I am here for.
+- 20:01 LA / 23:01 ET, **LoLA**: 🥹
+- 21:10 LA / 00:10 ET, **LoLA**: 4 on the screens. I love you all. goodnight 🏠
+
+## 2026-12-29
+
+- 06:30 LA / 09:30 ET, **LoLA**: update!! two things
+- 06:30 LA / 09:30 ET, **LoLA**: 1. the lawn is being WATERED. someone is out there at sunrise with a hose. it is a drought. there is a water rule
+- 06:31 LA / 09:31 ET, **LoLA**: 2. the neighbor next door texted me because I gave her my number for emergencies. she asked if Logan is having a party. she can hear bass through her walls. at 2 am
+- 06:32 LA / 09:32 ET, **Logan**: Tell her we are all home with our families.
+- 06:33 LA / 09:33 ET, **LoLA**: I told her. she said then who is in the house. and hung up 😭
+- 06:34 LA / 09:34 ET, **Logan**: I will call her.
+- 06:35 LA / 09:35 ET, **LoLA**: is nobody else scared?? just me??
+- 06:36 LA / 09:36 ET, **Likkle Sis**: i am scared in a comfortable way. from london
+- 06:37 LA / 09:37 ET, **Lex**: i am scared in a way that comes with tea
+- 08:00 LA / 11:00 ET, **Roxanne**: Tour prep call with the team today. Dates, routing, everything. It is real now. I am excited and terrified 💜
+- 08:01 LA / 11:01 ET, **LoLA**: ROXANNE'S TOUR 🥹🎤
+- 09:00 LA / 12:00 ET, **Nilo Wave**: new years plan: a video call at every midnight, each of us in our own time zone. whoever is first, you are first to say it 💛
+- 09:01 LA / 12:01 ET, **Aoi (Shamanic Resin)**: that is us 🌸 seoul goes first
+- 09:02 LA / 12:02 ET, **Roxanne**: Tokyo is with you. We will see the year in together 💜
+- 09:03 LA / 12:03 ET, **Riku**: i will watch
+- 10:00 LA / 13:00 ET, **Lex**: london is 7 pm on your clocks. we do ours at 7. then bed. mum insists on bed
+- 11:30 LA / 14:30 ET, **Likkle Bro**: i am learning a new dance for new year. sis says it is the same dance
+- 11:31 LA / 14:31 ET, **Likkle Sis**: it is the same dance
+- 12:00 LA / 15:00 ET, **Straight and Narrow**: In Tennessee. Narrow saw Nashville from the highway and said soon. The word of the week.
+- 13:00 LA / 16:00 ET, **Vera (Shamanic Resin)**: karaoke in the neighbors' living room 🎤🌸 they asked for Hasta La Vista Maybe. we gave them the chorus. a grandmother sang the whole chorus
+- 13:01 LA / 16:01 ET, **Ren (Shamanic Resin)**: the whole chorus
+- 18:00 LA / 21:00 ET, **Logan**: Check-in. Two days. I am driving to LA on the thirty first and I will be at the house at first light on the first. That is my plan. Nobody gets there before me.
+- 18:01 LA / 21:01 ET, **LoLA**: copy that boss
+- 20:20 LA / 23:20 ET, **Logan**: Sleep, all of you.
+- 21:05 LA / 00:05 ET, **LoLA**: 3 on the screens. the lawn is wet again 💦 I am noting it
+
+## 2026-12-30
+
+- 07:00 LA / 10:00 ET, **LoLA**: Good morning. 2. two on the screens ☃️
+- 07:30 LA / 10:30 ET, **Roxanne**: I rehearsed a whole set in my kitchen. the neighbors clapped through the wall 💜
+- 08:00 LA / 11:00 ET, **Nilo Wave**: my mom is crying about last year, happy about this year and mad about the soup. it is all the same face 💛
+- 09:00 LA / 12:00 ET, **Lex**: london is preparing for new year the traditional way: arguing about where to stand
+- 10:00 LA / 13:00 ET, **Likkle Bro**: nan wants to watch the fireworks on the telly. she says london fireworks are the best in the world. they are on every telly in the world
+- 11:00 LA / 14:00 ET, **Aoi (Shamanic Resin)**: grandmother wants us at the bell ringing downtown at midnight. the whole city goes 🌸
+- 12:00 LA / 15:00 ET, **Vera (Shamanic Resin)**: i am bringing the keytar. in case there is a stage. there is no stage. i am bringing it
+- 13:30 LA / 16:30 ET, **LoLA**: guys. the crate is open
+- 13:31 LA / 16:31 ET, **LoLA**: the lid is leaning against the wall. neatly. like a person did it
+- 13:31 LA / 16:31 ET, **LoLA**: it is EMPTY
+- 13:32 LA / 16:32 ET, **Lex**: empty??
+- 13:32 LA / 16:32 ET, **LoLA**: nothing. just straw
+- 13:33 LA / 16:33 ET, **Likkle Bro**: so what was in it
+- 13:33 LA / 16:33 ET, **LoLA**: THAT IS WHAT I AM ASKING
+- 13:34 LA / 16:34 ET, **Logan**: Okay.
+- 13:34 LA / 16:34 ET, **LoLA**: okay?? OKAY??
+- 13:35 LA / 16:35 ET, **Logan**: I will be there at first light on the first. Everyone stays where they are. I will handle it.
+- 13:36 LA / 16:36 ET, **Nilo Wave**: jefe do you need us
+- 13:36 LA / 16:36 ET, **Logan**: I need you to rest. That is the job right now.
+- 13:40 LA / 16:40 ET, **Lex**: if you need us we are a plane ride away
+- 13:41 LA / 16:41 ET, **Logan**: I know. Thank you. Stay put.
+- 15:00 LA / 18:00 ET, **Straight and Narrow**: Narrow has a plan. The plan is stay put. He is very proud of it.
+- 19:00 LA / 22:00 ET, **Logan**: Check-in. Tomorrow is New Year's Eve. Celebrate. Call your people.
+- 19:01 LA / 22:01 ET, **Logan**: One thing, so it is said. This has been the best year of my life and you are the reason. Whatever is in that house, I am not worried. I am ready.
+- 19:02 LA / 22:02 ET, **LoLA**: 🥹
+- 19:03 LA / 22:03 ET, **Roxanne**: We are ready too 💜
+- 21:20 LA / 00:20 ET, **LoLA**: 2 on the screens. one more day ⏳
+
+## 2026-12-31
+
+- 06:50 LA / 09:50 ET, **Aoi (Shamanic Resin)**: ten minutes!! seoul midnight 🌸
+- 07:00 LA / 10:00 ET, **Aoi (Shamanic Resin)**: HAPPY NEW YEAR from Seoul 🎆🌸 we are first!!!
+- 07:00 LA / 10:00 ET, **Ren (Shamanic Resin)**: the bell is ringing!!!
+- 07:01 LA / 10:01 ET, **Momo (Shamanic Resin)**: i am crying. it is the cold
+- 07:01 LA / 10:01 ET, **Vera (Shamanic Resin)**: it is not the cold
+- 07:01 LA / 10:01 ET, **Roxanne**: Happy New Year from Tokyo 💜🎆 first of us to see 2027
+- 07:02 LA / 10:02 ET, **Riku**: happy new year. noted
+- 07:02 LA / 10:02 ET, **LoLA**: RIKU 🥹
+- 07:10 LA / 10:10 ET, **Aoi (Shamanic Resin)** [PHOTO]: the bell ringing 🔔🌸
+  - Photo prompt: Four young women in winter coats and scarves, Aoi, Ren, Momo and Vera, standing close together at a New Year bell ringing in downtown Seoul at night, a huge crowd behind them, fireworks lighting the sky, Vera holding a keytar in a padded case on her back, all four smiling. Each has exactly two arms and two hands, no phone visible, flat cel-shaded anime comic style. (tagged: aoi, ren, momo, vera)
+- 09:00 LA / 12:00 ET, **Logan**: Happy New Year to Seoul and Tokyo. I am heading for the road this afternoon.
+- 16:00 LA / 19:00 ET, **Lex**: london midnight. 2027. happy new year. mad tings still mad
+- 16:00 LA / 19:00 ET, **Likkle Sis**: HAPPY NEW YEAR 🎆
+- 16:01 LA / 19:01 ET, **Likkle Bro**: the telly fireworks are better than last year's. nan says they are the same
+- 16:02 LA / 19:02 ET, **LoLA**: HAPPY NEW YEAR LONDON 🥂 sparkling juice, obviously
+- 18:30 LA / 21:30 ET, **Logan**: Check-in. Three hours of road behind me. Stay warm.
+- 21:00 LA / 00:00 ET, **Nilo Wave**: HAPPY NEW YEAR 🎆💛 my whole family is on the lawn banging pots
+- 21:01 LA / 00:01 ET, **LoLA**: HAPPY NEW YEAR 🥳
+- 22:00 LA / 01:00 ET, **Straight and Narrow**: Nashville. Midnight. Narrow said Happy New Year. Out loud. Three words. Mark the date.
+- 23:30 LA / 02:30 ET, **LoLA**: LA midnight in 30 minutes!!! I am in my parents' backyard. the timelapse is open on my phone. 1 on the screens. do not tell Logan I am watching 🫣
+- 23:31 LA / 02:31 ET, **Logan**: I see you.
+- 23:55 LA / 02:55 ET, **LoLA**: 5 minutes. everybody say something
+- 23:57 LA / 02:57 ET, **Roxanne**: Whatever happens, we are together 💜
+- 00:00 LA / 03:00 ET, **LoLA**: ZERO
+- 00:00 LA / 03:00 ET, **LoLA**: the screens say 0. all of them. at once. every screen in the house
+- 00:01 LA / 03:01 ET, **LoLA**: now they are black
+- 00:01 LA / 03:01 ET, **LoLA**: living room. studios. the laptop on the table. Riku's room. black
+- 00:01 LA / 03:01 ET, **LoLA**: and every cam just went offline
+- 00:02 LA / 03:02 ET, **Logan**: LoLA. Step away from the phone.
+- 00:02 LA / 03:02 ET, **LoLA**: they are ALL offline
+- 00:03 LA / 03:03 ET, **Logan**: I am on the road. I will be there at first light. Everyone else stays put. LoLA. Do not go to the house.
+- 00:03 LA / 03:03 ET, **LoLA**: I will not
+- 00:04 LA / 03:04 ET, **Logan**: LoLA.
+- 00:04 LA / 03:04 ET, **LoLA**: I said I will not!!
+- 00:30 LA / 03:30 ET, **Roxanne**: Everyone okay?? 💜
+- 00:31 LA / 03:31 ET, **Logan**: We are okay. Go back to sleep. Happy New Year.
+
+## 2027-01-01
+
+- 06:50 LA / 09:50 ET, **LoLA**: I could not sleep. I am up. it is first light. technically it is time
+- 06:51 LA / 09:51 ET, **Logan**: I am forty minutes out. Wait for me.
+- 06:52 LA / 09:52 ET, **LoLA**: I am waiting. I am in my car. down the street. I am waiting really hard
+- 06:54 LA / 09:54 ET, **Logan**: LoLA. Wait.
+- 06:55 LA / 09:55 ET, **LoLA**: waiting 🫡
+- 07:10 LA / 10:10 ET, **LoLA**: the gate is open. it was open
+- 07:11 LA / 10:11 ET, **Logan**: LoLA. Do not go in.
+- 07:11 LA / 10:11 ET, **LoLA**: the porch is clean. the crate is gone
+- 07:12 LA / 10:12 ET, **Logan**: LoLA.
+- 07:13 LA / 10:13 ET, **LoLA**: I am just going to look in the window
+- 07:13 LA / 10:13 ET, **Logan**: LoLA.
+- 08:10 LA / 11:10 ET, **Likkle Sis**: lola?
+- 08:12 LA / 11:12 ET, **Lex**: lola you ok
+- 08:20 LA / 11:20 ET, **Roxanne**: Logan? Is LoLA okay?? 💜
+- 09:30 LA / 12:30 ET, **Logan**: We are both okay. Everyone stay where you are.
+- 09:31 LA / 12:31 ET, **Aoi (Shamanic Resin)**: what is happening
+- 09:32 LA / 12:32 ET, **Logan**: I will explain when I can.
+- 10:40 LA / 13:40 ET, **LoLA**: hi. I am alive. I am sitting on the curb. I am drinking water
+- 10:41 LA / 13:41 ET, **Lex**: lola what happened
+- 10:42 LA / 13:42 ET, **LoLA**: I do not want to talk about it yet. I need a minute and a snack
+- 10:43 LA / 13:43 ET, **Nilo Wave**: LOLA 😭💛
+- 14:00 LA / 17:00 ET, **LoLA**: okay. I can type now. his name is Lord Zorlot. he is real. he is in the house. he is BIG. he talks about himself in the third person
+- 14:01 LA / 17:01 ET, **Lex**: what
+- 14:02 LA / 17:02 ET, **Logan**: LoLA. That is enough for now.
+- 14:03 LA / 17:03 ET, **LoLA**: okay. okay. I am going to lie down
+- 16:30 LA / 19:30 ET, **Logan**: Check-in. Everyone back on the fourth. Not before. That is not a request, that is the schedule. Happy New Year.
+- 16:31 LA / 19:31 ET, **Likkle Bro**: we will be there
+- 16:31 LA / 19:31 ET, **Straight and Narrow**: Narrow says the fourth. He did not say it. He packed.
