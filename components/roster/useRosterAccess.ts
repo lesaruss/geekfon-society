@@ -27,6 +27,8 @@ export type RosterAccess = {
   downloads: Record<string, string>;
   bible?: FanBibleModule[];
   staff: boolean;
+  /** Why they have access: "society" = $11 a month member (streams all, owns only what they bought). */
+  reason?: string;
   // Albums this viewer owns: "all" (staff, Lifetime, Pro, artist-wide unlock) or album ids.
   ownedAlbums: string[] | "all";
   gallery?: { items: GalleryItem[]; lockedCount: number };
@@ -60,6 +62,7 @@ export function useRosterAccess(slug: string, enabled = true): RosterAccess & { 
         downloads: body.downloads || {},
         bible: body.bible,
         staff: !!body.staff,
+        reason: typeof body.reason === "string" ? body.reason : undefined,
         ownedAlbums: body.ownedAlbums === "all" ? "all" : Array.isArray(body.ownedAlbums) ? body.ownedAlbums : [],
         gallery: body.gallery,
         exclusive: Array.isArray(body.exclusive) ? body.exclusive : undefined,

@@ -8,7 +8,9 @@
 // itself is deleted too unless the person also uses another LESARUSS service
 // (BCPS tools, staff roles), in which case only the GeekFon side is removed.
 // Purchases go with the account; the page says so before the person confirms.
+// An active Society subscription is cancelled in Stripe first, so billing stops.
 import { NextRequest, NextResponse } from "next/server";
+import Stripe from "stripe";
 import { serviceClient } from "@/lib/server/supabaseAdmin";
 import { isStaffAccount } from "@/lib/postAuth";
 
@@ -40,6 +42,22 @@ export async function POST(req: NextRequest) {
   const { data: member } = await sb.from("gfs_members").select("role").eq("user_id", user.id).maybeSingle();
   if (isStaffAccount(user.email, member?.role ?? null)) {
     return NextResponse.json({ error: "Staff accounts are closed by LESARUSS, not from this page." }, { status: 403 });
+  }
+
+  // A GeekFon Society monthly member stops being billed before their data goes:
+  // the subscription id lives on gfs_members, which is deleted below (2026-12-18).
+  const { data: billing } = await sb.from("gfs_members").select("stripe_subscription_id").eq("user_id", user.id).maybeSingle();
+  if (billing?.stripe_subscription_id && process.env.STRIPE_SECRET_KEY) {
+    try {
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2024-06-20" });
+      await stripe.subscriptions.cancel(billing.stripe_subscription_id);
+    } catch (e) {
+      const code = (e as { code?: string }).code;
+      if (code !== "resource_missing") {
+        console.error("[you/delete] could not cancel Society subscription", billing.stripe_subscription_id, e);
+        return NextResponse.json({ error: "We couldn't stop your membership billing, so nothing was deleted. Please try again." }, { status: 500 });
+      }
+    }
   }
 
   let shared = false;
