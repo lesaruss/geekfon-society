@@ -7,8 +7,11 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { viewerFromRequest } from "@/lib/server/entitlements";
 import { serviceClient } from "@/lib/server/supabaseAdmin";
+import { isAppRequest } from "@/lib/server/appRequest";
 
 export async function POST(req: NextRequest) {
+  // Never open Stripe inside the GeekFon app (App Store 3.1.1); billing is managed on the web.
+  if (isAppRequest(req)) return NextResponse.json({ error: "Manage your membership at geekfon.ai/you in a web browser.", app: true }, { status: 403 });
   const viewer = await viewerFromRequest(req);
   const sb = serviceClient();
   if (!viewer || !sb) return NextResponse.json({ error: "Sign in first." }, { status: 401 });

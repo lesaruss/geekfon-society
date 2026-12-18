@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useShell } from "./RadioShell";
 import { APPLY_CSS } from "./ApplyView";
 import { FOUNDING_CLOSES_LABEL, type SocietyPlan } from "@/lib/societyPlans";
+import { useIsApp } from "@/lib/appMode";
 
 export type JoinState =
   | { kind: "invalid" }
@@ -36,6 +37,7 @@ const JOIN_CSS = `
 const PLAN_LABEL: Record<string, string> = { "society-monthly": "Society Member", "society-founding": "Founding Member" };
 
 export default function JoinView({ token, state, test }: { token: string; state: JoinState; test: boolean }) {
+  const app = useIsApp(); // in the GeekFon app: no price and no Stripe (App Store 3.1.1, Play payments policy)
   const { setBaseTitle } = useShell();
   useEffect(() => { setBaseTitle("Start your membership, GeekFon Society"); }, [setBaseTitle]);
   const [busy, setBusy] = useState<SocietyPlan | null>(null);
@@ -77,6 +79,17 @@ export default function JoinView({ token, state, test }: { token: string; state:
               <Link className="pill" href="/login">Sign in</Link>
               <Link className="pill gh" href="/roster">Meet the artists</Link>
             </div>
+          </div>
+        </section>
+      </>
+    );
+  } else if (state.kind === "open" && app) {
+    body = (
+      <>
+        {head(`You're in, ${state.firstName}.`, "Your application was approved.")}
+        <section>
+          <div className="done">
+            <p>Membership is arranged on the web. Open the link in your approval email in a web browser to start your membership, then sign in here with the same email address.</p>
           </div>
         </section>
       </>
