@@ -5,6 +5,8 @@
 Rules every draft follows:
 - AI use is disclosed in the first lines, never buried.
 - Lead with the people behind the characters and the Society rules, not track counts.
+- Lead with the community idea (offer reset by Sean 2026-12-18, NOT LOCKED): "GeekFon Society is a closed, curated community for artists, AI or not: public content, high-vibe music, and a real person reading every application." When the locked offer arrives, every line marked with this framing is updated to match.
+- No Founding language.
 - Point to [geekfon.ai/apply](https://geekfon.ai/apply). Listening links carry the contact's tag so the 30-day test can count it.
 - No prices and no revenue share in any pitch (the 95% line is held until Session 4 locks it).
 - Each page is loaded live before sending; if a page's rules differ from what is drafted here, the draft is changed first.
@@ -21,7 +23,7 @@ Where: the sharing channel the server rules name for self-promotion. Official in
 
 > Hey everyone.
 >
-> I'm Sean, and I run GeekFon Society, a home for AI artists and the people who make them.
+> I'm Sean, and I run GeekFon Society. GeekFon Society is a closed, curated community for artists, AI or not: public content, high-vibe music, and a real person reading every application.
 >
 > Full disclosure up front: our artists are characters, and their music is made with Suno **[CONFIRM: Suno Pro or Premier downloads only]**. The people are real. I write each character's story and record every spoken line myself, and a real person reads every application to join.
 >
@@ -43,7 +45,9 @@ Where: the self-promotion megathread only. Read the live rules first (the 2026-1
 >
 > Disclosure first: everything on our radio is made with AI (Suno **[CONFIRM]**), and it's labeled that way.
 >
-> I'm Sean. I built GeekFon Society because platforms keep pulling songs and flagging accounts of people who create with AI. We wanted a room with clear rules instead.
+> I'm Sean. GeekFon Society is a closed, curated community for artists, AI or not: public content, high-vibe music, and a real person reading every application.
+>
+> I built it because platforms keep pulling songs and flagging accounts of people who create with AI. We wanted a room with clear rules instead.
 >
 > Our artists are characters with real people behind them. I write their stories and record their spoken lines myself.
 >
@@ -67,7 +71,7 @@ Where: the weekly song thread, with AI flair as the sub requires.
 >
 > Made with AI (Suno **[CONFIRM]**), story and spoken lines by me.
 >
-> Roxanne is one of the characters in GeekFon Society, a community for AI artists we just opened by application. Every song on our radio is labeled for how it was made, and the rules are simple: no hate music, only what's yours, and no fake streams.
+> Roxanne is one of the characters in GeekFon Society, a closed, curated community for artists, AI or not, open by application. Every song on our radio is labeled for how it was made, and the rules are simple: no hate music, only what's yours, and no fake streams.
 >
 > Track: https://geekfon.ai/radio?utm_source=r-aimusic&utm_medium=community&utm_campaign=society-launch
 >
@@ -87,7 +91,7 @@ Where: the Soundplate submit form for this playlist. Field text below; the form 
 >
 > **How it was made:** Fully AI-generated music (Suno **[CONFIRM]**), with the character, story and direction by a human team led by Sean A. Russell.
 >
-> **About:** GeekFon Society is a home for AI artists with published rules: no hate music, only your own work, honest labels on how it was made, and no fake streams. Roxanne is one of our characters; her world lives at https://geekfon.ai/radio?utm_source=sp-best-ai-generated&utm_medium=curator&utm_campaign=society-launch
+> **About:** GeekFon Society is a closed, curated community for artists, AI or not, with published rules: no hate music, only your own work, honest labels on how it was made, and no fake streams. Roxanne is one of our characters; her world lives at https://geekfon.ai/radio?utm_source=sp-best-ai-generated&utm_medium=curator&utm_campaign=society-launch
 >
 > **Why this playlist:** You are one of the few lists that welcomes AI music openly, and we'd be proud to sit next to the creators you feature.
 
@@ -113,7 +117,7 @@ Where: their Artist Submission Portal (URL not found on 2026-12-14; find it live
 >
 > Listen here: https://geekfon.ai/radio?utm_source=w-ai-1&utm_medium=curator&utm_campaign=society-launch
 >
-> We also run GeekFon Society, a membership for AI artists with published rules (no hate music, only your own work, honest labels). If your listeners make music, they can apply at https://geekfon.ai/apply
+> We also run GeekFon Society, a closed, curated community for artists, AI or not, with published rules (no hate music, only your own work, honest labels). If your listeners make music, they can apply at https://geekfon.ai/apply
 >
 > Thank you for building a station that takes this music seriously.
 >
@@ -132,7 +136,9 @@ Where: the Creator Spotlight form on the submit page.
 >
 > **AI tools used:** Suno for the music **[CONFIRM]**. Characters, stories and spoken lines are written and performed by me.
 >
-> **Your story:** GeekFon Society started as a cast of characters, each with their own sound and story: Roxanne, Riku, Shamanic Resin, Likkle Bro and Likkle Sis, and more. Now it's a home for other AI artists too. Membership is by application, a real person reads each one, and the rules are short: no hate music, only what's yours, label how it was made, no fake streams.
+> **Your story:** GeekFon Society is a closed, curated community for artists, AI or not: public content, high-vibe music, and a real person reading every application.
+>
+> It started as a cast of characters, each with their own sound and story: Roxanne, Riku, Shamanic Resin, Likkle Bro and Likkle Sis, and more. Now it's a home for other AI artists too. Membership is by application, a real person reads each one, and the rules are short: no hate music, only what's yours, label how it was made, no fake streams.
 >
 > **What you want listeners to know:** AI music deserves a room with standards, and we built one. https://geekfon.ai/apply
 
@@ -146,7 +152,7 @@ Where: their public guest form. Pitch Sean as the guest.
 >
 > **Pitch:** I build AI artists, and I've learned that the hard part isn't the music. It's the trust.
 >
-> I run GeekFon Society, a cast of AI music characters and a membership for creators who work with AI. I write the characters' stories and record every spoken line myself, and we disclose how every song is made.
+> I run GeekFon Society, a closed, curated community for artists, AI or not, built around a cast of AI music characters. I write the characters' stories and record every spoken line myself, and we disclose how every song is made.
 >
 > As Spotify, YouTube and TIDAL pull back on fully AI music, independent creators are getting squeezed. I'd talk through what we did instead: owned radio, published community rules, membership by application, and the numbers on what's working and what isn't.
 >
@@ -168,7 +174,7 @@ Where: the contact on the show page or jgbeatslab.com.
 >
 > Our artists are characters. Their music is made with Suno **[CONFIRM]**. The people behind them are real: I write their stories, record every spoken line, and keep each one looking and sounding like the same person across songs, videos and posts.
 >
-> We've also opened GeekFon Society to other AI artists, by application, with short published rules: no hate music, only your own work, honest labels, no fake streams.
+> We've also opened GeekFon Society as a closed, curated community for other artists, AI or not, by application, with short published rules: no hate music, only your own work, honest labels, no fake streams.
 >
 > I'd love to come on and talk about:
 >
@@ -196,7 +202,7 @@ Where: the Startup Session application. Pitch the Society as a discovery engine.
 >
 > **Founder:** Sean A. Russell
 >
-> **One line:** A discovery home for AI-made music, with real people, published rules and honest labels.
+> **One line:** A closed, curated community for artists, AI or not, with public content, high-vibe music, published rules and honest labels.
 >
 > **The problem:** Streaming platforms are pulling AI music out of recommendations and cutting its royalties, so creators who work with AI have nowhere to be heard on fair terms.
 >
@@ -216,7 +222,7 @@ Where: the MusicThinkTank call for contributions. Send the pitch; write the full
 >
 > Hi Hypebot editors,
 >
-> I'm Sean A. Russell, founder of GeekFon Society, a home for AI artists. I'd like to write a guest piece for MusicThinkTank.
+> I'm Sean A. Russell, founder of GeekFon Society, a closed, curated community for artists, AI or not. I'd like to write a guest piece for MusicThinkTank.
 >
 > **Working title:** The New Wave Needs Rules, Not Bans
 >
