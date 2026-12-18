@@ -41,7 +41,7 @@
 	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
@@ -56,6 +56,18 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>GeekFon uses the camera when you choose to take a photo or video for your profile or a post.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>GeekFon uses the microphone when you choose to record audio or video in the app.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>GeekFon opens your photo library when you choose a picture to upload.</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

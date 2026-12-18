@@ -10,10 +10,13 @@ type Row = Record<string, string | number>;
 type Report = {
   days: number; listening_now: number; listeners: number; sessions: number; minutes: number;
   avg_minutes_per_listener: number; returning: number; anonymous: number; signed_in: number; converted: number;
-  team_excluded: number; by_station: Row[]; top_songs: Row[]; sources: Row[]; devices: Row[]; daily: Row[];
+  team_excluded: number; hearts?: Row[]; hearts_total?: number; places?: Row[]; places_unknown?: number; by_station: Row[]; top_songs: Row[]; sources: Row[]; devices: Row[]; daily: Row[];
 };
 
 const RANGES = [7, 30, 90];
+// Country code to name, in English ("US" -> "United States").
+const countryName = (c: string) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c) || c; } catch { return c; } };
+const placeName = (p: Row) => [p.city, p.region && p.country === "US" ? p.region : null, countryName(String(p.country))].filter(Boolean).join(", ");
 const title = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 const stationName = (s: string) => s === "main" ? "GeekFon Radio" : `${title(s.startsWith("artist:") ? s.slice(7) : s)} Radio`;
 
@@ -63,6 +66,7 @@ export default function RadioListenersPanel() {
             <Stat n={r.anonymous} l="Never signed in" />
             <Stat n={r.signed_in} l="Signed in" />
             <Stat n={r.converted} l="Signed up after listening" />
+            <Stat n={r.hearts_total ?? 0} l="Hearts" />
           </div>
           {r.listeners === 0 ? (
             <div className="rl-empty">No listening recorded in this range yet. Tracking started November 27, 2026.</div>
@@ -81,6 +85,12 @@ export default function RadioListenersPanel() {
                 <List title="Where they came from" rows={r.sources.map(s => [String(s.source), String(s.listeners)])} />
                 <List title="Device" rows={r.devices.map(s => [String(s.device), String(s.listeners)])} />
               </div>
+              {/* Hearts and places (Sean, 2026-12-17): anyone can heart, no sign-in; places are city level from the connection, no address stored. */}
+              <div className="rl-cols rl-cols2">
+                <List title="Most hearted" rows={(r.hearts ?? []).map(h => [`${h.title} · ${h.artist}`, `${h.hearts} ♥`])} />
+                <List title="Where they're listening" rows={(r.places ?? []).map(p => [placeName(p), `${p.listeners} · ${p.minutes} min`])} />
+              </div>
+              {r.places_unknown ? <div className="rl-note">Location unknown for {r.places_unknown} listener{r.places_unknown === 1 ? "" : "s"} (before December 17, 2026, when location tracking started).</div> : null}
             </>
           )}
           <div className="rl-note">A listener is one browser. Team devices are left out ({r.team_excluded}); open the radio with ?team=1 to leave yours out.</div>
@@ -120,8 +130,9 @@ const CSS = `
 .rl-bar{flex:1;height:100%;display:flex;align-items:flex-end;}
 .rl-bar span{display:block;width:100%;min-height:2px;background:rgba(0,215,95,.6);border-radius:3px 3px 0 0;}
 .rl-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.rl-cols2{grid-template-columns:1fr 1fr;margin-top:18px;}
 @media(max-width:900px){.rl-cols{grid-template-columns:1fr 1fr;}}
-@media(max-width:560px){.rl-cols{grid-template-columns:1fr;}}
+@media(max-width:560px){.rl-cols,.rl-cols2{grid-template-columns:1fr;}}
 .rl-sub{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#F69820;margin-bottom:6px;}
 .rl-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#fff;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);}
 .rl-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
