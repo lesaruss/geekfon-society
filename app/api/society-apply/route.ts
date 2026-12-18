@@ -3,6 +3,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { SOCIETY_RULES_VERSION } from "@/lib/societyRules";
+import { cleanSource } from "@/lib/joinSource";
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://fwbhwfxpncrsfhttimna.supabase.co";
 const SUPA_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -36,6 +37,7 @@ export async function POST(req: NextRequest) {
       links: links || null,
       rules_agreed_at: new Date().toISOString(),
       rules_version: SOCIETY_RULES_VERSION,
+      src: cleanSource(b.src), // where they came from (?src=), for the launch scorecard
     });
     if (error) {
       if (error.code === "23505") return NextResponse.json({ ok: true, already: true });

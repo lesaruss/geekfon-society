@@ -14,8 +14,23 @@ type Submission = {
   id: string; artist_name: string; contact_name: string; email: string; city: string | null; genre: string;
   made_with: string | null; bio: string | null; links: string | null; songs: Song[]; status: string;
   decision: string | null; picked_song_titles: string[] | null; created_at: string;
+  notified_at?: string | null; src?: string | null;
 };
 type Takedown = { id: string; artist_name: string; song_title: string; email: string; is_rights_holder: boolean; reason: string | null; status: string; note: string | null; created_at: string };
+
+// The song's length in seconds, read from the audio file itself (2026-12-18). Picked songs need
+// it so New Finds radio's synced clock plays each one in full. Null if it cannot be read.
+function measure(url: string): Promise<number | null> {
+  return new Promise(resolve => {
+    const a = new Audio();
+    const done = (v: number | null) => { a.src = ""; resolve(v); };
+    const timer = setTimeout(() => done(null), 15000);
+    a.preload = "metadata";
+    a.onloadedmetadata = () => { clearTimeout(timer); done(Number.isFinite(a.duration) && a.duration > 0 ? a.duration : null); };
+    a.onerror = () => { clearTimeout(timer); done(null); };
+    a.src = url;
+  });
+}
 
 const day = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 const linkify = (s: string) => s.split(/\s+|,\s*/).filter(Boolean).map((u, i) => {
@@ -31,6 +46,7 @@ export default function NewFindsReviewPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [picks, setPicks] = useState<Record<string, string[]>>({});
+  const [quiet, setQuiet] = useState<Record<string, boolean>>({}); // true = do not email the artist
   const [errorMsg, setErrorMsg] = useState("");
 
   async function load() {
@@ -48,15 +64,27 @@ export default function NewFindsReviewPage() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
+      // Measure every ticked uploaded song so it plays in full on New Finds radio.
+      const durations: Record<string, number> = {};
+      if (kind === "submission" && action === "pick") {
+        const sub = subs.find(s => s.id === id);
+        for (const song of sub?.songs || []) {
+          if (!(picks[id] || []).includes(song.title) || song.kind !== "file" || !song.listen) continue;
+          const secs = await measure(song.listen);
+          if (!secs) { setErrorMsg(`Could not read the length of "${song.title}". Play it once above, then pick again.`); return; }
+          durations[song.title] = Math.round(secs);
+        }
+      }
       const res = await fetch(`/api/admin/new-finds/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ kind, action, note: notes[id] || "", picked: picks[id] || [] }),
+        body: JSON.stringify({ kind, action, note: notes[id] || "", picked: picks[id] || [], durations, notify: kind === "submission" && !quiet[id] }),
       });
       const json = await res.json();
       if (!res.ok) { setErrorMsg(json.error || "Something went wrong."); return; }
+      if (json.emailError) setErrorMsg(json.emailError);
       if (kind === "takedown") setTds(p => p.map(t => (t.id === id ? { ...t, status: json.status, note: notes[id] || null } : t)));
-      else setSubs(p => p.map(s => (s.id === id ? { ...s, status: json.status, decision: notes[id] || null, picked_song_titles: json.status === "picked" ? picks[id] || [] : s.picked_song_titles } : s)));
+      else setSubs(p => p.map(s => (s.id === id ? { ...s, status: json.status, decision: notes[id] || null, picked_song_titles: json.status === "picked" ? picks[id] || [] : s.picked_song_titles, notified_at: json.emailed ? new Date().toISOString() : s.notified_at } : s)));
     } finally { setBusyId(null); }
   }
 
@@ -112,7 +140,7 @@ export default function NewFindsReviewPage() {
               <div className="pa-card-top">
                 <div>
                   <div className="pa-name">{s.artist_name}<span className="pa-tag">{s.made_with ? MADE[s.made_with] || s.made_with : "Not stated"}</span></div>
-                  <div className="pa-meta">{s.contact_name} · {s.email}{s.city ? ` · ${s.city}` : ""} · {s.genre}</div>
+                  <div className="pa-meta">{s.contact_name} · {s.email}{s.city ? ` · ${s.city}` : ""} · {s.genre}{s.src ? ` · via ${s.src}` : ""}</div>
                 </div>
                 <div className="pa-date">{day(s.created_at)}</div>
               </div>
@@ -120,12 +148,13 @@ export default function NewFindsReviewPage() {
                 <div key={song.title} className="pa-song">
                   <b>{song.title}</b>
                   {song.kind === "file" && song.listen ? <audio controls preload="none" src={song.listen} /> : song.listen ? <a href={song.listen} target="_blank" rel="noreferrer">Open link</a> : <span>Missing file</span>}
-                  <label><input type="checkbox" checked={(picks[s.id] || []).includes(song.title)} onChange={() => togglePick(s.id, song.title)} /> Play this one</label>
+                  <label><input type="checkbox" checked={(picks[s.id] || []).includes(song.title)} onChange={() => togglePick(s.id, song.title)} /> {song.kind === "file" ? "Play this one" : "Pick (links do not play on air)"}</label>
                 </div>
               ))}
               {s.bio ? <p className="pa-reason">{s.bio}</p> : null}
               {s.links ? <p className="pa-links">Find them: {linkify(s.links)}</p> : null}
-              <input className="pa-note" placeholder="Note to keep with the decision (optional)" value={notes[s.id] || ""} onChange={e => setNotes(n => ({ ...n, [s.id]: e.target.value }))} />
+              <input className="pa-note" placeholder="Note to keep with the decision (optional, staff only, never emailed)" value={notes[s.id] || ""} onChange={e => setNotes(n => ({ ...n, [s.id]: e.target.value }))} />
+              <label className="pa-notify"><input type="checkbox" checked={!quiet[s.id]} onChange={() => setQuiet(q => ({ ...q, [s.id]: !q[s.id] }))} /> Email {s.contact_name.split(/\s+/)[0] || "the artist"} the decision ({s.email})</label>
               <div className="pa-actions">
                 <button className="pa-btn pa-btn-accept" disabled={busyId === s.id || !(picks[s.id] || []).length} onClick={() => act(s.id, "submission", "pick")}>{busyId === s.id ? "Working..." : "Pick ticked songs"}</button>
                 <button className="pa-btn pa-btn-reject" disabled={busyId === s.id} onClick={() => act(s.id, "submission", "decline")}>{busyId === s.id ? "Working..." : "Decline"}</button>
@@ -142,7 +171,7 @@ export default function NewFindsReviewPage() {
             {decided.map(s => (
               <div key={s.id} className="pa-decided-row">
                 <span className="pa-decided-name">{s.artist_name}</span>
-                <span className="pa-decided-email">{s.status === "picked" && s.picked_song_titles?.length ? s.picked_song_titles.join(", ") : s.email}{s.decision ? ` · ${s.decision}` : ""}</span>
+                <span className="pa-decided-email">{s.status === "picked" && s.picked_song_titles?.length ? s.picked_song_titles.join(", ") : s.email}{s.decision ? ` · ${s.decision}` : ""}{s.notified_at ? " · Emailed" : ""}</span>
                 {s.status === "picked" ? <button className="pa-btn pa-btn-remove" style={{ flex: "0 0 auto", padding: "6px 10px" }} disabled={busyId === s.id} onClick={() => act(s.id, "submission", "remove")}>Take off air</button> : null}
                 <span className={"pa-status pa-status-" + s.status}>{s.status}</span>
               </div>
@@ -191,6 +220,7 @@ const CSS = `
 .pa-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:3px 8px;border-radius:100px;background:rgba(236,226,45,.14);color:#ECE22D;margin-left:8px;vertical-align:middle;}
 .pa-song{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);}
 .pa-song b{font-size:13px;color:#fff;min-width:140px;}
+.pa-notify{display:flex;gap:8px;align-items:center;font-size:12px;color:rgba(255,255,255,.6);margin:10px 0 0;}
 .pa-song audio{height:34px;flex:1;min-width:220px;}
 .pa-song label{font-size:12px;color:rgba(255,255,255,.6);display:flex;gap:6px;align-items:center;}
 .pa-standard{font-size:12px;color:rgba(255,255,255,.55);background:rgba(246,152,32,.08);border:1px solid rgba(246,152,32,.25);border-radius:10px;padding:10px 14px;margin:0 0 24px;max-width:720px;line-height:1.6;}

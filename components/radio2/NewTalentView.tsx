@@ -7,6 +7,7 @@
 // Back / Step N of M / Next, Next checks the step, the last step holds the terms and Send).
 // Songs upload straight to the private bucket (signed URL), then /api/new-talent saves the row.
 
+import { joinSource } from "@/lib/joinSource";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useShell } from "./RadioShell";
@@ -105,7 +106,7 @@ export default function NewTalentView() {
         out.push({ title: s.title.trim(), kind: "file", path: d.path });
       }
       setBusy("Sending...");
-      const r = await fetch("/api/new-talent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, songs: out, ownsRights: owns, permissionToPlay: perm, termsVersion: TERMS_VERSION }) });
+      const r = await fetch("/api/new-talent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, songs: out, ownsRights: owns, permissionToPlay: perm, termsVersion: TERMS_VERSION, src: joinSource() }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "We could not send that. Try again.");
       setDone(true);

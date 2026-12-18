@@ -4,6 +4,7 @@
 // the Society rules (lib/societyRules.ts) and the form (POST /api/society-apply). No sign-in needed to apply;
 // payment comes after approval. English only for now; other languages see English.
 
+import { joinSource } from "@/lib/joinSource";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useShell } from "./RadioShell";
@@ -97,7 +98,7 @@ export default function ApplyView() {
     if (!f.rulesAgreed) { setErr("Please agree to the Society rules."); return; }
     setBusy(true);
     try {
-      const r = await fetch("/api/society-apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      const r = await fetch("/api/society-apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, src: joinSource() }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { setErr(d.error || "Something went wrong. Please try again."); return; }
       setDone({ already: !!d.already });

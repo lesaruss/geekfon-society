@@ -29,6 +29,7 @@ import { NT_CSS } from "./ntCss";
 import { useMe, type Me } from "./useMe";
 import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RadioTrack } from "@/lib/radioSchedule";
+import { rememberSource } from "@/lib/joinSource";
 import { useRadio as useOldRadio } from "@/components/radio/RadioProvider";
 import {
   IcPlay, IcPause, IcHeart, IcHeartSolid, IcLyrics, IcX, IcBack, IcRadio, IcHome, IcArrow, IcOut, IcPopOut, Eq, IcArtists, IcUser, IcPulse, IcInfo } from "./icons";
@@ -132,6 +133,8 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
   const oldStop = useRef(oldRadio.stop);
   oldStop.current = oldRadio.stop;
   useEffect(() => { oldStop.current(); }, [pathname]);
+  // Join source (?src=): keep where this visitor came from for the Apply and New Finds forms.
+  useEffect(() => { rememberSource(); }, [pathname]);
 
   /* ---------- routing: the home view is in the address ---------- */
   useEffect(() => {
@@ -315,9 +318,12 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
                   </button>
                 );
               })}
+              {/* New Finds joins the dial once a picked song is on the air (lib/server/radio.ts); this link stays for sending music. */}
               <Link href="/new-finds" className="soon" aria-current={onNewFinds ? "page" : undefined} aria-label={`${NEW_TALENT.name}: send your music, free`}>
                 <span className="sw" style={{ boxShadow: `inset 0 0 0 2px ${NEW_TALENT.color}` }} />
-                <span><span className="nm">{NEW_TALENT.name}</span><span className="sub">Send your music · Free</span></span>
+                {R.stations.some(s => s.slug === NEW_TALENT.slug)
+                  ? <span><span className="nm">Send your music</span><span className="sub">{NEW_TALENT.name} · Free</span></span>
+                  : <span><span className="nm">{NEW_TALENT.name}</span><span className="sub">Send your music · Free</span></span>}
               </Link>
             </div>
             <RailAccount me={me} />

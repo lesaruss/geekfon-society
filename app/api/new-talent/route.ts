@@ -2,6 +2,7 @@
 // writes one row to gfs_new_talent_submissions (service role only; RLS on, no policies).
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { cleanSource } from "@/lib/joinSource";
 
 const SUPA_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://fwbhwfxpncrsfhttimna.supabase.co";
 const SUPA_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -47,6 +48,7 @@ export async function POST(req: NextRequest) {
     const { error } = await sb.from("gfs_new_talent_submissions").insert({
       artist_name, contact_name, email, city: city || null, genre, bio: bio || null, links: links || null,
       songs, owns_rights: true, permission_to_play: true, status: "pending", made_with, terms_version,
+      src: cleanSource(b.src), // where they came from (?src=), for the launch scorecard
     });
     if (error) {
       console.error("new-talent insert error:", error);

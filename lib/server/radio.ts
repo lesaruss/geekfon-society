@@ -21,6 +21,7 @@
 import { serviceClient } from "./supabaseAdmin";
 import { STREAM_BUCKET, publicStreamUrl, titleKey, labelStates, sizedImage, depotSlug, type LabelState } from "./depot";
 import type { RadioTrack, ScheduleOverride } from "@/lib/radioSchedule";
+import { pickedPlayable, type NfRow, type NfSong } from "@/lib/newFindsRadio";
 
 const SIGNED_TTL_SECONDS = 24 * 60 * 60;
 const MAIN_STATION_SLUG = "main";
@@ -221,12 +222,61 @@ const toStation = (r: StationRow): RadioStation => ({ slug: r.slug, name: r.name
 export async function listStations(): Promise<RadioStation[]> {
   const sb = serviceClient();
   if (!sb) return [MAIN_STATION];
-  const { data } = await sb
-    .from("gfs_radio_stations")
-    .select("slug, name, tagline, color, ink, exclusive")
-    .eq("active", true)
-    .order("sort_order", { ascending: true });
-  return [MAIN_STATION, ...((data ?? []) as StationRow[]).map(toStation)];
+  const [{ data }, finds] = await Promise.all([
+    sb
+      .from("gfs_radio_stations")
+      .select("slug, name, tagline, color, ink, exclusive")
+      .eq("active", true)
+      .order("sort_order", { ascending: true }),
+    newFindsSongs(sb),
+  ]);
+  // New Finds joins the dial once at least one picked song can play.
+  return [MAIN_STATION, ...((data ?? []) as StationRow[]).map(toStation), ...(finds.length ? [NEW_FINDS_STATION] : [])];
+}
+
+// ---------------------------------------------------------------------------
+// New Finds on the air (Sean, 2026-12-02, Decision 3; built 2026-12-18): songs
+// outside artists sent from geekfon.ai/new-finds that a person picked in the
+// staff queue (dashboard/new-finds). Not a gfs_radio_stations row: the station
+// exists only while there is something to play, so it never shows up empty.
+// A song plays when its submission is "picked", the reviewer ticked it, it was
+// an uploaded file (links cannot stream) and its length was measured at pick
+// time (picked_durations; without it the synced clock would cut it short or
+// leave dead air). [TEST] rows never play. Order: the day's seeded shuffle,
+// the same for every listener, looped. Audio is a signed link from the
+// private gfs-new-talent bucket.
+
+export const NEW_FINDS_SLUG = "new-finds";
+export const NEW_FINDS_STATION: RadioStation = { slug: NEW_FINDS_SLUG, name: "New Finds", tagline: "Outside artists, picked by a person", color: "#3EBFEE", ink: "#0B0B0C", seasonal: false };
+const NEW_FINDS_BUCKET = "gfs-new-talent";
+
+/** The picked New Finds songs that can play, in a stable order. */
+async function newFindsSongs(sb: NonNullable<ReturnType<typeof serviceClient>>): Promise<NfSong[]> {
+  const { data, error } = await sb
+    .from("gfs_new_talent_submissions")
+    .select("id, artist_name, songs, picked_song_titles, picked_durations")
+    .eq("status", "picked")
+    .order("reviewed_at", { ascending: true });
+  if (error) return [];
+  return pickedPlayable((data ?? []) as NfRow[]);
+}
+
+export async function buildNewFindsSchedule(): Promise<{ rotation: RadioTrack[]; overrides: ScheduleOverride[] } | null> {
+  const sb = serviceClient();
+  if (!sb) return null;
+  const songs = await newFindsSongs(sb);
+  if (!songs.length) return null;
+  const { data: signed } = await sb.storage.from(NEW_FINDS_BUCKET).createSignedUrls(songs.map(s => s.path), SIGNED_TTL_SECONDS);
+  const url = new Map<string, string>();
+  (signed ?? []).forEach((x, i) => { if (x.signedUrl) url.set(songs[i].id, x.signedUrl); });
+  const playable: RadioTrack[] = songs.filter(s => url.has(s.id)).map(s => ({
+    artist: s.artist, songId: s.id, title: s.title, path: url.get(s.id)!, durationSeconds: s.durationSeconds, coverUrl: null,
+  }));
+  if (!playable.length) return null;
+  const day = new Date().toISOString().slice(0, 10);
+  const shuffled = seededShuffle(playable, `${NEW_FINDS_SLUG}|${day}`);
+  const spots = await stationSpots(sb, NEW_FINDS_SLUG);
+  return { rotation: withSpots(shuffled, spots, new Map()), overrides: [] };
 }
 
 // The song's cover art for the radio's center circle (Sean, 2026-10-05), as a
@@ -239,6 +289,7 @@ type StationSong = PsRow & { is_remix: boolean | null; sort_order: number | null
 
 export async function buildStationSchedule(slug: string): Promise<{ rotation: RadioTrack[]; overrides: ScheduleOverride[] } | null> {
   if (slug === MAIN_STATION.slug) return buildRadioSchedule("urls");
+  if (slug === NEW_FINDS_SLUG) return buildNewFindsSchedule();
   const sb = serviceClient();
   if (!sb) return null;
 
