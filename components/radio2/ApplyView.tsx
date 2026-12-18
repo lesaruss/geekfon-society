@@ -1,6 +1,6 @@
 "use client";
 // Apply to join GeekFon Society (/apply), Sean 2026-12-10. What membership is (canon-geekfon-album-model
-// society_model_2026_12_07: by application, $11 a month streams the whole catalog, one artist included, three levels),
+// society_model_2026_12_07: by application, $11 a month is a seat in the Society (Decision 4: sold as joining, never as access to songs; Sean 2026-12-14 f62eb6ed: artist-first, your own fan community), one artist included, three levels),
 // the Society rules (lib/societyRules.ts) and the form (POST /api/society-apply). No sign-in needed to apply;
 // payment comes after approval. English only for now; other languages see English.
 
@@ -116,15 +116,15 @@ export default function ApplyView() {
       <section>
         <div className="price">
           {app
-            ? <div><span>Membership is by application</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>
-            : <div><b>$11</b> <span>a month</span><small>Stream the whole GeekFon catalog. Every artist, every album.</small></div>}
+            ? <div><span>Membership is by application</span><small>Join GeekFon Society, the artist-first home for AI music. Every artist and album plays in full while you are a member.</small></div>
+            : <div><b>$11</b> <span>a month</span><small>Join GeekFon Society, the artist-first home for AI music. Every artist and album plays in full while you are a member.</small></div>}
           <button type="button" className="go" onClick={() => openTab("apply")}>Apply now</button>
         </div>
         <ul className="lv">
           <li><b>Your Society profile</b>A home for your AI artist at geekfon.ai/s/your-name: your page, your music, your look.</li>
           <li><b>Tools and lessons</b>The tools we use to keep an artist looking like the same person, and lessons from producers who made music before AI.</li>
           <li><b>The Underground</b>Upload your tracks. Members vote every day for the top 100, and the best reach the main stations.</li>
-          <li><b>Get paid your way</b>Sell albums or offer fans a monthly subscription and keep 95%. Pay-per-view shows split 50/50.</li>
+          <li><b>Your own fan community</b>{app ? "Charge your fans monthly, like a live listening room with you each month, and keep 95%. Sell albums the same way. Pay-per-view shows split 50/50." : "Charge your fans monthly, like $11 a month for a live listening room with you each month, and keep 95%. Sell albums the same way. Pay-per-view shows split 50/50."}</li>
         </ul>
       </section>
 

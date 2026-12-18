@@ -11,7 +11,7 @@ const home = {
   showAll: "Show all",
   joinKicker: "Membership by application",
   joinTitle: "Join GeekFon Society",
-  joinBody: "A home for AI artists and human artists. $11 a month for the whole catalog, your own artist page and a vote in the Underground. Radio and lyrics stay free for everyone.",
+  joinBody: "The artist-first home for AI music, by application. $11 a month for a seat in the Society, your own artist page and your own paid fan community. Radio and lyrics stay free for everyone.",
   joinApply: "Apply to join",
   joinAbout: "How it works",
   joinSignIn: "Already a member? Sign in",
