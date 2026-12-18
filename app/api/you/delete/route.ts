@@ -1,0 +1,68 @@
+// POST /api/you/delete   (Authorization: Bearer <supabase token>, body {"confirm":"DELETE"})
+//
+// Delete my account, from Your GeekFon on the website and in the app
+// (App Store guideline 5.1.1(v), Google Play account deletion policy). 2026-12-14.
+//
+// The sign-in (auth.users) is shared by every LESARUSS brand, so this follows the
+// Vegans Explore rule (ve_member_delete): the GeekFon data always goes; the sign-in
+// itself is deleted too unless the person also uses another LESARUSS service
+// (BCPS tools, staff roles), in which case only the GeekFon side is removed.
+// Purchases go with the account; the page says so before the person confirms.
+import { NextRequest, NextResponse } from "next/server";
+import { serviceClient } from "@/lib/server/supabaseAdmin";
+import { isStaffAccount } from "@/lib/postAuth";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+// Every GeekFon table keyed by the person's user id.
+const GFS_TABLES = [
+  "gfs_artist_votes", "gfs_chat_comments", "gfs_chat_likes", "gfs_playlist_tracks",
+  "gfs_pulse_comments", "gfs_pulse_likes", "gfs_track_plays", "gfs_track_purchases",
+  "gfs_artist_unlocks", "gfs_society_applications", "gfs_members",
+];
+// Rows that mean the sign-in is also used outside GeekFon.
+const OTHER_BRAND_TABLES = ["bcps_member_prefs", "acl_member_roles", "acl_group_members", "gfs_team_accounts"];
+
+export async function POST(req: NextRequest) {
+  const header = req.headers.get("authorization") || "";
+  const token = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : "";
+  const sb = serviceClient();
+  if (!token || !sb) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+
+  const body = await req.json().catch(() => ({}));
+  if (body?.confirm !== "DELETE") return NextResponse.json({ error: "Confirmation missing." }, { status: 400 });
+
+  const { data: auth, error } = await sb.auth.getUser(token);
+  const user = auth?.user;
+  if (error || !user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+
+  const { data: member } = await sb.from("gfs_members").select("role").eq("user_id", user.id).maybeSingle();
+  if (isStaffAccount(user.email, member?.role ?? null)) {
+    return NextResponse.json({ error: "Staff accounts are closed by LESARUSS, not from this page." }, { status: 403 });
+  }
+
+  let shared = false;
+  for (const t of OTHER_BRAND_TABLES) {
+    const { count } = await sb.from(t).select("user_id", { count: "exact", head: true }).eq("user_id", user.id);
+    if ((count ?? 0) > 0) { shared = true; break; }
+  }
+
+  for (const t of GFS_TABLES) {
+    const { error: e } = await sb.from(t).delete().eq("user_id", user.id);
+    if (e) {
+      console.error("[you/delete]", t, e.message);
+      return NextResponse.json({ error: "Something went wrong. Nothing more was deleted. Please try again." }, { status: 500 });
+    }
+  }
+
+  if (!shared) {
+    const { error: e } = await sb.auth.admin.deleteUser(user.id);
+    if (e) {
+      console.error("[you/delete] auth", e.message);
+      return NextResponse.json({ error: "Your GeekFon data is deleted, but closing the sign-in failed. Please try again." }, { status: 500 });
+    }
+  }
+
+  return NextResponse.json({ deleted: true, shared });
+}

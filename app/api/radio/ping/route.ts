@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { serviceClient } from "@/lib/server/supabaseAdmin";
+import { geoFrom } from "@/lib/server/geo";
 
 const SB_URL = "https://fwbhwfxpncrsfhttimna.supabase.co";
 const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3Ymh3ZnhwbmNyc2ZodHRpbW5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NjAxMzksImV4cCI6MjA5MDIzNjEzOX0.9mxjK0bn5WATCbNLWrHPakD6yHUDtHFHrOaklPnWkOA";
@@ -56,6 +57,12 @@ export async function POST(req: Request) {
       p_device_type: deviceType(req.headers.get("user-agent") || ""), p_surface: l.surface === "mini" ? "mini" : "radio",
     });
     if (error) console.error("radio_listen_ping", error.message);
+    // City, region and country for this listening session (2026-12-17), set once per session.
+    const g = geoFrom(req);
+    if (!error && g.country) {
+      const { error: gErr } = await sb.from("radio_listen_sessions").update(g).eq("session_id", str(l.session, 100)!).is("country", null);
+      if (gErr) console.error("radio geo", gErr.message);
+    }
   }
 
   const { error } = await presence;

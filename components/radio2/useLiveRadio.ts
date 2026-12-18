@@ -21,7 +21,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resolvePlayhead, type RadioTrack, type ResolvedPlayhead, type ScheduleOverride } from "@/lib/radioSchedule";
 import { announcePlay, onOtherTabPlay } from "@/lib/audioFocus";
-import { startListenHeartbeat } from "@/lib/radioListen";
+import { startListenHeartbeat, sendRadioHeart, syncRadioHearts, onSignedIn } from "@/lib/radioListen";
 
 export type Station = { slug: string; name: string; tagline: string | null; color?: string | null; ink?: string | null; seasonal?: boolean };
 export type Song = { songId?: string; title: string; artist: string; slug?: string; coverUrl?: string | null; durationSeconds?: number };
@@ -45,6 +45,19 @@ const LS_STATION = "gfr-station";
 const LS_HEARTS = "gfr-hearts-v1";
 const RESYNC_MS = 5000;
 const DRIFT_SEC = 2;
+// A song whose file runs out this close to its scheduled end is left to its
+// own "ended" event to change songs (see the lead note below).
+const END_GUARD_SEC = 3;
+// Gapless handoff (round 2, Sean 2026-12-14: "it doesn't repeat, but now it
+// just stops"). A locked phone only lets a page start sound while sound is
+// already playing; the split second of silence between two songs was enough
+// for it to refuse the next one. So the next song loads into a second audio
+// element ahead of time and starts just before the current one ends: the
+// phone never hears silence. The second element is unlocked by the
+// listener's own tap (a 0.1 s silent clip), which phones require.
+const PRELOAD_SEC = 25;
+const HANDOFF_SEC = 1.5;
+const SILENT_CLIP = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 
 /* ---------- small device store: never throws (private windows, blocked storage) ---------- */
 export function readStore<T>(key: string, fallback: T): T {
@@ -103,6 +116,10 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const [artistStations, setArtistStations] = useState<Record<string, ArtistStation>>({});
 
   const liveRef = useRef<HTMLAudioElement | null>(null);
+  const spareRef = useRef<HTMLAudioElement | null>(null);
+  const sparePrimed = useRef(false);
+  const nextPath = useRef<string | null>(null);
+  const handoffAt = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pvRef = useRef<HTMLAudioElement | null>(null);
   const schedRef = useRef<Record<string, Schedule>>({});
   const stationRef = useRef(MAIN_SLUG);
@@ -110,14 +127,30 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const curPath = useRef<string | null>(null);
   const previewRef = useRef<Preview | null>(null);
   const sessionId = useRef<string>("");
+  // How far this listener runs ahead of the shared clock, in ms (radio fix,
+  // Sean 2026-12-14: songs replayed for a second or two, and the radio stopped
+  // on a locked phone after a few songs). Audio files can end a fraction of a
+  // second before their scheduled slot does. The old "ended" handler then
+  // asked the clock, got the same song, and play() restarted it from the top
+  // until the 5-second resync moved on. That later change of song happened in
+  // a timer, which a locked phone may refuse to play from, so the radio went
+  // silent. Now, when a file ends early, this listener steps the clock forward
+  // to the next song inside the "ended" event itself (the one place a locked
+  // phone always lets the next song start), and stays that far ahead.
+  const lead = useRef(0);
 
   const current = (): Schedule => schedRef.current[stationRef.current] ?? { rotation: [], overrides: [] };
-  const resolveNow = () => { const s = current(); return resolvePlayhead(Date.now(), s.rotation, s.overrides); };
+  const resolveNow = () => { const s = current(); return resolvePlayhead(Date.now() + lead.current, s.rotation, s.overrides); };
 
   const liveAudio = useCallback(() => {
     if (!liveRef.current) { const a = new Audio(); a.preload = "auto"; liveRef.current = a; }
     return liveRef.current;
   }, []);
+  const spareAudio = useCallback(() => {
+    if (!spareRef.current) { const a = new Audio(); a.preload = "auto"; spareRef.current = a; }
+    return spareRef.current;
+  }, []);
+  const clearHandoff = () => { if (handoffAt.current) { clearTimeout(handoffAt.current); handoffAt.current = null; } nextPath.current = null; };
   const pvAudio = useCallback(() => {
     if (!pvRef.current) { const a = new Audio(); a.preload = "none"; pvRef.current = a; }
     return pvRef.current;
@@ -133,9 +166,16 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     if (!r) return;
     setOnAir(prev => (prev && prev.path === r.path && prev.type === r.type ? prev : r));
     const a = liveAudio();
+    // The song on the clock already finished playing here: never restart it
+    // (play() on an ended element starts it over). The "ended" handler moves on.
+    if (curPath.current === r.path && a.ended) return;
     try {
       if (curPath.current !== r.path) {
+        // The clock moved on while the file still has its last few seconds:
+        // let it finish, and let its "ended" event start the next song.
+        if (curPath.current && !a.paused && !a.ended && isFinite(a.duration) && a.duration - a.currentTime < END_GUARD_SEC) return;
         curPath.current = r.path;
+        clearHandoff();
         const asked = Date.now();
         a.onloadedmetadata = () => { try { a.currentTime = r.offsetSeconds + (Date.now() - asked) / 1000; } catch { /* next resync */ } };
         a.src = r.path;
@@ -145,7 +185,12 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
       }
     } catch { /* retried by onloadedmetadata or the next resync */ }
     if (autoplay && a.paused) {
-      a.play().then(() => announcePlay()).catch(() => { wantLive.current = false; setLive(false); });
+      a.play().then(() => announcePlay()).catch(() => {
+        // A phone that is locked may refuse play() from here: keep the radio
+        // on and try again the moment the page is back (visibility handler).
+        if (typeof document !== "undefined" && document.hidden) return;
+        wantLive.current = false; setLive(false);
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveAudio]);
@@ -153,7 +198,9 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const stopLive = useCallback(() => {
     wantLive.current = false;
     setLive(false);
+    clearHandoff();
     liveRef.current?.pause();
+    spareRef.current?.pause();
   }, []);
 
   const pausePreviewAudio = useCallback(() => {
@@ -164,6 +211,17 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   const startLive = useCallback(() => {
     if (!current().rotation.length) return;
     if (previewRef.current) { pausePreviewAudio(); setPv(null); }
+    if (liveRef.current?.paused ?? true) lead.current = 0; // a fresh start joins the shared clock again
+    // Unlock the second player inside this tap, for the gapless handoff.
+    if (!sparePrimed.current) {
+      const sp = spareAudio();
+      try {
+        sp.src = SILENT_CLIP;
+        sp.play().then(() => { sparePrimed.current = true; sp.pause(); }).catch(() => { /* handoff falls back to "ended" */ });
+      } catch { /* old browsers */ }
+    }
+    // iPhone (Safari 16.4+): ask for a music session, so sound keeps going with the screen off.
+    try { const as = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (as) as.type = "playback"; } catch { /* unsupported */ }
     wantLive.current = true;
     setLive(true);
     tuneToNow(true);
@@ -199,6 +257,8 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     }
     const keepPlaying = autoplay || wantLive.current;
     liveRef.current?.pause();
+    spareRef.current?.pause();
+    clearHandoff();
     curPath.current = null;
     if (previewRef.current) { pausePreviewAudio(); setPv(null); }
     stationRef.current = slug;
@@ -274,6 +334,18 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Back from a locked screen or another app: if the radio should be playing
+  // and the phone stopped it, pick it straight back up.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden || !wantLive.current) return;
+      const a = liveRef.current;
+      if (a && (a.paused || a.ended)) tuneToNow(true);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [tuneToNow]);
+
   // Keep the live stream locked to the clock while it plays.
   useEffect(() => {
     if (!live) return;
@@ -281,11 +353,61 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     return () => clearInterval(t);
   }, [live, tuneToNow]);
 
-  // One handler set for each element's whole life.
+  // Start the preloaded next song on the second element, then retire this one.
+  const handoff = useCallback(() => {
+    handoffAt.current = null;
+    const a = liveRef.current, b = spareRef.current;
+    if (!a || !b || !wantLive.current || a.paused || !nextPath.current) return;
+    const r = resolveNow();
+    if (!r || r.path !== curPath.current) return;
+    const bump = Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
+    const to = nextPath.current;
+    lead.current += bump;
+    liveRef.current = b; spareRef.current = a; curPath.current = to; nextPath.current = null;
+    b.onloadedmetadata = null;
+    try { if (b.currentTime > 0.5) b.currentTime = 0; } catch { /* starts where it is */ }
+    b.play().then(() => { announcePlay(); a.pause(); }).catch(() => {
+      // Refused: put things back; this song's "ended" event moves on instead.
+      liveRef.current = a; spareRef.current = b; curPath.current = r.path; lead.current -= bump;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // One handler set for each element's whole life (both live elements, since they swap).
   useEffect(() => {
-    const a = liveAudio();
-    a.onended = () => { if (wantLive.current) tuneToNow(true); };
-    a.onerror = () => { curPath.current = null; };
+    const wire = (a: HTMLAudioElement) => {
+      a.onended = () => {
+        if (a !== liveRef.current || !wantLive.current) return;
+        // Still the same song on the clock: step ahead to where the next one starts.
+        const r = resolveNow();
+        if (r && r.path === curPath.current) lead.current += Math.max(0, r.durationSeconds - r.offsetSeconds) * 1000 + 50;
+        tuneToNow(true);
+      };
+      a.onerror = () => { if (a === liveRef.current) curPath.current = null; };
+      a.ontimeupdate = () => {
+        if (a !== liveRef.current || !wantLive.current || a.paused || handoffAt.current || !sparePrimed.current) return;
+        if (!isFinite(a.duration)) return;
+        const r = resolveNow();
+        if (!r || r.path !== curPath.current) return;
+        const slotLeft = Math.max(0, r.durationSeconds - r.offsetSeconds);
+        const left = Math.min(slotLeft, a.duration - a.currentTime);
+        if (left > PRELOAD_SEC) return;
+        if (!nextPath.current) {
+          const s = current();
+          const n = resolvePlayhead(Date.now() + lead.current + slotLeft * 1000 + 50, s.rotation, s.overrides);
+          if (!n || n.path === curPath.current) return;
+          const b = spareAudio();
+          b.onloadedmetadata = null;
+          b.pause();
+          b.src = n.path;
+          try { b.load(); } catch { /* loads on play */ }
+          nextPath.current = n.path;
+        }
+        if (left <= HANDOFF_SEC) handoffAt.current = setTimeout(handoff, Math.max(0, left * 1000 - 250));
+      };
+    };
+    wire(liveAudio());
+    wire(spareAudio());
 
     const p = pvAudio();
     const end = () => {
@@ -316,7 +438,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
     p.onplay = () => { const cur = previewRef.current; if (cur) setPv({ ...cur, playing: true }); };
     p.onpause = () => { const cur = previewRef.current; if (cur && !cur.ended) setPv({ ...cur, playing: false }); };
     p.onerror = () => { const cur = previewRef.current; if (cur) setPv({ ...cur, playing: false, failed: true }); };
-  }, [liveAudio, pvAudio, tuneToNow, setPv]);
+  }, [liveAudio, spareAudio, handoff, pvAudio, tuneToNow, setPv]);
 
   /* ---------- previews (Hearted songs) ---------- */
   /** Play a song off the radio: its 30-second preview, or with `fullUrl` (a supporter's stream) the whole song on demand. */
@@ -379,8 +501,28 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
       : all.filter(h => h.songId !== s.songId);
     writeStore(LS_HEARTS, next);
     setHearts(next);
+    // Counted on our side for everyone, saved to the account when signed in (2026-12-17).
+    sendRadioHeart({ songId: s.songId, title: s.title, artist: s.artist, slug: s.slug, coverUrl: s.coverUrl ?? null }, on, stationRef.current);
     return on;
   }, [hearts]);
+  // Send this device's hearts once per visit and on sign-in; a signed-in listener gets their
+  // account's hearts from other devices merged into this device's list.
+  useEffect(() => {
+    let on = true;
+    const merge = (fromAccount: Heart[]) => {
+      if (!on || !fromAccount.length) return;
+      const local = readStore<Heart[]>(LS_HEARTS, []);
+      const have = new Set(local.map(h => h.songId));
+      const add = fromAccount.filter(h => h && h.songId && h.title && !have.has(h.songId));
+      if (!add.length) return;
+      const next = [...local, ...add].sort((a, b) => (b.at || 0) - (a.at || 0));
+      writeStore(LS_HEARTS, next);
+      setHearts(next);
+    };
+    syncRadioHearts(readStore<Heart[]>(LS_HEARTS, [])).then(merge);
+    const unsub = onSignedIn(() => syncRadioHearts(readStore<Heart[]>(LS_HEARTS, [])).then(merge));
+    return () => { on = false; unsub(); };
+  }, []);
   useEffect(() => {
     const onStorage = (e: StorageEvent) => { if (e.key === LS_HEARTS) setHearts(readStore<Heart[]>(LS_HEARTS, [])); };
     window.addEventListener("storage", onStorage);
@@ -444,7 +586,7 @@ export function useLiveRadio(opts: { syncUrl?: boolean } = {}) {
   }, [onAir, preview, live, stationInfo]);
 
   // Clean up audio when the page goes away (client navigation).
-  useEffect(() => () => { liveRef.current?.pause(); pvRef.current?.pause(); }, []);
+  useEffect(() => () => { clearHandoff(); liveRef.current?.pause(); spareRef.current?.pause(); pvRef.current?.pause(); }, []);
 
   return {
     stations, station, stationInfo, schedules, loading,

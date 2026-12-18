@@ -16,6 +16,7 @@ import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RosterData, RosterArtist } from "@/lib/artistPage";
 import { useT } from "@/components/i18n/I18n";
 import { supabase } from "@/lib/supabase";
+import DeleteAccount from "./DeleteAccount";
 
 function titleCase(slug: string): string {
   return slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -120,6 +121,8 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
               <button type="button" className="pill ghost" onClick={out} disabled={busy !== null}>{busy === "out" ? t("you.signingOut") : t("you.signOut")}</button>
             </div>
           </section>
+
+          {!me.staff ? <DeleteAccount onDeleted={signOut} /> : null}
 
           <section className="ysec" aria-labelledby="yArtists">
             <div className="ysec-h">

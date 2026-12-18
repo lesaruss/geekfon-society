@@ -260,7 +260,7 @@ export default function PrivacyPolicy() {
       <main>
         <div>
           <h1>Privacy Policy</h1>
-          <p className="subtitle">Last updated: November 30, 2026</p>
+          <p className="subtitle">Last updated: December 17, 2026</p>
 
           <div className="content">
             <section>
@@ -294,6 +294,12 @@ export default function PrivacyPolicy() {
                 <h3>Device Information</h3>
                 <p>
                   We collect device type, operating system, app version, and unique device identifiers to provide and maintain the App.
+                </p>
+              </div>
+              <div>
+                <h3>Radio Listening and Hearts</h3>
+                <p>
+                  When GeekFon Radio plays, we count how long it plays, which station and song, and the approximate city, region and country the connection comes from. We get the location from our hosting provider at the moment you listen; we do not store your IP address. When you heart a song, we count that heart so we can see which songs people love, whether or not you are signed in. If you are signed in, your hearts are also saved to your account. We never sell this information.
                 </p>
               </div>
             </section>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAppRequest, APP_CHECKOUT_REFUSAL } from "@/lib/server/appRequest";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { SOCIETY_PLANS, isSocietyPlan, foundingOpen, FOUNDING_CLOSES_LABEL } from "@/lib/societyPlans";
@@ -33,6 +34,8 @@ const LESARS_MAP: Record<string, number> = {
 };
 
 export async function POST(req: NextRequest) {
+  // Never open Stripe inside the GeekFon app (App Store 3.1.1, Play payments policy).
+  if (isAppRequest(req)) return NextResponse.json({ error: APP_CHECKOUT_REFUSAL, app: true }, { status: 403 });
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2024-06-20" });
   const supabase = createClient(
     (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)!,
