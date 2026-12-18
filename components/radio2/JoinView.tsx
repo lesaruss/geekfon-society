@@ -72,7 +72,7 @@ export default function JoinView({ token, state, test }: { token: string; state:
         {head(`Welcome to the Society, ${state.firstName}.`, plan ? `You're a ${plan}.` : "Your payment went through. We're setting up your membership now.")}
         <section>
           <div className="done">
-            <p>Sign in with this same email address and everything opens up: every artist, every album, the whole catalog.</p>
+            <p>Sign in with this same email address to take your seat in the Society. Every artist and album plays in full while you are a member.</p>
             <div className="cta">
               <Link className="pill" href="/login">Sign in</Link>
               <Link className="pill gh" href="/roster">Meet the artists</Link>
@@ -91,7 +91,7 @@ export default function JoinView({ token, state, test }: { token: string; state:
             <div className="plan">
               <h2>Society Member</h2>
               <div className="amt">$11<span>a month</span></div>
-              <p>Stream the whole GeekFon catalog, every artist and every album, plus your seat in the Society.</p>
+              <p>A seat in GeekFon Society, the artist-first home for AI music: your own artist page and your own paid fan community. Every artist and album plays in full while you are a member.</p>
               {/* Renewal terms beside the button (Fla. Stat. 501.165, ROSCA; canon-legal-primer payments). */}
               <p className="fine">$11 today, then $11 every month on the same date until you cancel. To cancel, go to geekfon.ai/you and choose Manage membership; you won&apos;t be charged again and you keep access to the end of the month you paid for. No refunds for part of a month. Albums you buy stay yours.</p>
               <button type="button" disabled={!!busy} onClick={() => start("society-monthly")}>{busy === "society-monthly" ? "Opening checkout..." : "Join for $11 a month"}</button>

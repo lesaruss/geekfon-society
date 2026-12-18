@@ -78,7 +78,7 @@ function build(kind: string, b: Record<string, unknown>): Built | string {
     return {
       subject: "Welcome to GeekFon Society: your membership details",
       html: frame(`Welcome to the Society, ${first}.`,
-        p("Your membership is active. Sign in with this email address and the whole catalog is yours.") +
+        p("Your membership is active. Sign in with this email address to take your seat in the Society. Every artist and album plays in full while you are a member.") +
         p("<strong>Your plan:</strong> GeekFon Society Membership, $11 a month.") +
         p(`<strong>Renewal:</strong> your membership renews automatically every month and we charge $11 to the card you used. Your next charge is on ${next}. It keeps renewing until you cancel.`) +
         p("<strong>To cancel:</strong> sign in at geekfon.ai/you, choose Manage membership, then Cancel. Cancel before your next charge date and you won't be charged again. You keep your membership until the end of the month you paid for. We don't refund part of a month. Albums you buy stay yours.") +
@@ -91,7 +91,7 @@ function build(kind: string, b: Record<string, unknown>): Built | string {
     return {
       subject: "Welcome, Founding Member",
       html: frame(`Welcome to the Society, ${first}.`,
-        p("You're a Founding Member of GeekFon Society. Sign in with this email address and the whole catalog is yours.") +
+        p("You're a Founding Member of GeekFon Society. Sign in with this email address to take your seat. Every artist and album plays in full, for good.") +
         p("<strong>Your plan:</strong> Founding Membership, one payment of $111.") +
         p("<strong>Renewal:</strong> none. This was a one-time payment. It never renews and we will never charge you for this membership again.") +
         p("Questions? Just reply to this email."),

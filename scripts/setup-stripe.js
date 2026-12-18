@@ -17,7 +17,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const SOCIETY = [
   { lookup_key: 'gfs_society_monthly_v1', unit_amount: 1100, recurring: { interval: 'month' },
-    product: { name: 'GeekFon Society Membership', description: 'The whole GeekFon catalog, your seat in the Society. $11 a month, cancel any time.' } },
+    product: { name: 'GeekFon Society Membership', description: 'A seat in GeekFon Society, the artist-first home for AI music. $11 a month, renews monthly until you cancel.' } },
   { lookup_key: 'gfs_society_founding_v1', unit_amount: 11100,
     product: { name: 'GeekFon Society Founding Membership', description: 'Everything a Society Member gets, for good. Sold through January 31, 2027.' } },
 ];

@@ -1,6 +1,7 @@
 // GeekFon Society membership plans (Sean, GeekFon marketing room 2026-12-05;
 // canon-geekfon-album-model society_model_2026_12_02 and _12_07).
-//   Society membership: $11 a month, the whole catalog while subscribed.
+//   Society membership: $11 a month, a seat in the Society (sold as joining, never as
+//   access to songs: Decision 4, PR #27); every song plays in full while subscribed.
 //   Founding membership: $111 once, a permanent tier, sold only through
 //   Jan 31 2027 11:59 PM Eastern, then closed to new sales.
 // Shared by the pay page, /api/checkout and the Stripe webhook so the price,
