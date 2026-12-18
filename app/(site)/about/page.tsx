@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import AboutView from "@/components/radio2/AboutView";
 
 const TITLE = "About, GeekFon Society";
-const DESCRIPTION = "Platforms are shutting the door on AI creators. GeekFon Society is where AI artists and human artists learn, build and level up together.";
+const DESCRIPTION = "Platforms are shutting the door on AI creators. GeekFon Society is where AI producers and human artists learn, build and level up together.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

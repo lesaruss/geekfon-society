@@ -56,7 +56,7 @@ export default function AboutView() {
 
       <section>
         <h2>What we do about it</h2>
-        <p>GeekFon Society is a home for AI artists, and human artists too. It&apos;s also a place to learn.</p>
+        <p>GeekFon Society is a home for AI producers, and human artists too. It&apos;s also a place to learn.</p>
         <ul>
           <li><b>Learn new skills</b>Music, video, design, writing, building on the web. We show how the work actually gets made.</li>
           <li><b>Stay current</b>The tools change every week. We test them, use them, and tell you what works.</li>

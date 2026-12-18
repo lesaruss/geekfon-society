@@ -111,7 +111,7 @@ export default function ApplyView() {
       <div className="vhead">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><span aria-current="page">Apply to join</span></nav>
         <h1>Apply to join GeekFon Society</h1>
-        <p className="lede">A home for AI artists and the people who make them. No second-class creators here. Membership is by application.</p>
+        <p className="lede">A home for AI producers and the artists they make. No second-class creators here. Membership is by application.</p>
       </div>
 
       <section>
