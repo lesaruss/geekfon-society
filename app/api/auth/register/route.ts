@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { formGuardForward } from '@/lib/formGuard';
 
 export async function POST(req: NextRequest) {
   try {
-    const { fullName, dateOfBirth, email, tier, acceptTerms } = await req.json();
+    const body = await req.json();
+    const { fullName, dateOfBirth, email, tier, acceptTerms } = body;
 
     // Validate input
     if (!fullName || !dateOfBirth || !email) {
@@ -46,14 +48,18 @@ export async function POST(req: NextRequest) {
     // code and promotes the pending profile into a real gfs_members row.
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://fwbhwfxpncrsfhttimna.supabase.co';
     const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    // Form Guard (canon-form-guard-standard): BotID vouch, honeypot, render time, page, utm and visitor IP go to the edge function.
+    const guard = await formGuardForward(req, body);
 
     const response = await fetch(`${supabaseUrl}/functions/v1/gfs-auth-email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${supabaseServiceRoleKey}`,
+        ...guard.headers,
       },
       body: JSON.stringify({
+        ...guard.fields,
         mode: 'register',
         email,
         name: fullName,

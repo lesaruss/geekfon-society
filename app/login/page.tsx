@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormGuard, Honeypot } from '@/lib/formGuardClient';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import SiteChrome from '@/components/SiteChrome';
@@ -19,6 +20,7 @@ function LoginPageInner() {
   useEffect(() => { if (redirect) rememberReturn(redirect); }, [redirect]);
 
   const [state, setState] = useState<State>('form');
+  const { fgHp, setFgHp, guardFields } = useFormGuard();
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -67,7 +69,7 @@ function LoginPageInner() {
       const res = await fetch('/api/auth/send-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...guardFields() }),
       });
 
       if (!res.ok) {
@@ -131,7 +133,7 @@ function LoginPageInner() {
       const res = await fetch('/api/auth/send-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...guardFields() }),
       });
 
       if (!res.ok) {
@@ -205,6 +207,7 @@ function LoginPageInner() {
             )}
 
             <form onSubmit={handleEmailSubmit} noValidate>
+              <Honeypot value={fgHp} onChange={setFgHp} />
               <div className={styles.inputGroup}>
                 <label htmlFor="email" className={styles.inputLabel}>
                   Email Address
