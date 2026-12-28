@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormGuard, Honeypot } from '@/lib/formGuardClient';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import SiteChrome from '@/components/SiteChrome';
@@ -15,6 +16,7 @@ function RegisterPageInner() {
   const searchParams = useSearchParams();
 
   const [state, setState] = useState<State>('form');
+  const { fgHp, setFgHp, guardFields } = useFormGuard();
   const [fullName, setFullName] = useState('');
   const [dobMonth, setDobMonth] = useState('');
   const [dobDay, setDobDay] = useState('');
@@ -145,6 +147,7 @@ function RegisterPageInner() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ...guardFields(),
           fullName: fullName.trim(),
           dateOfBirth: buildDateOfBirth(dobMonth, dobDay, dobYear),
           email,
@@ -217,7 +220,7 @@ function RegisterPageInner() {
       const res = await fetch('/api/auth/resend-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...guardFields() }),
       });
 
       if (!res.ok) {
@@ -283,6 +286,7 @@ function RegisterPageInner() {
             )}
 
             <form onSubmit={handleFormSubmit} noValidate>
+              <Honeypot value={fgHp} onChange={setFgHp} />
               <div className={styles.inputGroup}>
                 <label htmlFor="fullName" className={styles.inputLabel}>
                   Full Name
