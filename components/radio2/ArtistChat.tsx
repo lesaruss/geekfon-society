@@ -16,6 +16,7 @@ import type { EngageCan, EngageCounts, ThreadComment } from "@/app/api/roster/[a
 import { IcHeart, IcPlay } from "./icons";
 import { IcChat, IcLock, IcComment, IcCamera, IcSpeaker, IcTranslate } from "./artistIcons";
 import { useI18n } from "@/components/i18n/I18n";
+import { useAppHidesPurchases } from "@/lib/appMode";
 
 type Data = { day: string; days: string[]; today: string; messages: ChatMessage[]; locked: ChatLockedDay | null; freeDays: string[]; supporter: boolean; people: Record<string, ChatPerson>; staff: boolean; opensOn?: string | null };
 
@@ -67,6 +68,9 @@ function signInHref(): string {
 
 export default function ArtistChat({ slug, artistName, onUnlock }: { slug: string; artistName: string; onUnlock: () => void }) {
   const { t, locale } = useI18n();
+  // App 1.0 (lib/appMode.ts): no unlock buttons or prices, and no member comments or replies (Apple 1.2: content from
+  // other people needs report and block first). The story lines and the Like button stay.
+  const noBuy = useAppHidesPurchases();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState(false);
   const [translated, setTranslated] = useState<Set<string>>(new Set());
@@ -154,7 +158,7 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
       </div>
 
       {data.locked ? (
-        <div className="empty" style={{ marginTop: 18 }}><IcLock /><span>{t("chat.lockedDay", { cast: data.locked.cast.map(s => person(s).name).join(", "), name: artistName })} <button type="button" className="lnk" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button></span></div>
+        <div className="empty" style={{ marginTop: 18 }}><IcLock /><span>{t(noBuy ? "chat.lockedDayApp" : "chat.lockedDay", { cast: data.locked.cast.map(s => person(s).name).join(", "), name: artistName })}{noBuy ? null : <> <button type="button" className="lnk" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button></>}</span></div>
       ) : !data.messages.length ? (
         <div className="empty" style={{ marginTop: 18 }}><IcChat /><span>
           {data.opensOn && data.opensOn > data.today
@@ -219,13 +223,13 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
                         <button type="button" className="like" onClick={() => toggleLike(m.id)} aria-pressed={c.liked} aria-label={c.liked ? t("chat.unlikeLine") : t("chat.likeLine")}>
                           <IcHeart size={14} on={c.liked} /><span>{c.likes > 0 ? c.likes : t("chat.like")}</span>
                         </button>
-                        <button type="button" className="like" onClick={() => setOpenThread(t => (t === m.id ? null : m.id))} aria-expanded={openThread === m.id}>
+                        {noBuy ? null : <button type="button" className="like" onClick={() => setOpenThread(t => (t === m.id ? null : m.id))} aria-expanded={openThread === m.id}>
                           <IcComment /><span>{c.comments > 0 ? c.comments : t("chat.comment")}</span>
-                        </button>
+                        </button>}
                       </>
                     ) : null}
                   </div>
-                  {openThread === m.id && engage ? (
+                  {openThread === m.id && engage && !noBuy ? (
                     <Thread slug={slug} artistName={artistName} messageId={m.id} can={engage.can} onUnlock={onUnlock} onCount={d => bumpComments(m.id, d)} />
                   ) : null}
                 </div>
@@ -236,7 +240,7 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
         </ol>
       )}
 
-      {can && !can.comment ? (
+      {can && !can.comment && !noBuy ? (
         <div className="compose">
           <IcLock />
           <p>
@@ -244,11 +248,11 @@ export default function ArtistChat({ slug, artistName, onUnlock }: { slug: strin
               : can.why === "minor" ? <>{t("chat.minorNote")}</>
               : <>{t("chat.supportersCan", { name: artistName })}</>}
           </p>
-          {can.why !== "minor" ? <button type="button" className="pill acp" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button> : null}
+          {can.why !== "minor" && !noBuy ? <button type="button" className="pill acp" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button> : null}
         </div>
       ) : null}
       <p className="cnote after">
-        {t("chat.footer")}
+        {t(noBuy ? "chat.footerApp" : "chat.footer")}
         {data.staff ? <> <a className="lnk" href="/dashboard/chat-room">{t("chat.editInRoom")}</a></> : null}
       </p>
 
@@ -276,6 +280,7 @@ function Thread({ slug, artistName, messageId, can, onUnlock, onCount }: {
   slug: string; artistName: string; messageId: string; can: EngageCan; onUnlock: () => void; onCount: (d: number) => void;
 }) {
   const { t } = useI18n();
+  const noBuy = useAppHidesPurchases();
   const [list, setList] = useState<ThreadComment[] | null>(null);
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<ThreadComment | null>(null);
@@ -350,7 +355,7 @@ function Thread({ slug, artistName, messageId, can, onUnlock, onCount }: {
           {note ? <p className="cm-note">{note}</p> : null}
         </div>
       ) : can.why === "support" ? (
-        <p className="cm-gate">{t("chat.supportersDo", { name: artistName })} <button type="button" className="lnk" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button></p>
+        <p className="cm-gate">{t("chat.supportersDo", { name: artistName })}{noBuy ? null : <> <button type="button" className="lnk" onClick={onUnlock}>{t("chat.unlockPrice", { name: artistName })}</button></>}</p>
       ) : can.why === "signin" ? (
         <p className="cm-gate">{withLink(t("chat.readingFreeSignIn"), <a className="lnk" href={signInHref()}>{t("chat.signIn")}</a>)}</p>
       ) : null}

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
 import SiteChrome from "@/components/SiteChrome";
+import { appHidesPurchases } from "@/lib/appMode";
 import { supabase } from "@/lib/supabase";
 
 const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3CDGnUNmLloVUBJsrfOxR8cZFdv/";
@@ -243,6 +244,8 @@ const ACCENT_CTA = "#C41677"; // darker shade of the brand pink specifically for
 const TOTAL_SLIDES = 3;
 
 export default function PassportPage() {
+  // App 1.0 has no in-app purchases (lib/appMode.ts): this page sells All Access, so the app goes to the free sign-up.
+  useEffect(() => { if (appHidesPurchases()) window.location.replace("/register"); }, []);
   const [slideIdx, setSlideIdx] = useState(0);
   const [visible, setVisible] = useState(true);
   const [activePerk, setActivePerk] = useState(0);

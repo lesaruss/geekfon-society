@@ -22,6 +22,7 @@ const you = {
   fullOnDemand: "Full songs on demand on each artist's page",
   playFull: "Play full songs",
   noArtists: "No artists unlocked yet. Open any artist and press Unlock: $11, one time, and every song plays in full.",
+  noArtistsApp: "No artists unlocked yet. Every song plays a free 30-second preview, and the radio plays them all.",
   seeArtists: "See the artists",
   heartedSongs: "Hearted songs",
   heartedCount_one: "{count} song, saved on this device",

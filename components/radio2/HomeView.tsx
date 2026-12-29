@@ -13,6 +13,7 @@ import { fmtTime, PREVIEW_SECONDS, type Heart } from "./useLiveRadio";
 import { stColor, stInk } from "./radioData";
 import { IcPlay, IcPause, IcHeart, IcHeartSolid, IcLyrics, IcRadio, Eq } from "./icons";
 import { useI18n } from "@/components/i18n/I18n";
+import { useAppHidesPurchases } from "@/lib/appMode";
 import type { OutSoon } from "@/app/api/radio/out-soon/route";
 import { PulseCard, PULSE_CSS } from "./PulseView";
 import type { PulseStory } from "@/lib/gfsPulse";
@@ -22,6 +23,7 @@ export default function HomeView() {
   const { t, locale } = useI18n();
   const { R, view, go, tuneTo, openPanel, openLyrics, heart, openUnlock, homeStationOf, hello, me } = S;
   const pv = R.preview;
+  const noBuy = useAppHidesPurchases(); // app 1.0: no prices, no buy buttons (lib/appMode.ts)
   // Meet the artists (Sean, 2026-11-15 panel): the cast on the home page, one row, in the Artists page card.
   const [cast, setCast] = useState<RosterArtist[]>([]);
   // From the Pulse (Sean, 2026-12-07): the newest stories under Meet the artists, so the story leads people back to the artist.
@@ -64,7 +66,7 @@ export default function HomeView() {
                 <b>{r.title}</b>
                 <small>{r.artists.map(a => a.name).join(", ")} · {t("home.songs", { count: r.tracks.length })}</small>
                 <div className="os-a">
-                  {r.album ? <button type="button" className="p" onClick={() => openUnlock(r.album!.artistSlug, { id: r.album!.id, title: r.album!.title })}>{t("home.getEarly")}</button>
+                  {r.album && !noBuy ? <button type="button" className="p" onClick={() => openUnlock(r.album!.artistSlug, { id: r.album!.id, title: r.album!.title })}>{t("home.getEarly")}</button>
                     : st ? <button type="button" className="p" onClick={() => tuneTo(st.slug)}><IcPlay size={16} />{t("home.playStation", { name: st.name })}</button> : null}
                   {r.artists.length === 1 ? <Link className="g" href={artistHref(r.artists[0].slug)}>{r.artists[0].name}</Link>
                     : <button type="button" className="g" aria-expanded={openList === r.key} onClick={() => setOpenList(openList === r.key ? null : r.key)}>{t("home.tracklist")}</button>}
@@ -108,7 +110,7 @@ export default function HomeView() {
           <div className="hjoin-b">
             <small>{t("home.joinKicker")}</small>
             <h2 id="hJoin">{t("home.joinTitle")}</h2>
-            <p>{t("home.joinBody")}</p>
+            <p>{t(noBuy ? "home.joinBodyApp" : "home.joinBody")}</p>
           </div>
           <div className="hjoin-a">
             <Link className="pill" href="/apply">{t("home.joinApply")}</Link>
@@ -215,7 +217,7 @@ export default function HomeView() {
         )) : (
           <div className="empty" style={{ marginTop: 20 }}><IcHeart size={26} /><span>{t("home.heartsEmpty")}</span></div>
         )}
-        <p className="foot">{t("home.heartedFoot")}</p>
+        <p className="foot">{t(noBuy ? "home.heartedFootApp" : "home.heartedFoot")}</p>
       </>
     );
   };
@@ -227,6 +229,7 @@ export default function HomeView() {
 export function HeartRow({ h }: { h: Heart }) {
   const { R, openLyrics, heart, openUnlock, homeStationOf, me } = useShell();
   const { t, locale } = useI18n();
+  const noBuy = useAppHidesPurchases();
   const pv = R.preview;
   // Unlocked already (one by one, or every artist): the full song is on the artist's page.
   const full = !!h.slug && me.state === "in" && (me.allArtists || me.unlocked.includes(h.slug));
@@ -250,7 +253,7 @@ export function HeartRow({ h }: { h: Heart }) {
       </div>
       <span className="sx">{h.slug ? (full
     ? <Link className="unl" href={artistHref(h.slug)}>{t("home.fullOnPage", { artist: h.artist })}</Link>
-    : <button type="button" className="unl" onClick={() => openUnlock(h.slug!)}>{t("home.unlockFull", { artist: h.artist })}</button>) : null}</span>
+    : noBuy ? null : <button type="button" className="unl" onClick={() => openUnlock(h.slug!)}>{t("home.unlockFull", { artist: h.artist })}</button>) : null}</span>
       <span className="len">{on ? `${fmtTime(pt)} / 0:30` : len}</span>
       <span className="ops">
         <button type="button" className="ib hearted" onClick={() => heart(h)} aria-pressed="true" aria-label={t("home.removeHeart", { title: h.title })}><IcHeart on /></button>

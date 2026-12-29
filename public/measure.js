@@ -9,6 +9,12 @@
 (function () {
   if (window.__gfMeasure) return;
   window.__gfMeasure = true;
+  // Inside the GeekFon Society iOS or Android app (Capacitor, or the "GeekFonApp/" user agent mark from
+  // capacitor.config.ts appendUserAgent) load nothing: no Google Analytics and no Meta pixel (Apple App Tracking
+  // Transparency and the store privacy labels, 2026-12-29). Browsers are unchanged.
+  var inApp = false;
+  try { inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) {}
+  if (inApp || (navigator.userAgent || '').indexOf('GeekFonApp/') !== -1) return;
   var ID = 'G-5YTJ0CZLJY', PIXEL = '1700783668421949';
   var KEY = 'gf_consent', ADS_OFF = 'gf_ads_off';
   var PIXEL_PAGES = /^\/($|(roster|join|register|pro)(\/|$))/;
