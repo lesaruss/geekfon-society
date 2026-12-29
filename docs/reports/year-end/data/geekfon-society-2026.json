@@ -14,8 +14,8 @@
     "band": "#1A1A1A",
     "accent": "#F69820"
   },
-  "headline": "GeekFon Society built a working animated record label in eight months. The audience has not arrived yet.",
-  "lede": "From a code repository opened in April to 13 animated artists, 124 tracks, a 24-hour radio, an artist group chat and an app in internal testing by December. Reach is still small and no one outside the team pays yet: 195 people used geekfon.ai in the last 30 days, and paid membership has not opened. 2026 was the year we built it. 2027 is the year it has to be heard.",
+  "headline": "In its 2026 relaunch, GeekFon Society built a working animated record label in eight months. The audience has not arrived yet.",
+  "lede": "GeekFon began as a fan community years before 2026. Relaunched this year, it went from a code repository opened in April to 13 animated artists, 124 tracks, a 24-hour radio, an artist group chat and an app in internal testing by December. Reach is still small and no one outside the team pays yet: 195 people used geekfon.ai in the last 30 days, and paid membership has not opened. 2026 was the year we built it. 2027 is the year it has to be heard.",
   "kpis": [
     {
       "value": "195",
@@ -157,24 +157,66 @@
       "This year proved the building part. The next part is proving people will come, stay and pay, and that labels and artists want the same engine for their own rosters."
     ]
   },
+  "history": {
+    "title": "History: from fan community to animated label",
+    "sub": "GeekFon was not born in 2026. 2026 is its relaunch. A date or event appears here only with a source; anything else is marked per Sean and is on his list to confirm.",
+    "items": [
+      {
+        "when": "About 2008, per Sean",
+        "title": "Origins",
+        "text": "GeekFon begins, in a slightly different form from today's label. Start year to be confirmed.",
+        "src": "Sean, December 29, 2026"
+      },
+      {
+        "when": "Early years, per Sean",
+        "title": "Lord Zorlot, the mascot",
+        "text": "Lord Zorlot is GeekFon's mascot. That history feeds today's storyline: in the universe Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
+        "src": "Sean, December 29, 2026; canon-geekfon-roster-affiliation-structure"
+      },
+      {
+        "when": "Meetup era, events seen 2017 to 2019",
+        "title": "The meetup group",
+        "text": "Geekfon Society on Meetup, Fort Lauderdale, formerly AIUAnime: a social club for fans of anime, manga, comics, sci-fi, wrestling and gaming, co-organized by Sean R. Its page lists 683 members and 125 past events, including Geekfon Riot in July 2017 and an anime film night in January 2019.",
+        "src": "meetup.com/geekfon, as shown by web search on December 29, 2026"
+      },
+      {
+        "when": "Date to confirm, per Sean",
+        "title": "A Boruto meetup at the movies",
+        "text": "One of the meetups was a Boruto screening at a movie theater.",
+        "src": "Sean, December 29, 2026"
+      },
+      {
+        "when": "April 17, 2026",
+        "title": "The relaunch",
+        "text": "The geekfon-society code repository opens: the start of GeekFon Society's return as an animated music universe, with Lord Zorlot back in the story (per Sean).",
+        "src": "GitHub repository record; Sean, December 29, 2026"
+      }
+    ],
+    "confirm": [
+      "The year GeekFon began (about 2008, per Sean) and what it was called then.",
+      "When Lord Zorlot became the mascot.",
+      "When the meetup group started and its last event (events seen on its page run from 2017 to January 2019), and whether AIUAnime is the group's earlier name.",
+      "The date and theater of the Boruto meetup."
+    ]
+  },
   "quarters": {
     "title": "2026 by quarter",
-    "sub": "From the brand's first activity on record. Each quarter lists what happened and the numbers we can stand behind.",
+    "sub": "2026 is the relaunch year. Each quarter lists what happened and the numbers we can stand behind; the community before it is in the History section.",
     "list": [
       {
         "q": "Q1",
         "dates": "Jan to Mar",
-        "name": "Before the record",
+        "name": "Before the relaunch",
         "items": [],
         "numbers": [],
-        "src": "No GeekFon Society activity is on record before April 17, 2026, in the database, the code history or the analytics. Nothing is reported for this quarter."
+        "src": "The 2026 relaunch has no activity on record before April 17, 2026, in the database, the code history or the analytics, so nothing is reported for this quarter. GeekFon itself is older: see History."
       },
       {
         "q": "Q2",
         "dates": "Apr to Jun",
         "name": "Foundation",
         "items": [
-          "Apr 17: the geekfon-society code repository is created, the first trace of the brand.",
+          "Apr 17: the geekfon-society code repository is created, the first trace of the relaunch.",
           "May 31: song audits begin (the A&R review of every track).",
           "Jun 12: the GeekFon Society Blueprint is published.",
           "Jun 14 to 20: the artist profiles are created, Roxanne first."
@@ -553,9 +595,9 @@
   },
   "data": {
     "title": "Data and sources",
-    "sub": "Every number in this report was taken from the source on December 28, 2026. Where a number does not exist, we say so here rather than estimate it.",
+    "sub": "Every number in this report was taken from the source on December 28, 2026, except the History section, taken December 29. Where a number does not exist, we say so here rather than estimate it.",
     "gaps": [
-      "Q1 2026: no GeekFon Society activity is on record before April 17, 2026.",
+      "Q1 2026: no activity for the relaunch is on record before April 17, 2026. GeekFon's earlier history is not in our systems; the History section gives what is sourced and what is per Sean.",
       "Website: Vercel Web Analytics is not switched on for geekfon.ai, so Google Analytics 4 is the source, live from August 2. It stores rolling 30-day windows, so quarter totals cannot be added up, and team visits cannot be separated out.",
       "9 posts that reached TikTok and YouTube but missed Facebook and Instagram (Nov 21, Dec 14 to 21) have no measured results, so social views are a minimum.",
       "Facebook post results are not captured. Instagram, TikTok and YouTube are.",
@@ -637,6 +679,12 @@
         "Playbook gfs-marketing-launch",
         "Sean's recorded decisions and concepts",
         "Dec 2 to Dec 28, 2026"
+      ],
+      [
+        "GeekFon meetup era",
+        "Meetup group page meetup.com/geekfon, as shown by web search",
+        "Group name, former name, city, organizer, members and past events as listed; the page itself could not be loaded from our network",
+        "Dec 29, 2026"
       ]
     ]
   }

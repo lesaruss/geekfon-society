@@ -131,7 +131,7 @@ $('top').innerHTML = `
   </div>`;
 
 const S = [
-  ['summary', 'Summary'], ['temperature', 'Temperature'], ['story', 'The story'], ['quarters', 'By quarter'],
+  ['summary', 'Summary'], ['temperature', 'Temperature'], ['story', 'The story'], ...(R.history ? [['history', 'History']] : []), ['quarters', 'By quarter'],
   ['channels', 'Channels'], ['worked', 'What worked'], ['didnt', 'What did not'], ['plan', R.plan.navLabel || 'Next quarter'],
   ['asks', 'Asks'], ['data', 'Data and sources']
 ];
@@ -160,6 +160,12 @@ $('main').innerHTML = `
   <p class="pull">${e(R.story.pull)}</p>
   ${R.story.after.map(p => `<p>${e(p)}</p>`).join('')}
 </div></section>
+
+${R.history ? `<section id="history"><div class="w">
+  <h2>${e(R.history.title)}</h2><p class="sub">${e(R.history.sub)}</p>
+  <div class="list">${R.history.items.map(h => `<div class="item"><span class="dot">·</span><div><h3>${e(h.when)}: ${e(h.title)}</h3><p>${e(h.text)}</p>${src(h.src)}</div></div>`).join('')}</div>
+  ${R.history.confirm && R.history.confirm.length ? `<h3 style="margin:22px 0 6px">Still to confirm</h3><ul>${R.history.confirm.map(c => `<li>${e(c)}</li>`).join('')}</ul>` : ''}
+</div></section>` : ''}
 
 <section id="quarters"><div class="w">
   <h2>${e(R.quarters.title)}</h2><p class="sub">${e(R.quarters.sub)}</p>
