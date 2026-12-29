@@ -5,6 +5,7 @@ import { ADMIN_EMAIL } from "@/app/dashboard/context";
 import { navForTier, parseTier, type Tier, type NavItem } from "@/lib/gfsNav";
 import GfsShell from "@/components/shell/GfsShell";
 import { isStaffAccount } from "@/lib/postAuth";
+import { useAppHidesPurchases } from "@/lib/appMode";
 
 // Staff pages open inside the universal frame once signed in (2026-10-04,
 // Sean: "let's make sure all of the pages are in the frame"). Fans are no
@@ -63,6 +64,8 @@ export default function SiteChrome({
   publicOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  // App 1.0 (lib/appMode.ts): /passport sells All Access, so the app's join links go to the free sign-up.
+  const noBuy = useAppHidesPurchases();
   // Signed-in member to frame: email, raw tier and display name for GfsShell.
   const [framed, setFramed] = useState<{ email: string | null; rawTier: string | null; name: string } | null>(null);
   const [auth, setAuth] = useState<AuthState>({
@@ -258,7 +261,7 @@ export default function SiteChrome({
           {!auth.loading && !isLoggedIn && (
             <div className="gauth">
               <a href="/login" className="glogin">Log in</a>
-              <a href="/passport" className="gcta">Get Passport</a>
+              <a href={noBuy ? "/register" : "/passport"} className="gcta">{noBuy ? "Join free" : "Get Passport"}</a>
             </div>
           )}
 
@@ -308,7 +311,7 @@ export default function SiteChrome({
           </div>
         ) : (
           <div className="gdrawer-cta">
-            <a href="/passport" className="gdrawer-cta-btn" onClick={() => setOpen(false)}>Get Your Passport</a>
+            <a href={noBuy ? "/register" : "/passport"} className="gdrawer-cta-btn" onClick={() => setOpen(false)}>{noBuy ? "Join free" : "Get Your Passport"}</a>
             <p className="gdrawer-cta-sub">Join GeekFon Society and unlock your dashboard and exclusive artist content.</p>
             <a href="/login" className="gdrawer-login" onClick={() => setOpen(false)}>Already a member? Log in</a>
           </div>

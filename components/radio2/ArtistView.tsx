@@ -20,6 +20,7 @@ import { IcPlay, IcPause, IcHeart, IcLyrics, IcArrow, IcRadio } from "./icons";
 import { IcLock, IcPin, IcChat, IcCheck } from "./artistIcons";
 import type { AlbumCard, ArtistPageData, ArtistSong, GalleryTile, SocialPost } from "@/lib/artistPage";
 import { useI18n, useT } from "@/components/i18n/I18n";
+import { useAppHidesPurchases } from "@/lib/appMode";
 
 type Tab = "music" | "chat" | "social" | "press" | "gallery" | "about";
 const TABS: Tab[] = ["music", "chat", "social", "press", "gallery", "about"];
@@ -47,6 +48,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
   const { t, locale } = useI18n();
   const { R, tuneTo, openLyrics, heart, openUnlock, showToast, setBaseTitle, setPageFocus } = useShell();
   const [A, setA] = useState<ArtistPageData>(initial);
+  const noBuy = useAppHidesPurchases(); // app 1.0: no prices, no buy buttons, no unlock sheet (lib/appMode.ts)
   const [tab, setTab] = useState<Tab>("music");
   const [saved, setSaved] = useState(false);
   const access = useRosterAccess(A.slug);
@@ -190,11 +192,11 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
           <span className="sub">
             <span>{s.isRemix ? t("artist.remix") : s.single ? t("artist.single") : A.name}</span>
             {len ? <span className="mlen">{lenText}</span> : null}
-            {!full ? <span className="mlock" title={t("artist.fullSongWithUnlock")}><IcLock size={12} /></span> : null}
+            {!full ? <span className="mlock" title={t(noBuy ? "artist.fullSongMembers" : "artist.fullSongWithUnlock")}><IcLock size={12} /></span> : null}
           </span>
         </div>
         <span className="sx lk">
-          {full ? <span className="lockb ok"><IcCheck size={13} />{t("artist.fullSong")}</span> : <button type="button" className="lockb" onClick={unlock} title={t("artist.unlockFullSongTitle", { name: A.name })}><IcLock size={13} />{t("artist.fullSongWithUnlock")}</button>}
+          {full ? <span className="lockb ok"><IcCheck size={13} />{t("artist.fullSong")}</span> : noBuy ? null : <button type="button" className="lockb" onClick={unlock} title={t("artist.unlockFullSongTitle", { name: A.name })}><IcLock size={13} />{t("artist.fullSongWithUnlock")}</button>}
         </span>
         <span className="len">{lenText}</span>
         <span className="ops">
@@ -233,12 +235,12 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
       </div>
       {gridAlbums.length && !picked ? (
         <>
-          <div className="shelf-h" style={{ margin: "28px 0 12px" }}><h2>{t("artist.albums")}</h2><span className="tag">{t("artist.priceEach", { price: PRICE })}</span></div>
+          <div className="shelf-h" style={{ margin: "28px 0 12px" }}><h2>{t("artist.albums")}</h2>{noBuy ? null : <span className="tag">{t("artist.priceEach", { price: PRICE })}</span>}</div>
           <p className="msub">{access.ownedAlbums === "all"
             ? t("artist.everyAlbumFull", { name: A.name })
             : gridAlbums.some(a => owns(a.id))
-              ? t("artist.ownedAlbums", { count: gridAlbums.filter(a => owns(a.id)).length, titles: gridAlbums.filter(a => owns(a.id)).map(a => a.title).join(` ${t("artist.and")} `), price: PRICE })
-              : t("artist.pickAlbum", { price: PRICE })}</p>
+              ? t(noBuy ? "artist.ownedAlbumsApp" : "artist.ownedAlbums", { count: gridAlbums.filter(a => owns(a.id)).length, titles: gridAlbums.filter(a => owns(a.id)).map(a => a.title).join(` ${t("artist.and")} `), price: PRICE })
+              : t(noBuy ? "artist.pickAlbumApp" : "artist.pickAlbum", { price: PRICE })}</p>
           <div className="albg">
             {gridAlbums.map(a => {
               const n = a.songIds.filter(id => originals.some(o => o.id === id)).length;
@@ -267,9 +269,9 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
               <p className="msub" style={{ margin: "4px 0 10px" }}>{owns(picked.id)
                 ? t("artist.youOwnAlbum")
                 : picked.inProgress
-                  ? t("artist.getItEarlyDesc")
+                  ? t(noBuy ? "artist.inProgressDescApp" : "artist.getItEarlyDesc")
                   : t("artist.albumFullDesc")}</p>
-              {owns(picked.id) ? <span className="lockb ok"><IcCheck size={13} />{t("artist.owned")}</span> : <button type="button" className="pill" onClick={unlock}><IcLock />{picked.inProgress ? t("artist.getItEarly", { price: PRICE }) : t("artist.unlockFor", { name: picked.title, price: PRICE })}</button>}
+              {owns(picked.id) ? <span className="lockb ok"><IcCheck size={13} />{t("artist.owned")}</span> : noBuy ? null : <button type="button" className="pill" onClick={unlock}><IcLock />{picked.inProgress ? t("artist.getItEarly", { price: PRICE }) : t("artist.unlockFor", { name: picked.title, price: PRICE })}</button>}
             </div>
           </div>
         </div>
@@ -278,7 +280,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
       <div className="shelf-h" style={{ margin: "28px 0 12px" }}><h2>{picked ? t("artist.songs") : t("artist.songs")}</h2><span className="tag">{(picked ? owns(picked.id) : supporter) ? t("artist.unlocked") : t("artist.previewsFree")}</span></div>
       {picked ? null : <p className="msub">{supporter
         ? t("artist.supporterSongsNote")
-        : t("artist.freeSongsNote", { name: A.name })}</p>}
+        : t(noBuy ? "artist.freeSongsNoteApp" : "artist.freeSongsNote", { name: A.name })}</p>}
       {originals.length ? <div className="slist">{originals.map(songRow)}</div> : <div className="empty"><IcRadio size={24} /><span>{t("artist.noSongs", { name: A.name })}</span></div>}
       {remixes.length ? (
         <>
@@ -398,7 +400,12 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
               {g.title ? <span className="cap">{g.title}</span> : null}
             </a>
           ))}
-          {Array.from({ length: lockedN }).map((_, i) => (
+          {Array.from({ length: lockedN }).map((_, i) => noBuy ? (
+            <span key={`lk${i}`} className="gi lk" role="img" aria-label={t("artist.lockedPictureLabelApp")}>
+              {blurSrc.length ? <img src={blurSrc[i % blurSrc.length]} alt="" loading="lazy" /> : null}
+              <span className="gl"><span className="lc"><IcLock size={18} /></span>{t("artist.supportersOnly")}</span>
+            </span>
+          ) : (
             <button key={`lk${i}`} type="button" className="gi lk" onClick={unlock} aria-label={t("artist.lockedPictureLabel", { name: A.name })}>
               {blurSrc.length ? <img src={blurSrc[i % blurSrc.length]} alt="" loading="lazy" /> : null}
               <span className="gl"><span className="lc"><IcLock size={18} /></span>{t("artist.supportersOnly")}</span>
@@ -406,7 +413,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
           ))}
         </div>
       ) : <div className="empty"><IcLock /><span>{t("artist.noPictures", { name: A.name })}</span></div>}
-      {lockedN ? <p className="foot">{t("artist.lockedPictures", { count: lockedN, name: A.name })}</p> : null}
+      {lockedN ? <p className="foot">{t(noBuy ? "artist.lockedPicturesApp" : "artist.lockedPictures", { count: lockedN, name: A.name })}</p> : null}
     </>
   );
 
@@ -465,7 +472,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
         <button type="button" className="pill ghost" onClick={toggleSave} aria-pressed={saved}><IcHeart on={saved} />{saved ? t("artist.saved") : t("artist.saveArtist")}</button>
         {supporter
           ? <span className="pill sup"><IcCheck />{access.allArtists ? t("artist.lifetimeUnlocked") : t("artist.unlocked")}</span>
-          : <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.unlockFor", { name: A.name, price: PRICE })}</button>}
+          : noBuy ? null : <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.unlockFor", { name: A.name, price: PRICE })}</button>}
       </div>
       <p className="anote">{t("artist.actionsNote", { name: A.name })}</p>
       <div className="atabs" role="tablist" aria-label={t("artist.sections", { name: A.name })}>

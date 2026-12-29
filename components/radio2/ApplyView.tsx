@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useShell } from "./RadioShell";
 import { SOCIETY_RULES } from "@/lib/societyRules";
-import { useIsApp } from "@/lib/appMode";
+import { useAppHidesPurchases } from "@/lib/appMode";
 
 const APPLY_CSS = `
 .gfr .gf-apply{max-width:820px;padding-bottom:48px}
@@ -76,7 +76,7 @@ const MAKES = [
 ];
 
 export default function ApplyView() {
-  const app = useIsApp(); // in the GeekFon app: no price, payment is arranged after approval by email (App Store 3.1.1 / 3.1.3)
+  const app = useAppHidesPurchases(); // in the GeekFon app 1.0: no price and no payment steps (App Store 3.1.1 / 3.1.3, lib/appMode.ts)
   const { setBaseTitle } = useShell();
   useEffect(() => { setBaseTitle("Apply to join, GeekFon Society"); }, [setBaseTitle]);
   const [f, setF] = useState({ name: "", email: "", city: "", makes: "", artistName: "", artistUrl: "", genres: "", links: "", reason: "", rulesAgreed: false, website: "" });
@@ -139,7 +139,7 @@ export default function ApplyView() {
           <ol>
             <li><b>Apply</b>Tell us who you are and what you make. It takes a few minutes.</li>
             <li><b>We review</b>A real person reads every application.</li>
-            <li><b>Start your membership</b>{app ? "Approved? We email you how to start your membership." : <>Approved? You get a link to start at $11 a month. You only pay once you&apos;re in.</>}</li>
+            <li><b>Start your membership</b>{app ? "Approved? We email you with next steps." : <>Approved? You get a link to start at $11 a month. You only pay once you&apos;re in.</>}</li>
           </ol>
           <p>We&apos;re building the profile, tools and Underground with our first members, and they roll out as they&apos;re ready. Not making music? Members who come to listen and learn are welcome too.</p>
           <button type="button" className="pill next" onClick={() => setTab("rules")}>Next: the rules</button>
@@ -160,7 +160,7 @@ export default function ApplyView() {
           {done ? (
             <div className="done" aria-live="polite">
               <h2>{done.already ? "We already have your application" : "Application received"}</h2>
-              <p>{done.already ? "You applied with this email already. We'll be in touch at that address." : "Thank you for applying. We read every application ourselves and will email you with an answer. If you're approved, you'll get a link to start your membership."}</p>
+              <p>{done.already ? "You applied with this email already. We'll be in touch at that address." : app ? "Thank you for applying. We read every application ourselves and will email you with an answer." : "Thank you for applying. We read every application ourselves and will email you with an answer. If you're approved, you'll get a link to start your membership."}</p>
               <div className="cta">
                 <Link className="pill" href="/pulse">Read the Pulse</Link>
                 <Link className="pill gh" href="/roster">Meet the artists</Link>
