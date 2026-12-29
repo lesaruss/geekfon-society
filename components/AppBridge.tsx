@@ -23,7 +23,10 @@ export default function AppBridge() {
     if (!isApp()) return;
     (window as any).__gfTab = (path: string) => router.push(path);
     document.documentElement.classList.add("gf-app");
-    return () => { delete (window as any).__gfTab; };
+    // Show the page area once the app-mode re-render (no prices, lib/appMode.ts) has painted (app/layout.tsx APP_CSS).
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => { raf2 = requestAnimationFrame(() => document.documentElement.classList.add("gf-ready")); });
+    return () => { cancelAnimationFrame(raf1); cancelAnimationFrame(raf2); delete (window as any).__gfTab; };
   }, [router]);
 
   useEffect(() => {

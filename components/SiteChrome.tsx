@@ -312,7 +312,7 @@ export default function SiteChrome({
         ) : (
           <div className="gdrawer-cta">
             <a href={noBuy ? "/register" : "/passport"} className="gdrawer-cta-btn" onClick={() => setOpen(false)}>{noBuy ? "Join free" : "Get Your Passport"}</a>
-            <p className="gdrawer-cta-sub">Join GeekFon Society and unlock your dashboard and exclusive artist content.</p>
+            <p className="gdrawer-cta-sub">{noBuy ? "Make a free GeekFon Society account for your dashboard and artist content." : "Join GeekFon Society and unlock your dashboard and exclusive artist content."}</p>
             <a href="/login" className="gdrawer-login" onClick={() => setOpen(false)}>Already a member? Log in</a>
           </div>
         )}
