@@ -46,6 +46,8 @@ function frameHtml(d, shotB64, lit) {
 const b = await chromium.launch();
 for (const d of DEVICES) {
   const ctx = await b.newContext({ viewport: { width: d.w, height: d.h - d.status - d.tab }, deviceScaleFactor: d.scale, userAgent: d.ua, isMobile: d.key !== "ipad13" ? true : true, hasTouch: true });
+  // Protected Vercel preview: GF_SHARE=<_vercel_share token> sets the access cookie once per context.
+  if (process.env.GF_SHARE) { const q = await ctx.newPage(); await q.goto(base + "/?_vercel_share=" + process.env.GF_SHARE, { timeout: 60000 }).catch(() => {}); await q.close(); }
   const p = await ctx.newPage();
   for (const s of SHOTS) {
     await p.goto(base + s.path, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});

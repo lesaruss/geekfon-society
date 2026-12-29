@@ -1,4 +1,4 @@
-// gfs-once-store-status v12 (2026-12-29, Logan, GFS mobile launch, Path B). Store fill for com.lesaruss.geekfon,
+// gfs-once-store-status v13 (2026-12-29, Logan, GFS mobile launch, Path B). Store fill for com.lesaruss.geekfon,
 // modeled on vegansexplore-app scripts/store-fill.mjs (the Dec 28 approved run). Runs server side so no key leaves Supabase.
 // Actions (body.action):
 //   status       read only: versions, submissions, builds, IAPs, listing, review detail, Play tracks and listing
@@ -7,6 +7,7 @@
 //   shots_apple  replace the version's screenshots from public image URLs (body.shots: {APP_IPHONE_67: [url..], APP_IPAD_PRO_3GEN_129: [url..]})
 //   shots_play   replace Play phone screenshots, feature graphic and icon from public URLs
 //   release_play save versionCode body.versionCode as the draft production release (never-published apps take only a draft)
+//   put_asset    (header x-asset-path) raw PNG bytes into the private bucket gfs-store-assets; shots_* take "sb:<path>" too
 //   submit_apple add the version to a review submission and submit it (body.go must be true)
 // The review account code is made here and kept in lesaruss_secrets (GFS_REVIEW_CODE); it is written into App Store
 // Connect's review password and never returned.
@@ -22,6 +23,17 @@ async function sha(s: string) { const d = await crypto.subtle.digest("SHA-256", 
 const b64u = (u: Uint8Array | string) => { const b = typeof u === "string" ? new TextEncoder().encode(u) : u; let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 function der(p: string) { const bin = atob(p.replace(/-----[A-Z ]+-----/g, "").replace(/\\n/g, "").replace(/\s+/g, "")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
 async function sqlRun<T>(f: (sql: any) => Promise<T>): Promise<T> { const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false }); try { return await f(sql); } finally { await sql.end(); } }
+// Store images: put_asset uploads raw bytes into the private bucket gfs-store-assets; "sb:<path>" reads them back.
+const BUCKET = "gfs-store-assets";
+async function putAsset(path: string, bytes: Uint8Array) {
+  await fetch(`${SB}/storage/v1/bucket`, { method: "POST", headers: { Authorization: `Bearer ${SVC}`, apikey: SVC, "Content-Type": "application/json" }, body: JSON.stringify({ id: BUCKET, name: BUCKET, public: false }) });
+  const r = await fetch(`${SB}/storage/v1/object/${BUCKET}/${path}`, { method: "POST", headers: { Authorization: `Bearer ${SVC}`, apikey: SVC, "Content-Type": "image/png", "x-upsert": "true" }, body: bytes });
+  return { path, status: r.status, size: bytes.length };
+}
+async function getBytes(u: string): Promise<Uint8Array> {
+  if (u.startsWith("sb:")) { const r = await fetch(`${SB}/storage/v1/object/${BUCKET}/${u.slice(3)}`, { headers: { Authorization: `Bearer ${SVC}`, apikey: SVC } }); if (!r.ok) throw new Error(`asset ${u} ${r.status}`); return new Uint8Array(await r.arrayBuffer()); }
+  return new Uint8Array(await (await fetch(u)).arrayBuffer());
+}
 async function keys() {
   const rows: any[] = await sqlRun((sql) => sql`select key, value from lesaruss_secrets where key in ('ASC_API_KEY_P8','ASC_KEY_ID','ASC_ISSUER_ID','GOOGLE_PLAY_SERVICE_JSON')`);
   return Object.fromEntries(rows.map((r) => [r.key, r.value])) as Record<string, string>;
@@ -161,7 +173,7 @@ async function shotsApple(shots: Record<string, string[]>) {
       r.removed = (old.j.data || []).length;
     }
     for (let i = 0; i < urls.length; i++) {
-      const bytes = new Uint8Array(await (await fetch(urls[i])).arrayBuffer());
+      const bytes = await getBytes(urls[i]);
       const fileName = `${type.toLowerCase()}-${i + 1}.png`;
       const res = await call(`${A}/v1/appScreenshots`, t, { method: "POST", body: JSON.stringify({ data: { type: "appScreenshots", attributes: { fileName, fileSize: bytes.length }, relationships: { appScreenshotSet: { data: { type: "appScreenshotSets", id: set.id } } } } }) });
       if (!res.ok) { r.uploaded.push(`${fileName}: reserve ${res.err}`); continue; }
@@ -234,7 +246,7 @@ async function shotsPlay(b: any) {
       await call(`${B}/edits/${id}/listings/en-US/${kind}`, t, { method: "DELETE" });
       const res: string[] = [];
       for (const u of urls) {
-        const bytes = new Uint8Array(await (await fetch(u)).arrayBuffer());
+        const bytes = await getBytes(u);
         const r = await fetch(`${U}/${kind}?uploadType=media`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "image/png" }, body: bytes });
         res.push(r.ok ? "ok" : `${r.status} ${(await r.text()).slice(0, 200)}`);
       }
@@ -266,6 +278,8 @@ async function status() {
 
 Deno.serve(async (req) => {
   if (await sha(req.headers.get("x-run-key") || "") !== KEY_HASH) return new Response("no", { status: 403 });
+  const ap = req.headers.get("x-asset-path");
+  if (ap) { if (!/^[a-z0-9/_.-]+\.png$/.test(ap)) return new Response("bad path", { status: 400 }); return Response.json(await putAsset(ap, new Uint8Array(await req.arrayBuffer()))); }
   const b = await req.json().catch(() => ({}));
   let out: any;
   try {
