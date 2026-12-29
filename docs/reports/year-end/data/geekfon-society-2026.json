@@ -168,6 +168,12 @@
         "src": "Sean, December 29, 2026"
       },
       {
+        "when": "September 21, 2013",
+        "title": "Earliest record found in Sean's search",
+        "text": "Sean's own search found a record of GeekFon dated September 21, 2013. Web search also shows a Myspace profile under the handle geekfon (Sean Russell) with activity dated August 2013, which may be earlier; the Myspace page could not be loaded from our network to confirm it.",
+        "src": "Sean's search, December 29, 2026; myspace.com/geekfon, as shown by web search on December 29, 2026"
+      },
+      {
         "when": "Early years, per Sean",
         "title": "Lord Zorlot, the mascot",
         "text": "Lord Zorlot is GeekFon's mascot. That history feeds today's storyline: in the universe Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
@@ -193,7 +199,7 @@
       }
     ],
     "confirm": [
-      "The year GeekFon began (about 2008, per Sean) and what it was called then.",
+      "What happened before 2013 (about 2008, per Sean), what GeekFon was called then, and which record is earliest: September 21, 2013 (Sean's search) or the August 2013 Myspace activity.",
       "When Lord Zorlot became the mascot.",
       "When the meetup group started and its last event (events seen on its page run from 2017 to January 2019), and whether AIUAnime is the group's earlier name.",
       "The date and theater of the Boruto meetup."
@@ -684,6 +690,12 @@
         "GeekFon meetup era",
         "Meetup group page meetup.com/geekfon, as shown by web search",
         "Group name, former name, city, organizer, members and past events as listed; the page itself could not be loaded from our network",
+        "Dec 29, 2026"
+      ],
+      [
+        "GeekFon on Myspace",
+        "myspace.com/geekfon, as shown by web search",
+        "Handle, name and activity date as listed; the page itself could not be loaded from our network",
         "Dec 29, 2026"
       ]
     ]
