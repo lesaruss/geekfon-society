@@ -1,4 +1,4 @@
-// gfs-once-store-status v13 (2026-12-29, Logan, GFS mobile launch, Path B). Store fill for com.lesaruss.geekfon,
+// gfs-once-store-status v14 (2026-12-29, Logan, GFS mobile launch, Path B). Store fill for com.lesaruss.geekfon,
 // modeled on vegansexplore-app scripts/store-fill.mjs (the Dec 28 approved run). Runs server side so no key leaves Supabase.
 // Actions (body.action):
 //   status       read only: versions, submissions, builds, IAPs, listing, review detail, Play tracks and listing
@@ -8,6 +8,7 @@
 //   shots_play   replace Play phone screenshots, feature graphic and icon from public URLs
 //   release_play save versionCode body.versionCode as the draft production release (never-published apps take only a draft)
 //   put_asset    (header x-asset-path) raw PNG bytes into the private bucket gfs-store-assets; shots_* take "sb:<path>" too
+//   territory    set one territory available or not (body.code, body.available); China mainland off for 1.0
 //   submit_apple add the version to a review submission and submit it (body.go must be true)
 // The review account code is made here and kept in lesaruss_secrets (GFS_REVIEW_CODE); it is written into App Store
 // Connect's review password and never returned.
@@ -219,6 +220,21 @@ async function submitApple(go: boolean) {
   return o;
 }
 
+// China mainland needs government AI and security filings (App Compliance page) that GeekFon does not have: turn the territory off.
+async function territory(code: string, available: boolean) {
+  const s = await keys(); const t = await ascToken(s); const o: any = {};
+  const av = await call(`${A}/v1/apps/${APP_ID}/appAvailabilityV2`, t);
+  if (!av.ok) return { error: "availability " + av.err };
+  let next: string | null = `${A}/v2/appAvailabilities/${av.j.data.id}/territoryAvailabilities?include=territory&limit=200`; let ta: any = null;
+  while (next && !ta) { const r = await call(next, t); ta = (r.j.data || []).find((x: any) => x.relationships?.territory?.data?.id === code); next = ta ? null : r.j.links?.next || null; }
+  if (!ta) return { error: `territory ${code} not found` };
+  o.before = ta.attributes;
+  const r = await patch(`${A}/v1/territoryAvailabilities/${ta.id}`, t, "territoryAvailabilities", ta.id, { available });
+  o.saved = r.ok ? "saved" : r.err;
+  const a = await call(`${A}/v1/territoryAvailabilities/${ta.id}`, t); o.after = a.j.data?.attributes;
+  return o;
+}
+
 // ---------- Play ----------
 async function playEdit(work: (B: string, id: string, t: string, o: any) => Promise<void>) {
   const s = await keys(); const t = await playToken(s);
@@ -290,6 +306,7 @@ Deno.serve(async (req) => {
       case "shots_apple": out = await shotsApple(b.shots || {}); break;
       case "shots_play": out = await shotsPlay(b); break;
       case "release_play": out = await releasePlay(String(b.versionCode), String(b.notes || "GeekFon Society 1.0")); break;
+      case "territory": out = await territory(String(b.code || "CHN"), b.available === true); break;
       case "submit_apple": out = await submitApple(b.go === true); break;
       default: out = await status();
     }
