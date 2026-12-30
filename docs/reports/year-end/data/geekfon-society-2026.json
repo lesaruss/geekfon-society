@@ -168,28 +168,34 @@
         "src": "Sean, December 29, 2026"
       },
       {
-        "when": "September 21, 2013",
-        "title": "Earliest record found in Sean's search",
-        "text": "Sean's own search found a record of GeekFon dated September 21, 2013. Web search also shows a Myspace profile under the handle geekfon (Sean Russell) with activity dated August 2013, which may be earlier; the Myspace page could not be loaded from our network to confirm it.",
+        "when": "2009",
+        "title": "Earliest GeekFon art on file",
+        "text": "The GeekFon Society Drive folder holds GeekFon character art with file dates in 2009: zorlot.png and zorlot02.png dated August 9, 2009, and geekfon.png dated December 28, 2009. These are the earliest records found so far that are named GeekFon or Zorlot. The same folder (titled Zorlot the Incredible) also holds earlier character art dated April 29, 2009, and ANIME3000.jpg dated June 17, 2009; whether those are GeekFon is for Sean to confirm.",
+        "src": "GeekFon Society shared Drive folder: Drive file dates, which appear to be carried over from the original files (they predate Google Drive); the two PNGs hold no embedded date"
+      },
+      {
+        "when": "2009",
+        "title": "Lord Zorlot, the mascot (art on file by August 2009)",
+        "text": "Lord Zorlot is GeekFon's mascot: zorlot.png (August 9, 2009) and geekfon.png (December 28, 2009) show the same character, a panda with a power button on its belly. That history feeds today's storyline: in the universe Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
+        "src": "GeekFon Society shared Drive folder: Drive file dates, which appear to be carried over from the original files (they predate Google Drive); the two PNGs hold no embedded date; Sean, December 29, 2026; canon-geekfon-roster-affiliation-structure"
+      },
+      {
+        "when": "2013",
+        "title": "GeekFon online",
+        "text": "Sean's own search found a record of GeekFon dated September 21, 2013, and web search shows a Myspace profile under the handle geekfon (Sean Russell) with activity dated August 2013; the Myspace page could not be loaded from our network to confirm it.",
         "src": "Sean's search, December 29, 2026; myspace.com/geekfon, as shown by web search on December 29, 2026"
       },
       {
-        "when": "Early years, per Sean",
-        "title": "Lord Zorlot, the mascot",
-        "text": "Lord Zorlot is GeekFon's mascot. That history feeds today's storyline: in the universe Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
-        "src": "Sean, December 29, 2026; canon-geekfon-roster-affiliation-structure"
+        "when": "October 11, 2015",
+        "title": "An event on film, likely the Boruto meetup",
+        "text": "Five event clips in the GeekFon Society Drive folder carry file dates of October 11, 2015, the day after Boruto: Naruto the Movie opened in US theaters on October 10, 2015. Sean remembers a Boruto meetup at a movie theater; that these clips are that meetup is for Sean to confirm.",
+        "src": "GeekFon Society shared Drive folder, Videos: Clip16 to Clip20.mov, Drive file dates October 11, 2015 (the recording date inside the clips was not checked); Anime News Network, July 29, 2015 (US release from October 10, 2015); Sean, December 29, 2026"
       },
       {
         "when": "Meetup era, events seen 2017 to 2019",
         "title": "The meetup group",
         "text": "Geekfon Society on Meetup, Fort Lauderdale, formerly AIUAnime: a social club for fans of anime, manga, comics, sci-fi, wrestling and gaming, co-organized by Sean R. Its page lists 683 members and 125 past events, including Geekfon Riot in July 2017 and an anime film night in January 2019.",
         "src": "meetup.com/geekfon, as shown by web search on December 29, 2026"
-      },
-      {
-        "when": "Date to confirm, per Sean",
-        "title": "A Boruto meetup at the movies",
-        "text": "One of the meetups was a Boruto screening at a movie theater.",
-        "src": "Sean, December 29, 2026"
       },
       {
         "when": "April 17, 2026",
@@ -199,10 +205,11 @@
       }
     ],
     "confirm": [
-      "What happened before 2013 (about 2008, per Sean), what GeekFon was called then, and which record is earliest: September 21, 2013 (Sean's search) or the August 2013 Myspace activity.",
-      "When Lord Zorlot became the mascot.",
+      "What happened before 2009 (about 2008, per Sean) and what GeekFon was called then.",
+      "Whether the earlier character art in the Zorlot the Incredible folder (April 29, 2009) is GeekFon.",
+      "Whether Lord Zorlot was the mascot from the start, before August 2009.",
       "When the meetup group started and its last event (events seen on its page run from 2017 to January 2019), and whether AIUAnime is the group's earlier name.",
-      "The date and theater of the Boruto meetup."
+      "That the October 11, 2015 clips are the Boruto meetup, and which theater."
     ]
   },
   "quarters": {
@@ -696,6 +703,12 @@
         "GeekFon on Myspace",
         "myspace.com/geekfon, as shown by web search",
         "Handle, name and activity date as listed; the page itself could not be loaded from our network",
+        "Dec 29, 2026"
+      ],
+      [
+        "GeekFon art and event clips",
+        "GeekFon Society shared Drive folder (art from 2009, Videos folder)",
+        "Drive file dates, which appear to be carried over from the original files; no embedded date in the two PNGs; clip recording dates not checked",
         "Dec 29, 2026"
       ]
     ]
