@@ -19,3 +19,24 @@ Dec 18 Overview, GFS 2 (old app), GFS 6 (year-end report), GFS 7 (year-end video
 - The Dec 24 duplicate post is past, so it's dropped. The radio fix counts as done unless Sean reports a problem.
 
 Playbook: geekfon-series-content-strategy (Dec 30 wrap-up row). Checkpoint: brief_checkpoints 1422.
+
+## Update, Dec 30: operating model (replaces the one-conversation rule above)
+- **Overview** (this session) handles general questions only and keeps the queue.
+- **At most 5 focused sessions**, one task each, strictly in scope. They never suggest new work.
+- **New ideas go into the queue.** A queued item takes a slot only when a session is completed or consciously wrapped. Sean can rank a new idea first, but it never replaces an open session.
+
+Done: account deletion fix (PR #30, live).
+
+| Slot | Session | Task |
+|---|---|---|
+| GFS 1 | session_01Au68azuTaXrakAvn8pxzUh | App live in both stores |
+| GFS 2 | session_01Au68b1MvHw9yAzpymPmwVB | Year-end video |
+| GFS 3 | session_01Au68ayagSYZRg17jaJRkdE | Year-end report final (Jan 2) |
+| GFS 4 | session_01Au68b32cFSinMNkhP8w9p3 | Record Label in a Box part 2 |
+| GFS 5 | session_01Au68axdEU72qNVuNksDAod | Shamanic Resin trailer |
+
+Queue, in order:
+1. App 1.1 in-app purchases (fresh RevenueCat key, renewal wording)
+2. Old open PRs #18, #19, #20
+3. Vera canon update to the bible
+4. Once-function canon conflict
