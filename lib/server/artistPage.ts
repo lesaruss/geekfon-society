@@ -23,7 +23,7 @@ type Profile = {
   name?: string; tagline?: string; bio?: string | string[]; shortBio?: string; quote?: string; genre?: string; location?: string;
   pills?: ({ label?: string } | string)[]; accent?: string; cutoutUrl?: string; profileUrl?: string; heroUrl?: string;
   chatAvatar?: string; videoThumbUrl?: string; tabPortraits?: Record<string, string>; members?: { name: string; img?: string }[];
-  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; draft?: boolean | null; archive?: string | null }[];
+  news?: { slug?: string; title?: string; tag?: string; date?: string; blurb?: string; thumb?: string; href?: string; content?: string; videoUrl?: string; draft?: boolean | null; archive?: string | null }[];
 };
 type ArtistRow = { slug: string; name: string | null; profile: Profile | null; updated_at?: string | null };
 
@@ -113,7 +113,7 @@ function sellFor(albums: PublicAlbum[], liveIds: string[], slug: string): SellAl
   return sellableAlbum(albums);
 }
 
-/** Press: the artist's profile.news (each has its own page at /<artist>/news/<slug>), with the shared Pulse store's blurb and art where it has them. */
+/** Press: the artist's profile.news (each opens in the Press tab, with its own address /<artist>/news/<slug>), with the shared Pulse store's blurb and art where it has them. */
 async function pressOf(slug: string, p: Profile): Promise<PressItem[]> {
   const news = (p.news ?? []).filter(n => !n.draft && n.title);
   if (!news.length) return [];
@@ -143,6 +143,8 @@ async function pressOf(slug: string, p: Profile): Promise<PressItem[]> {
       blurb: (n.blurb || x.blurb) ? plainDashes((n.blurb || x.blurb)!) : null,
       thumb: n.thumb || x.thumb || null,
       href: n.slug ? `/${slug}/news/${n.slug}` : null,
+      content: n.content ? plainDashes(n.content) : null,
+      videoUrl: n.videoUrl || null,
     };
   });
 }

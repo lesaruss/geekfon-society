@@ -18,7 +18,7 @@ import { useRosterAccess } from "@/components/roster/useRosterAccess";
 import ArtistChat from "./ArtistChat";
 import { IcPlay, IcPause, IcHeart, IcLyrics, IcArrow, IcRadio } from "./icons";
 import { IcLock, IcPin, IcChat, IcCheck } from "./artistIcons";
-import type { AlbumCard, ArtistPageData, ArtistSong, GalleryTile, SocialPost } from "@/lib/artistPage";
+import type { AlbumCard, ArtistPageData, ArtistSong, GalleryTile, PressItem, SocialPost } from "@/lib/artistPage";
 import { useI18n, useT } from "@/components/i18n/I18n";
 import { useAppHidesPurchases } from "@/lib/appMode";
 
@@ -35,6 +35,16 @@ const LS_SAVED = "gfr-saved-artists-v1";
 /** "Roxanne's", "Rustblood Prophets'". */
 const possessive = (t: ReturnType<typeof useT>, name: string) => t(/s$/i.test(name) ? "artist.possessiveS" : "artist.possessive", { name });
 
+/** The press article in the address (/<artist>/news/<slug>), if any. */
+function readArticle(): string | null {
+  try {
+    const m = window.location.pathname.match(/^\/[^/]+\/news\/([^/?#]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
 function readTab(): Tab {
   try {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
@@ -44,12 +54,19 @@ function readTab(): Tab {
   }
 }
 
-export default function ArtistView({ initial }: { initial: ArtistPageData }) {
+// article: the press slug from /<artist>/news/<slug>. Articles open inside the Press tab, under the
+// artist header and tabs, with a breadcrumb back to all press (Sean, 2026-12-31: "That way they stay
+// inside the experience"). The /news/<slug> address still works for sharing and deep links.
+export default function ArtistView({ initial, article = null }: { initial: ArtistPageData; article?: string | null }) {
   const { t, locale } = useI18n();
   const { R, tuneTo, openLyrics, heart, openUnlock, showToast, setBaseTitle, setPageFocus } = useShell();
   const [A, setA] = useState<ArtistPageData>(initial);
   const noBuy = useAppHidesPurchases(); // app 1.0: no prices, no buy buttons, no unlock sheet (lib/appMode.ts)
-  const [tab, setTab] = useState<Tab>("music");
+  const [tab, setTab] = useState<Tab>(article ? "press" : "music");
+  const [reading, setReading] = useState<string | null>(article);
+  // Off the Music tab (and on an article) the header shrinks to one slim row with a small square of the
+  // artist, so the section starts higher up; Expand brings the full header back (Sean, 2026-12-31).
+  const [expanded, setExpanded] = useState(false);
   const [saved, setSaved] = useState(false);
   const access = useRosterAccess(A.slug);
   const supporter = access.supporter;
@@ -66,7 +83,6 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
   }, [viewing]);
 
   useEffect(() => { setA(initial); }, [initial]);
-  useEffect(() => { setBaseTitle(t("artist.pageTitle", { name: A.name })); }, [A.name, setBaseTitle, t]);
   // The server could not reach the catalog (no service key): ask the API.
   useEffect(() => {
     if (initial.complete) return;
@@ -87,14 +103,16 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
 
   // Arrival: the tab from the address; ?tab=support (the old Support link) opens the unlock sheet; back from checkout says thanks.
   useEffect(() => {
-    setTab(readTab());
+    const a0 = readArticle();
+    setReading(a0);
+    setTab(a0 ? "press" : readTab());
     setSaved(readStore<string[]>(LS_SAVED, []).includes(initial.slug));
     try {
       const q = new URLSearchParams(window.location.search);
       if (q.get("tab") === "support") openUnlock(initial.slug, initial.album);
       if (q.get("checkout") === "success") showToast(t("artist.checkoutThanks"));
     } catch { /* ignore */ }
-    const onPop = () => setTab(readTab());
+    const onPop = () => { const a = readArticle(); setReading(a); setTab(a ? "press" : readTab()); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -102,6 +120,12 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
 
   const pickTab = (t: Tab) => {
     setTab(t);
+    if (reading) {
+      // Leaving an article for another tab: back to the artist's own address.
+      setReading(null);
+      try { window.history.pushState(null, "", `/${A.slug}${t === "music" ? "" : `?tab=${t}`}`); } catch { /* ignore */ }
+      return;
+    }
     try {
       const url = new URL(window.location.href);
       if (t === "music") url.searchParams.delete("tab"); else url.searchParams.set("tab", t);
@@ -365,7 +389,94 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
   };
 
   /* ---------- Press ---------- */
-  const tabPress = () => A.press.length ? (
+  // Tabs and article sit right under the header; bring them into view when an article opens or closes.
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  // The page scrolls in the shell's main column on desktop and in the window on phones, and the shell
+  // scrolls to the top whenever the address changes; so this runs just after that, and lets
+  // scrollIntoView pick the scroller. The tabs are sticky: the panel lines up just under them.
+  const toPanel = (when: (panelTop: number, tabsBottom: number) => boolean) => {
+    window.setTimeout(() => {
+      const tabs = tabsRef.current, panel = document.getElementById("apanel");
+      if (!tabs || !panel) return;
+      if (!when(panel.getBoundingClientRect().top, tabs.getBoundingClientRect().bottom)) return;
+      panel.style.scrollMarginTop = `${(parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight + 8}px`;
+      panel.scrollIntoView({ block: "start" });
+    }, 60);
+  };
+  // Only when the article's start is hidden: under the sticky tabs, or low on the screen (a phone, after the shell's reset).
+  const toTabs = () => toPanel((top, tabsBottom) => top < tabsBottom || top > window.innerHeight * 0.75);
+  const openArticle = (e: React.MouseEvent, p: PressItem) => {
+    if (!p.slug || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // new-tab clicks keep the link
+    e.preventDefault();
+    setReading(p.slug);
+    setTab("press");
+    try { window.history.pushState(null, "", `/${A.slug}/news/${encodeURIComponent(p.slug)}`); } catch { /* ignore */ }
+    toTabs();
+  };
+  const allPress = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    setReading(null);
+    setTab("press");
+    try { window.history.pushState(null, "", `/${A.slug}?tab=press`); } catch { /* ignore */ }
+    toTabs();
+  };
+  const current = reading ? A.press.find(p => p.slug === reading) ?? null : null;
+  // A shared article link (/<artist>/news/<slug>) on a phone: the article starts below the header, so
+  // bring the tabs and article up once on arrival when they would open off screen.
+  useEffect(() => {
+    if (!article) return;
+    toTabs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (current) setBaseTitle(`${current.title}, ${A.name}`);
+    else setBaseTitle(t("artist.pageTitle", { name: A.name }));
+  }, [current, A.name, setBaseTitle, t]);
+
+  const articleBody = (text: string) => text.split(/\n\n+/).filter(Boolean).map((block, i) => {
+    const b = block.trim();
+    if (b === "---") return <hr key={i} />;
+    if (b.startsWith("#")) return <h2 key={i} className="arh">{b.replace(/^#+/, "").trim()}</h2>;
+    if (b.startsWith("Note:")) return <p key={i} className="arn">{b.slice(5).trim()}</p>;
+    if (b.startsWith("Q:")) return <p key={i} className="arq">{b.slice(2).trim()}</p>;
+    if (b.startsWith("A:")) return <p key={i} className="ara">{b.slice(2).trim()}</p>;
+    if (b.startsWith("\"") && b.endsWith("\"")) return <blockquote key={i} className="arquote"><p>{b}</p></blockquote>;
+    const lines = b.split("\n").filter(Boolean);
+    return <p key={i}>{lines.map((l, j) => <span key={j}>{l}{j < lines.length - 1 ? <br /> : null}</span>)}</p>;
+  });
+
+  const tabArticle = (p: PressItem) => {
+    const more = A.press.filter(x => x.slug && x.slug !== p.slug);
+    return (
+      <article className="art">
+        <nav className="artcrumb" aria-label={t("artist.breadcrumb")}>
+          <a href={`/${A.slug}?tab=press`} onClick={allPress}>{t("artist.allPress")}</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{p.title}</span>
+        </nav>
+        {p.videoUrl
+          ? <div className="arthero"><video src={p.videoUrl} poster={p.thumb ?? undefined} controls playsInline /></div>
+          : p.thumb ? <div className="arthero"><img src={p.thumb} alt="" /></div> : null}
+        {(p.tag || p.date) ? <div className="artmeta">{p.tag ? <span className="ptg">{p.tag}</span> : null}{p.date ? <time>{p.date}</time> : null}</div> : null}
+        <h2 className="arttitle">{p.title}</h2>
+        <div className="artbody">{p.content ? articleBody(p.content) : p.blurb ? <p>{p.blurb}</p> : null}</div>
+        {more.length ? (
+          <section className="artmore" aria-label={t("artist.moreFrom", { name: A.name })}>
+            <h3>{t("artist.moreFrom", { name: A.name })}</h3>
+            {more.map(x => (
+              <a key={x.slug} href={x.href ?? `/${A.slug}/news/${x.slug}`} onClick={e => openArticle(e, x)}>
+                {x.thumb ? <img src={x.thumb} alt="" loading="lazy" /> : <span className="ph" />}
+                <span>{x.tag ? <em>{x.tag}</em> : null}<b>{x.title}</b>{x.date ? <time>{x.date}</time> : null}</span>
+              </a>
+            ))}
+          </section>
+        ) : null}
+        <a className="pill ghost artback" href={`/${A.slug}?tab=press`} onClick={allPress}><span aria-hidden="true">←</span>{t("artist.allPress")}</a>
+      </article>
+    );
+  };
+
+  const tabPress = () => current ? tabArticle(current) : A.press.length ? (
     <div className="press">
       {A.press.map(p => {
         const inner = (
@@ -381,7 +492,7 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
           </>
         );
         return p.href
-          ? <a key={p.title} className="pc" href={p.href} target="_blank" rel="noopener">{inner}</a>
+          ? <a key={p.title} className="pc" href={p.href} onClick={e => openArticle(e, p)}>{inner}</a>
           : <div key={p.title} className="pc">{inner}</div>;
       })}
     </div>
@@ -453,13 +564,19 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
     </>
   );
 
+  const canMini = tab !== "music" || !!reading;
+  const mini = canMini && !expanded;
   const body = tab === "music" ? tabMusic() : tab === "chat" ? <ArtistChat slug={A.slug} artistName={A.name} onUnlock={unlock} /> : tab === "social" ? tabSocial() : tab === "press" ? tabPress() : tab === "gallery" ? tabGallery() : tabAbout();
 
   return (
     <div className="aview" style={{ "--ac": A.accent, "--ac-ink": A.ink } as React.CSSProperties}>
-      <section className="ahead">
+      <section className={"ahead" + (mini ? " mini" : "")}>
+        {mini && (A.avatar || A.portrait) ? <span className="amini"><img src={(A.avatar || A.portrait)!} alt="" /></span> : null}
         <div className="atext">
-          <nav className="crumbs" aria-label={t("artist.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><Link href="/roster">{t("artist.artists")}</Link></nav>
+          <div className="acrow">
+            <nav className="crumbs" aria-label={t("artist.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><Link href="/roster">{t("artist.artists")}</Link></nav>
+            {canMini && !mini ? <button type="button" className="atoggle" onClick={() => setExpanded(false)} aria-expanded={true}>{t("artist.collapseHeader")}<span aria-hidden="true">▴</span></button> : null}
+          </div>
           <h1 className="aname" ref={nameRef} style={nameSize ? { fontSize: nameSize } : undefined}>{A.name}</h1>
           {A.tagline ? <p className="atag">{A.tagline}</p> : null}
           <div className="apills">
@@ -467,8 +584,10 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
             {A.location ? <span><IcPin />{A.location}</span> : null}
           </div>
         </div>
-        {art ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
+        {art && !mini ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
+        {mini ? <button type="button" className="atoggle" onClick={() => setExpanded(true)} aria-expanded={false}>{t("artist.expandHeader")}<span aria-hidden="true">▾</span></button> : null}
       </section>
+      {mini ? null : <>
       <div className="aact">
         <button type="button" className="pill acp" onClick={() => tuneTo(myRadio)}>{radioPlaying ? <><IcPause />{t("artist.pauseRadio", { name: A.name })}</> : <><IcPlay />{t("artist.playRadio", { name: A.name })}</>}</button>
         <button type="button" className="pill ghost" onClick={toggleSave} aria-pressed={saved}><IcHeart on={saved} />{saved ? t("artist.saved") : t("artist.saveArtist")}</button>
@@ -484,7 +603,8 @@ export default function ArtistView({ initial }: { initial: ArtistPageData }) {
           : noBuy ? null : <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.unlockFor", { name: A.name, price: PRICE })}</button>}
       </div>
       <p className="anote">{t("artist.actionsNote", { name: A.name })}</p>
-      <div className="atabs" role="tablist" aria-label={t("artist.sections", { name: A.name })}>
+      </>}
+      <div className="atabs" ref={tabsRef} role="tablist" aria-label={t("artist.sections", { name: A.name })}>
         {TABS.map(k => (
           <button key={k} type="button" role="tab" id={`atab-${k}`} className="atab" aria-selected={k === tab} aria-controls="apanel" tabIndex={k === tab ? 0 : -1} onClick={() => pickTab(k)} onKeyDown={e => tabKey(e, k)}>{t(TAB_KEYS[k])}</button>
         ))}

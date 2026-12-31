@@ -3,7 +3,7 @@
 // every artist page, so the live radio, the rail, the "What is this?" panel
 // and the now playing bar stay mounted and the music keeps playing between
 // pages. LesarussQuietCheck signs in anyone already signed in at HQ
-// (lib/lesarussClient, 2026-11-12). Article pages (/<artist>/news/<slug>) keep their own layout.
+// (lib/lesarussClient, 2026-11-12). Article pages (/<artist>/news/<slug>) open inside the artist page (2026-12-31).
 import type { Viewport } from "next";
 import SiteFonts from "@/components/radio2/SiteFonts";
 import RadioShell from "@/components/radio2/RadioShell";
