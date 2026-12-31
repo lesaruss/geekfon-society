@@ -24,6 +24,7 @@ import { LanguagePicker, useT } from "@/components/i18n/I18n";
 import { RADIO_CSS } from "./radioCss";
 import { ARTIST_CSS } from "./artistCss";
 import UnlockSheet from "./UnlockSheet";
+import { appHidesPurchases, useAppHidesPurchases } from "@/lib/appMode";
 import { YOU_CSS } from "./youCss";
 import { NT_CSS } from "./ntCss";
 import { useMe, type Me } from "./useMe";
@@ -238,7 +239,9 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
   }, [R, showToast, t]);
 
   const tuneTo = useCallback((slug: string) => { setPinned(null); R.tune(slug, true); }, [R]);
-  const openUnlock = useCallback((slug: string, album?: { id: string; title: string } | null) => { setPanelOpen(false); setUnlock({ slug, album }); }, []);
+  // App 1.0 has no in-app purchases (lib/appMode.ts): the sheet never opens there.
+  const openUnlock = useCallback((slug: string, album?: { id: string; title: string } | null) => { if (appHidesPurchases()) return; setPanelOpen(false); setUnlock({ slug, album }); }, []);
+  const noBuy = useAppHidesPurchases();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -428,7 +431,7 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
               ) : pv.ended ? (
                 <>
                   <span>{t("shell.previewEnded")}</span>
-                  {pv.song.slug ? <button type="button" className="pvn-u" onClick={() => openUnlock(pv.song.slug!)}>{t("shell.hearItAll", { artist: pv.song.artist })}</button> : null}
+                  {pv.song.slug && !noBuy ? <button type="button" className="pvn-u" onClick={() => openUnlock(pv.song.slug!)}>{t("shell.hearItAll", { artist: pv.song.artist })}</button> : null}
                 </>
               ) : (
                 <><Eq still={!pv.playing} /><span>{t("shell.pausedPreview")}</span></>
@@ -438,7 +441,7 @@ export default function RadioShell({ children }: { children: React.ReactNode }) 
           );
         })() : null}
 
-        {unlock ? <UnlockSheet slug={unlock.slug} album={unlock.album} onClose={() => setUnlock(null)} /> : null}
+        {unlock && !noBuy ? <UnlockSheet slug={unlock.slug} album={unlock.album} onClose={() => setUnlock(null)} /> : null}
 
         <div className={"toast" + (toast ? " show" : "")} role="status" aria-live="polite">{toast?.text}</div>
       </div>

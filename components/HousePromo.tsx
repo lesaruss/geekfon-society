@@ -1,6 +1,9 @@
+"use client";
 // House promos for empty Billboard slots (Sean, 2026-12-10: "fix the empty Billboard box"). When no ad is
 // booked, the slot shows a GeekFon promo instead of a gray "Skyscraper 300 x 600" box.
 // tall: the 300x600 skyscraper slot (The Pulse). primary / feature: the 300x250 slots (Apply to join, Artists; Sean 2026-12-10).
+import { useAppHidesPurchases } from "@/lib/appMode";
+
 type Kind = "tall" | "primary" | "feature";
 
 const PROMOS: Record<Kind, { href: string; kicker: string; title: string; body: string; cta: string; bg: string; ink: string }> = {
@@ -10,7 +13,8 @@ const PROMOS: Record<Kind, { href: string; kicker: string; title: string; body: 
 };
 
 export default function HousePromo({ kind }: { kind: Kind }) {
-  const p = PROMOS[kind];
+  const noBuy = useAppHidesPurchases(); // app 1.0: no prices (lib/appMode.ts)
+  const p = noBuy && kind === "primary" ? { ...PROMOS.primary, body: "A home for AI artists and human artists, by application." } : PROMOS[kind];
   return (
     <a className={"bb-house" + (kind === "tall" ? " bb-tall" : "")} href={p.href} style={{ background: p.bg, color: p.ink }}>
       <span className="bb-house-k">{p.kicker}</span>

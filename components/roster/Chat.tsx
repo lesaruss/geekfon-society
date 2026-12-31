@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "@/lib/supabase";
+import { useAppHidesPurchases } from "@/lib/appMode";
 import type { ChatMessage, ChatPerson, ChatLockedDay } from "@/app/api/roster/[artist]/chat/route";
 import type { EngageCan, EngageCounts, ThreadComment } from "@/app/api/roster/[artist]/chat/engage/route";
 import "./chat.css";
@@ -177,6 +178,9 @@ function Thread({ slug, artistName, messageId, can, authed, onSupport, onCount }
 
 // onSupport opens the $11 album offer (the Support tour or modal on the page).
 export default function Chat({ slug, artistName, onSupport }: { slug: string; artistName: string; onSupport?: () => void }) {
+  // App 1.0 (lib/appMode.ts): no prices or Support buttons, and no member comments or replies (Apple 1.2: content
+  // from other people needs report and block first). The story lines and the Like button stay.
+  const inApp = useAppHidesPurchases();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [translated, setTranslated] = useState<Set<string>>(new Set());
@@ -314,8 +318,8 @@ export default function Chat({ slug, artistName, onSupport }: { slug: string; ar
               </div>
             )}
             <strong className="ch-locked-title">The rest of the story is for supporters</strong>
-            <p className="ch-locked-text">October 1 to 3 are free. Support {artistName} and every day of the chat opens here, from {artistName}&apos;s side.</p>
-            {onSupport && <button type="button" className="ch-locked-btn" onClick={onSupport}>Support {artistName} · $11</button>}
+            <p className="ch-locked-text">{inApp ? <>October 1 to 3 are free. Supporters of {artistName} see every day of the chat here, from {artistName}&apos;s side.</> : <>October 1 to 3 are free. Support {artistName} and every day of the chat opens here, from {artistName}&apos;s side.</>}</p>
+            {onSupport && !inApp && <button type="button" className="ch-locked-btn" onClick={onSupport}>Support {artistName} · $11</button>}
           </div>
         )}
         {!data.locked && data.messages.length === 0 && (
@@ -384,14 +388,14 @@ export default function Chat({ slug, artistName, onSupport }: { slug: string; ar
                   return (
                     <div className="ch-engage">
                       <button type="button" className={"ch-cm-btn" + (c.liked ? " on" : "")} onClick={() => toggleLike(m.id)} aria-pressed={c.liked} aria-label={c.liked ? "Unlike this line" : "Like this line"}>{HEART(c.liked)}{c.likes > 0 && <b>{c.likes}</b>}</button>
-                      <button type="button" className="ch-cm-btn" onClick={() => setOpenThread(t => t === m.id ? null : m.id)} aria-expanded={openThread === m.id}>
+                      {inApp ? null : <button type="button" className="ch-cm-btn" onClick={() => setOpenThread(t => t === m.id ? null : m.id)} aria-expanded={openThread === m.id}>
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.6A8 8 0 1 1 21 12z" /></svg>
                         {c.comments > 0 ? <b>{c.comments}</b> : <span>Comment</span>}
-                      </button>
+                      </button>}
                     </div>
                   );
                 })()}
-                {openThread === m.id && engage && (
+                {openThread === m.id && engage && !inApp && (
                   <Thread slug={slug} artistName={artistName} messageId={m.id} can={engage.can} authed={authHeaders} onSupport={onSupport} onCount={d => bumpComments(m.id, d)} />
                 )}
               </div>
@@ -421,7 +425,7 @@ export default function Chat({ slug, artistName, onSupport }: { slug: string; ar
           AI attribution per the roster's content rules. */}
       <div className="ch-foot">
         A scripted look inside the crew&apos;s group chat, written with AI and approved by GeekFon. New lines land every day, and the whole story is free to read.
-        {!data.supporter && <> {artistName}&apos;s supporters can comment and reply.</>}
+        {!data.supporter && !inApp && <> {artistName}&apos;s supporters can comment and reply.</>}
         {data.staff && <> <a href="/dashboard/chat-room">Edit in the Writers&apos; Room</a></>}
       </div>
     </div>

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useDashboard } from "./context";
 import { supabase } from "@/lib/supabase";
+import { useAppHidesPurchases } from "@/lib/appMode";
 import AdminCommandCenter from "@/components/AdminCommandCenter";
 
 // Passport plan picker + Points top-up (both retired 2026-07-23, see components/ArtistPage.tsx
@@ -33,6 +34,8 @@ export default function DashboardOverview() {
     { amount: 55, lesars: 5550 },
     { amount: 111, lesars: 11100 },
   ];
+  // App 1.0 has no in-app purchases (lib/appMode.ts): no Buy LESARs, no prices, no All Access link.
+  const noBuy = useAppHidesPurchases();
   const [buyLoading, setBuyLoading] = useState<number | null>(null);
   const [buyError, setBuyError] = useState<string | null>(null);
 
@@ -165,7 +168,7 @@ export default function DashboardOverview() {
       {/* Buy LESARs (added 2026-08-14): direct top-up from the dashboard,
           not just the reactive insufficient-balance modal on ArtistPage.
           Same four tiers as that modal now offers. */}
-      <div className="do-section do-buy-section">
+      {noBuy ? null : <div className="do-section do-buy-section">
         <div className="do-section-title">Buy LESARs</div>
         <p className="do-buy-sub">150 LESARs unlocks any song, released or not - forever, yours to download.</p>
         {buyError && <p className="do-buy-error">{buyError}</p>}
@@ -182,7 +185,7 @@ export default function DashboardOverview() {
             </button>
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* Unlocks + Passport grid - replaces the old Points Balance card + Passport plan picker,
           both retired 2026-07-23. 2026-09-06 (Sean, direct correction): the one-time $11
@@ -200,7 +203,7 @@ export default function DashboardOverview() {
           ) : unlockedArtists.length === 0 ? (
             <>
               <div className="do-bal-amount" style={{ fontSize: 20, color: "rgba(255,255,255,.7)" }}>No artists unlocked yet</div>
-              <div className="do-bal-reset">Every song plays free once it&apos;s released. Spend points to download any song, released or not, and keep it forever - or go <a href="/passport" style={{ color: "inherit", textDecoration: "underline" }}>All Access</a> to unlock the whole roster.</div>
+              {noBuy ? <div className="do-bal-reset">Every song plays free once it&apos;s released.</div> : <div className="do-bal-reset">Every song plays free once it&apos;s released. Spend points to download any song, released or not, and keep it forever - or go <a href="/passport" style={{ color: "inherit", textDecoration: "underline" }}>All Access</a> to unlock the whole roster.</div>}
             </>
           ) : (
             <>
@@ -229,7 +232,7 @@ export default function DashboardOverview() {
               "Preview any unreleased track before it drops",
               "Buy points to download any song and keep it forever",
               "GeekFon Radio full access",
-            ].map(f => (
+            ].filter(f => !(noBuy && f.startsWith("Buy "))).map(f => (
               <div key={f} className="do-psp-feature">
                 <svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,215,95,.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
                 {f}

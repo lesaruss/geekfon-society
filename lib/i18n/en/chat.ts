@@ -29,6 +29,7 @@ const chat = {
   earlierDays: "Earlier days",
   freeNote: "Today and the 5 days before it are free to read. Times are in your time.",
   lockedDay: "{cast} talked this day. Chats older than 5 days are for supporters: support {name} once and every day of their chat opens.",
+  lockedDayApp: "{cast} talked this day. Chats older than 5 days are for supporters of {name}.",
   unlockPrice: "Unlock {name}, $11",
   storyBegins: "The story begins {date}. Come back then.",
   nothingYet: "Nobody has said anything yet this day.",
@@ -52,6 +53,7 @@ const chat = {
   supportersCan: "Supporters of {name} can comment and reply.",
   supportersDo: "Supporters of {name} comment and reply.",
   footer: "A scripted look inside the crew's group chat, written with AI and approved by GeekFon. New lines land every day. Anyone signed in can like a line; comments are held for approval.",
+  footerApp: "A scripted look inside the crew's group chat, written with AI and approved by GeekFon. New lines land every day. Anyone signed in can like a line.",
   editInRoom: "Edit in the Writers' Room",
   close: "Close",
   // Thread

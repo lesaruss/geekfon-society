@@ -17,7 +17,7 @@ import type { RosterData, RosterArtist } from "@/lib/artistPage";
 import { useT } from "@/components/i18n/I18n";
 import { supabase } from "@/lib/supabase";
 import DeleteAccount from "./DeleteAccount";
-import { useIsApp } from "@/lib/appMode";
+import { useAppHidesPurchases, useIsApp } from "@/lib/appMode";
 
 function titleCase(slug: string): string {
   return slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -26,6 +26,8 @@ function titleCase(slug: string): string {
 export default function YouView({ roster: initial }: { roster: RosterData }) {
   const { R, me, signOut, setBaseTitle, showToast } = useShell();
   const t = useT();
+  const noBuy = useAppHidesPurchases(); // app 1.0: no prices (lib/appMode.ts)
+  const inApp = useIsApp();
   const [roster, setRoster] = useState<RosterData>(initial);
   const [busy, setBusy] = useState<"google" | "out" | null>(null);
 
@@ -98,9 +100,10 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
             <h2 id="ySign">{t("you.signIn")}</h2>
             <p>{t("you.signInBody")}</p>
             <div className="yact">
-              <button type="button" className="pill" onClick={google} disabled={busy !== null}>
+              {/* No Continue with Google in the app (App Store 4.8 would then require Sign in with Apple, 2026-12-29). */}
+              {inApp ? null : <button type="button" className="pill" onClick={google} disabled={busy !== null}>
                 <GoogleMark />{busy === "google" ? t("you.connecting") : t("you.continueGoogle")}
-              </button>
+              </button>}
               <button type="button" className="pill ghost" onClick={() => startLesaruss("/you")} disabled={busy !== null}>{t("you.continueLesaruss")}</button>
               <a className="pill ghost" href="/login">{t("you.signInEmail")}</a>
             </div>
@@ -150,7 +153,7 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
               </div>
             ) : (
               <div className="empty">
-                <span>{t("you.noArtists")}</span>
+                <span>{t(noBuy ? "you.noArtistsApp" : "you.noArtists")}</span>
                 <Link className="pill ghost" href="/roster">{t("you.seeArtists")}</Link>
               </div>
             )}

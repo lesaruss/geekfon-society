@@ -75,6 +75,10 @@ const artist = {
   ownedAlbums_other: "{titles} are yours in full. Each album is its own {price}.",
   pickAlbum: "Pick an album. Every song plays a free 30-second preview, and the radio plays them all. Each album is its own {price}.",
   societyPickAlbum: "Your membership plays every album in full. Own one to download it and keep it forever: each album is its own {price}.",
+  // App 1.0 (no in-app purchases, lib/appMode.ts): the same lines with no price.
+  ownedAlbumsApp_one: "{titles} is yours in full.",
+  ownedAlbumsApp_other: "{titles} are yours in full.",
+  pickAlbumApp: "Pick an album. Every song plays a free 30-second preview, and the radio plays them all.",
   openAlbum: "Open {title}",
   owned: "Owned",
   new: "New",
@@ -85,6 +89,7 @@ const artist = {
   album: "Album",
   youOwnAlbum: "You own this album. Every song in full, on demand.",
   getItEarlyDesc: "Get it early: every song on it so far, and each new one as it lands, with a Founding Fan badge.",
+  inProgressDescApp: "Still being made: new songs land here as they are finished, each with a free 30-second preview.",
   albumFullDesc: "Every song in full, on demand, with its remixes.",
   getItEarly: "Get it early · {price}",
 
@@ -93,6 +98,7 @@ const artist = {
   previewsFree: "Previews free",
   supporterSongsNote: "Every song in full, on demand. Lyrics are free for every song.",
   freeSongsNote: "Free: a 30-second preview of every song, and every lyric. Unlock {name} to play every song in full, on demand.",
+  freeSongsNoteApp: "Free: a 30-second preview of every song, and every lyric.",
   noSongs: "No songs in the catalog yet. {name} Radio plays what is on the air today.",
   remixes: "Remixes",
   songCount_one: "{count} song",
@@ -114,6 +120,7 @@ const artist = {
   fullSong: "Full song",
   fullSongWithUnlock: "Full song with Unlock",
   unlockFullSongTitle: "Unlock {name} to play the full song, on demand",
+  fullSongMembers: "Full song for members",
   heartSong: "Heart {title}",
   removeHeart: "Remove heart from {title}",
   lyricsFor: "Lyrics for {title}, free",
@@ -129,6 +136,9 @@ const artist = {
   noPictures: "No pictures yet. {name}'s Gallery fills in here.",
   lockedPictures_one: "{count} picture is for supporters. Unlock {name} to see every one.",
   lockedPictures_other: "{count} pictures are for supporters. Unlock {name} to see every one.",
+  lockedPicturesApp_one: "{count} picture is for supporters.",
+  lockedPicturesApp_other: "{count} pictures are for supporters.",
+  lockedPictureLabelApp: "Picture for supporters only",
 
   // About
   artistSpotlight: "Artist Spotlight",

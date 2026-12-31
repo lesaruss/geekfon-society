@@ -5,7 +5,8 @@
 //
 // The sign-in (auth.users) is shared by every LESARUSS brand, so this follows the
 // Vegans Explore rule (ve_member_delete): the GeekFon data always goes; the sign-in
-// itself is deleted too unless the person also uses another LESARUSS service
+// itself is deleted (or, when the LESARs ledger holds rows for it, closed and
+// stripped of every personal detail by gfs_close_signin) unless the person also uses another LESARUSS service
 // (BCPS tools, staff roles), in which case only the GeekFon side is removed.
 // Purchases go with the account; the page says so before the person confirms.
 // An active Society subscription is cancelled in Stripe first, so billing stops.
@@ -74,13 +75,23 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  let closed = false;
   if (!shared) {
     const { error: e } = await sb.auth.admin.deleteUser(user.id);
     if (e) {
-      console.error("[you/delete] auth", e.message);
-      return NextResponse.json({ error: "Your GeekFon data is deleted, but closing the sign-in failed. Please try again." }, { status: 500 });
+      // The LESARs ledger is append-only and blocks deleting a sign-in it points to
+      // (error_registry GFS-TEST-USER-UNDELETABLE-LEDGER). Close the sign-in instead:
+      // gfs_close_signin removes the email, phone, password, names, provider links
+      // and sessions and bans the bare id forever, so nothing identifies the person.
+      console.warn("[you/delete] deleteUser failed, closing sign-in instead:", e.message);
+      const { error: e2 } = await sb.rpc("gfs_close_signin", { p_user: user.id });
+      if (e2) {
+        console.error("[you/delete] close", e2.message);
+        return NextResponse.json({ error: "Your GeekFon data is deleted, but closing the sign-in failed. Please try again." }, { status: 500 });
+      }
+      closed = true;
     }
   }
 
-  return NextResponse.json({ deleted: true, shared });
+  return NextResponse.json({ deleted: true, shared, closed });
 }

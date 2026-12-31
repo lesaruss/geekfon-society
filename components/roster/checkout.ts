@@ -4,7 +4,7 @@
 // reads). Returns an error message, or null once the browser is redirecting.
 import { supabase } from "@/lib/supabase";
 import { isEmbedded, openTop } from "@/components/EmbedBridge";
-import { isApp } from "@/lib/appMode";
+import { isApp, appHidesPurchases } from "@/lib/appMode";
 import { purchaseArtistUnlock } from "@/lib/revenuecat";
 
 // Artists without an album yet sell the $11 season pass for that artist
@@ -12,6 +12,8 @@ import { purchaseArtistUnlock } from "@/lib/revenuecat";
 const CURRENT_SEASON = "Season 1";
 
 export async function startSupportCheckout(albumId: string | null, slug: string): Promise<string | null> {
+  // App version 1.0 has no in-app purchases (Path B, lib/appMode.ts): do nothing. The buttons are hidden too.
+  if (appHidesPurchases()) return null;
   // Inside another site's frame the purchase happens on geekfon.ai in the whole window (2026-11-01).
   if (isEmbedded()) { openTop(`/${slug}?tab=support`); return null; }
   // In the app the same $11 unlock is an App Store / Google Play purchase

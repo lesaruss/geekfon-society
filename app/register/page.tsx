@@ -1,10 +1,12 @@
 'use client';
 
+import { useFormGuard, Honeypot } from '@/lib/formGuardClient';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import SiteChrome from '@/components/SiteChrome';
 import styles from './page.module.css';
 import { signInWithProvider } from '@/lib/socialAuth';
+import { useIsApp } from '@/lib/appMode';
 import { supabase } from '@/lib/supabase';
 import { rememberReturn, takeReturn, goAfterSignIn } from '@/lib/postAuth';
 
@@ -15,6 +17,7 @@ function RegisterPageInner() {
   const searchParams = useSearchParams();
 
   const [state, setState] = useState<State>('form');
+  const { fgHp, setFgHp, guardFields } = useFormGuard();
   const [fullName, setFullName] = useState('');
   const [dobMonth, setDobMonth] = useState('');
   const [dobDay, setDobDay] = useState('');
@@ -32,6 +35,8 @@ function RegisterPageInner() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState<'google' | 'apple' | null>(null);
+  // In the GeekFon app, no Continue with Google (App Store 4.8 would then require Sign in with Apple, 2026-12-29).
+  const inApp = useIsApp();
 
   const handleSocialSignIn = async (provider: 'google' | 'apple') => {
     setSocialLoading(provider);
@@ -145,6 +150,7 @@ function RegisterPageInner() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ...guardFields(),
           fullName: fullName.trim(),
           dateOfBirth: buildDateOfBirth(dobMonth, dobDay, dobYear),
           email,
@@ -217,7 +223,7 @@ function RegisterPageInner() {
       const res = await fetch('/api/auth/resend-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...guardFields() }),
       });
 
       if (!res.ok) {
@@ -253,14 +259,14 @@ function RegisterPageInner() {
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '20px 0' }}>
-              <button
+              {!inApp && <button
                 type="button"
                 onClick={() => handleSocialSignIn('google')}
                 disabled={socialLoading !== null}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '13px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontWeight: 700, fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit' }}
               >
                 {socialLoading === 'google' ? 'Connecting...' : 'Continue with Google'}
-              </button>
+              </button>}
               <button
                 type="button"
                 onClick={() => handleSocialSignIn('apple')}
@@ -283,6 +289,7 @@ function RegisterPageInner() {
             )}
 
             <form onSubmit={handleFormSubmit} noValidate>
+              <Honeypot value={fgHp} onChange={setFgHp} />
               <div className={styles.inputGroup}>
                 <label htmlFor="fullName" className={styles.inputLabel}>
                   Full Name

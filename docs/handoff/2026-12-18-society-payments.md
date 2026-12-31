@@ -2,7 +2,7 @@
 
 Wrapped 2026-12-18 by Logan (session_01Au68ay6XnYpQ9XPKNM9QZJ) for the GeekFon refresh. Nothing merged.
 
-- **Branch:** `claude/society-payments`, head `ca7264c`
+- **Branch:** `claude/society-payments`, head `f2c26b2`
 - **PR:** [#20](https://github.com/lesaruss/geekfon-society/pull/20), open, no conflicts with main (Vercel preview was building at wrap)
 - **Runbook in the branch:** `docs/society-payments.md`
 - **Pricing source:** canon-geekfon-album-model v23/v24 (Sean, marketing room 2026-12-05): Society $11 a month; Founding $111 lifetime, sold through Jan 31 2027 11:59 PM ET
@@ -53,6 +53,8 @@ Wrapped 2026-12-18 by Logan (session_01Au68ay6XnYpQ9XPKNM9QZJ) for the GeekFon r
 
 ### Draft renewal wording (DRAFT, pending Sean; this is what is built)
 
+The start page's monthly card leads with: "A seat in GeekFon Society, the artist-first home for AI music: your own artist page and your own paid fan community. Every artist and album plays in full while you are a member." (Decision 4, PR #27.)
+
 **Start page, under the $11 button:**
 > $11 today, then $11 every month on the same date until you cancel. To cancel, go to geekfon.ai/you and choose Manage membership; you won't be charged again and you keep access to the end of the month you paid for. No refunds for part of a month. Albums you buy stay yours.
 
@@ -79,7 +81,7 @@ Wrapped 2026-12-18 by Logan (session_01Au68ay6XnYpQ9XPKNM9QZJ) for the GeekFon r
 **Confirmation email, monthly** (subject: Welcome to GeekFon Society: your membership details):
 > Welcome to the Society, [first name].
 >
-> Your membership is active. Sign in with this email address and the whole catalog is yours.
+> Your membership is active. Sign in with this email address to take your seat in the Society. Every artist and album plays in full while you are a member.
 >
 > Your plan: GeekFon Society Membership, $11 a month.
 >
@@ -92,7 +94,7 @@ Wrapped 2026-12-18 by Logan (session_01Au68ay6XnYpQ9XPKNM9QZJ) for the GeekFon r
 **Confirmation email, Founding** (subject: Welcome, Founding Member):
 > Welcome to the Society, [first name].
 >
-> You're a Founding Member of GeekFon Society. Sign in with this email address and the whole catalog is yours.
+> You're a Founding Member of GeekFon Society. Sign in with this email address to take your seat. Every artist and album plays in full, for good.
 >
 > Your plan: Founding Membership, one payment of $111.
 >
@@ -126,7 +128,7 @@ Legal basis: canon-legal-primer, payments (Reid, verified 2026-11-25). For a mon
 | 1 | Society payments code: plans, pay link, start page, checkout, webhook, entitlements, portal, /you button, dashboard | branch claude/society-payments (121847a and later), PR #20 |
 | 2 | Migration gfs_society_payments (tier check adds lifetime/society/founding; subscription columns; pay link and payment columns) | applied 2026-12-12; file supabase/migrations/20261212_gfs_society_payments.sql (branch) |
 | 3 | Migration gfs_society_membership_emails (welcome_email_id, cancel_email_id) | applied 2026-12-14; same file (branch) |
-| 4 | Edge function gfs-society-email v3 (pay-link, welcome-monthly, welcome-founding, cancelled) | live in Supabase; source supabase/functions/gfs-society-email/index.ts (branch) |
+| 4 | Edge function gfs-society-email v4 (pay-link, welcome-monthly, welcome-founding, cancelled) | live in Supabase; source supabase/functions/gfs-society-email/index.ts (branch) |
 | 5 | Test mode setup: test prices price_1UlpvoJqP8HzdnUn7JcTR0aF ($11/mo) and price_1UlpvoJqP8HzdnUnchs9bIHw ($111), portal bpc_1UlpvoJqP8HzdnUn0l6OaOYJ, webhook we_1UlpvpJqP8HzdnUnma2i79bS, branch-scoped Preview env, done by a one-time function reading keys from the vault | Stripe test mode, Vercel project geekfon-society; this doc |
 | 6 | Vault rows VERCEL_BYPASS_GEEKFON, STRIPE_WEBHOOK_SECRET_GFS_SOCIETY_TEST (names only) | lesaruss_secrets |
 | 7 | One-time functions gfs-once-society-stripe and gfs-once-society-cleanup neutralized (410) | Supabase edge functions |
@@ -144,4 +146,5 @@ Legal basis: canon-legal-primer, payments (Reid, verified 2026-11-25). For a mon
 | 19 | Finding: Delete my account fails on lesars_ledger for most accounts | open item 2; error_registry 84dec90f |
 | 20 | Finding: 111 LESARs signup bonus may be unintended | open item 3 |
 | 21 | Runbook | docs/society-payments.md (branch) |
+| 23 | Copy aligned with Decision 4 and PR #27: sold as a seat in the Society, never as the catalog (start page, success state, confirmation emails, Stripe product description) | f2c26b2 (branch); gfs-society-email v4 |
 | 22 | Checkpoints | brief_checkpoints 1291 (2026-12-12), 1305 (2026-12-14), and this wrap's row |
