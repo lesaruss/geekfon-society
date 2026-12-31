@@ -4,18 +4,20 @@
 // season pass, artist unlock) and Society memberships, where the buyer may not
 // have an account yet. Uses the Auth Admin listUsers/createUser API rather than
 // querying auth.users directly, since the auth schema isn't exposed over
-// PostgREST. Scans the first page of users, which is fine at GeekFon's current
-// member volume; past ~1000 members this needs pagination or an email lookup RPC.
+// PostgREST. Lookup uses the get_auth_user_id_by_email RPC (2026-12-31).
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export async function findOrCreateUserIdByEmail(supabase: SupabaseClient, email: string): Promise<string> {
-  const { data: list, error: listErr } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  if (listErr) throw listErr;
-  const existing = list?.users?.find(u => u.email?.toLowerCase() === email.toLowerCase());
-  if (existing) return existing.id;
+  // 2026-12-31: look the email up with the existing service-role RPC
+  // get_auth_user_id_by_email (exact match on auth.users). The old listUsers
+  // page scan failed outright on preview (Society test checkout), which left a
+  // paid member unrecorded until Stripe's retries ran out.
+  const { data: found, error: rpcErr } = await supabase.rpc("get_auth_user_id_by_email", { p_email: email.trim().toLowerCase() });
+  if (!rpcErr && typeof found === "string" && found) return found;
+  if (rpcErr) console.error("[stripeUsers] email lookup failed, creating", rpcErr.message);
 
   const { data: created, error: createErr } = await supabase.auth.admin.createUser({
-    email,
+    email: email.trim().toLowerCase(),
     email_confirm: true,
   });
   if (createErr || !created?.user) throw createErr || new Error("createUser returned no user");
