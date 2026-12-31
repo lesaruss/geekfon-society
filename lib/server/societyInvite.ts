@@ -73,9 +73,12 @@ export async function payInviteBonus(sb: SupabaseClient, newUserId: string, refF
   });
   if (ledErr) console.error("[invite] ledger insert failed after points credit", reference, ledErr.message);
 
-  await sb.from("referrals").upsert(
-    { referrer_id: referrerId, referred_id: newUserId, points_awarded: INVITE_BONUS_POINTS, converted_at: new Date().toISOString() },
+  // ref_code is NOT NULL on referrals; commission_rate 0 so the Pro commission
+  // logic (lib/ledger.ts) never pays cash on a plain member invite.
+  const { error: awardErr } = await sb.from("referrals").upsert(
+    { referrer_id: referrerId, referred_id: newUserId, ref_code: code, commission_rate: 0, points_awarded: INVITE_BONUS_POINTS, converted_at: new Date().toISOString() },
     { onConflict: "referred_id", ignoreDuplicates: true },
   );
+  if (awardErr) console.error("[invite] award row failed", reference, awardErr.message);
   return { ok: true, note: `paid ${INVITE_BONUS_POINTS} to inviter` };
 }
