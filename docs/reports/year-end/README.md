@@ -37,4 +37,4 @@ Then publish `out/index.html` as the report page and log the link to the brand's
 
 | Brand | Data file | Status |
 |---|---|---|
-| GeekFon Society, 2026 | `data/geekfon-society-2026.json` | Draft for Sean, Dec 28, 2026 |
+| GeekFon Society, 2026 | `data/geekfon-society-2026.json` | Final, approved by Sean Dec 31, 2026 (after BOSS, PROOF and a five-member panel); live in HQ Insights |
