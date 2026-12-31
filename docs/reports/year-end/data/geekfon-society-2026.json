@@ -4,23 +4,23 @@
     "title": "GeekFon Society: 2026 year-end marketing report",
     "search": "A year-end marketing report for GeekFon Society, an animated music universe. It reviews 2026 quarter by quarter with measured numbers for the website, social video, streaming releases and the catalog, what worked, what did not, the temperature of the brand and a proposed plan for the first quarter of 2027. It reads like an investor update: dark cover with key figures and a bar chart, then sections with sources for every number.",
     "period": "January 1 to December 28, 2026",
-    "prepared": "December 28, 2026",
+    "prepared": "December 31, 2026 (first draft December 28)",
     "author": "Logan Russell, LESARUSS",
-    "status": "DRAFT for Sean",
-    "footer": "Draft for Sean A. Russell. Not for distribution outside LESARUSS until Sean approves it. Numbers taken December 28, 2026, Eastern time. This report was created by a human with AI assistance.",
+    "status": "FINAL DRAFT for Sean",
+    "footer": "Final draft for Sean A. Russell. Not for distribution outside LESARUSS until Sean approves it. Numbers taken December 28, 2026, Eastern time; Stripe, saves and History checked December 29 to 31. This report was created by a human with AI assistance.",
     "template": "LESARUSS year-end marketing report, template v1. One template for every brand and client: swap the data file, keep the structure."
   },
   "theme": {
     "band": "#1A1A1A",
     "accent": "#F69820"
   },
-  "headline": "In its 2026 relaunch, GeekFon Society built a working animated record label in eight months. The audience has not arrived yet.",
-  "lede": "GeekFon began as a fan community years before 2026. Relaunched this year, it went from a code repository opened in April to 13 animated artists, 124 tracks, a 24-hour radio, an artist group chat and an app in internal testing by December. Reach is still small and no one outside the team pays yet: 195 people used geekfon.ai in the last 30 days, and paid membership has not opened. 2026 was the year we built it. 2027 is the year it has to be heard.",
+  "headline": "2026 asked one question: can one founder with AI run a record label? The build says yes. The audience has not answered yet.",
+  "lede": "In 2026 Sean A. Russell brought GeekFon back. It began years earlier as an anime fan community, became a Fort Lauderdale meetup group, and was set aside for SoFlo Vegans; music lessons brought it back as an animated record label. From a code repository opened in April, it reached 13 animated artists, 124 tracks, a 24-hour radio, an artist group chat and an app in internal testing by December. Reach is still small and no one outside the team pays yet: 195 people used geekfon.ai in the last 30 days, and paid membership has not opened. 2026 was the year we built it. 2027 is the year it has to be heard.",
   "kpis": [
     {
       "value": "195",
       "label": "Website users, last 30 days",
-      "note": "Nov 28 to Dec 28. Peak 256 (30 days to Dec 12)"
+      "note": "Nov 28 to Dec 28, includes team visits. Peak 256 (30 days to Dec 12)"
     },
     {
       "value": "4,263",
@@ -40,22 +40,18 @@
     {
       "value": "0",
       "label": "Society applications",
-      "note": "Apply opened Dec 14"
+      "note": "Apply opened Dec 14: 15 days over the holidays, with Instagram and Facebook posting down for 8 of them"
     },
     {
       "value": "$0",
       "label": "Outside revenue on record",
-      "note": "Checkout for membership not live yet"
+      "note": "No GeekFon charge in Stripe. Membership checkout not live yet"
     }
   ],
   "chart": {
     "title": "People on geekfon.ai, 30 days at a time",
-    "note": "Active users in the 30 days before each date. The last two windows overlap, so they are not added together.",
+    "note": "Active users in the 30 days before each month end, and Dec 28. Includes team visits. The best 30 days were 256 users, to Dec 12.",
     "points": [
-      {
-        "label": "Aug 8",
-        "value": 60
-      },
       {
         "label": "Aug 31",
         "value": 115
@@ -73,10 +69,6 @@
         "value": 155
       },
       {
-        "label": "Dec 12 (peak)",
-        "value": 256
-      },
-      {
         "label": "Dec 28",
         "value": 195
       }
@@ -85,7 +77,7 @@
   },
   "summary": {
     "title": "The short version",
-    "sub": "Three things to know before the detail.",
+    "sub": "Three things to know before the detail, and the question they leave open: will people come, stay and pay?",
     "points": [
       {
         "title": "The product is real",
@@ -97,7 +89,7 @@
       },
       {
         "title": "Money has not started",
-        "text": "The way to pay opened late. Apply went live on December 14, the paid membership checkout is built but held while the offer was reshaped, and there are no outside paying members or applications on record. Every member account in the database today belongs to the team."
+        "text": "The way to pay opened late. Apply went live on December 14, the paid membership checkout is built but held while the offer was reshaped, and Stripe shows no GeekFon charge. There are no outside paying members or applications on record, and no outside member accounts yet."
       }
     ]
   },
@@ -159,7 +151,7 @@
   },
   "history": {
     "title": "History: from fan community to animated label",
-    "sub": "GeekFon was not born in 2026. 2026 is its relaunch. A date or event appears here only with a source; anything else is marked per Sean and is on his list to confirm.",
+    "sub": "GeekFon was not born in 2026; 2026 is its relaunch. Each moment carries its source; the evidence detail is in the source lines and in Data and sources.",
     "items": [
       {
         "when": "About 2008, per Sean",
@@ -169,15 +161,9 @@
       },
       {
         "when": "2009",
-        "title": "Earliest GeekFon art on file",
-        "text": "The GeekFon Society Drive folder, titled Zorlot the Incredible, holds GeekFon character art with file dates in 2009. The earliest is the panda art dated April 29, 2009, which Sean confirms is GeekFon. Then come ANIME3000.jpg (June 17, 2009), zorlot.png and zorlot02.png (August 9, 2009) and geekfon.png (December 28, 2009).",
-        "src": "GeekFon Society shared Drive folder: Drive file dates, which appear to be carried over from the original files (they predate Google Drive); the two PNGs hold no embedded date; April 2009 art confirmed as GeekFon by Sean, December 30, 2026"
-      },
-      {
-        "when": "2009",
-        "title": "Lord Zorlot, the mascot (from the first art, April 2009)",
-        "text": "Lord Zorlot was the idea behind GeekFon from the start: an evil alien invader trying to take over the planet with GeekFon, comically foiled every time. The art shows him as a panda with a power button on his belly, from April 2009 on. That history feeds today's storyline: in the universe Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
-        "src": "GeekFon Society shared Drive folder (art dated April 29, August 9 and December 28, 2009); Sean, December 29 and 30, 2026; canon-geekfon-roster-affiliation-structure"
+        "title": "Lord Zorlot, the mascot, in the earliest GeekFon art",
+        "text": "Lord Zorlot was the idea behind GeekFon from the start: an evil alien invader trying to take over the planet with GeekFon, comically foiled every time. He is a panda with a power button on his belly in the earliest GeekFon art on file, from April 2009. That history feeds today's storyline: Zorlot claims to be the rightful heir of GeekFon and is coming back to reclaim his throne.",
+        "src": "GeekFon Society shared Drive folder, titled Zorlot the Incredible: panda art April 29, 2009, ANIME3000.jpg June 17, 2009, zorlot.png and zorlot02.png August 9, 2009, geekfon.png December 28, 2009. Drive file dates, which appear to be carried over from the original files (they predate Google Drive); the two PNGs hold no embedded date; April 2009 art confirmed as GeekFon by Sean, December 30, 2026; canon-geekfon-roster-affiliation-structure"
       },
       {
         "when": "2013",
@@ -188,7 +174,7 @@
       {
         "when": "October 10, 2015",
         "title": "GeekFon Society's Boruto meetup at Cinema Paradiso, Fort Lauderdale (now Savor Cinema)",
-        "text": "GeekFon Society held a meetup at a Boruto: Naruto the Movie screening at Cinema Paradiso in Fort Lauderdale (renamed Savor Cinema in 2016) on October 10, 2015, the film's US opening day, and interviewed fans on camera. The interview mics carry a GeekFon flag, and fans in Naruto cosplay sign off with \"You're watching Geekfon\" and talk about the film.",
+        "text": "GeekFon Society held a meetup at the Boruto: Naruto the Movie screening at Cinema Paradiso in Fort Lauderdale (renamed Savor Cinema in 2016) on the film's US opening day, and interviewed fans on camera. The mics carry a GeekFon flag, and fans in Naruto cosplay sign off with \"You're watching Geekfon\".",
         "src": "GeekFon Society shared Drive folder, Videos: Clip17 to Clip20.mov. Recording date from the camera metadata in the files (October 10, 2015, camera local time; Drive's October 11 date is when the files were converted). Footage and audio review by GFS 7, December 29, 2026: GeekFon mic flag at clip20 0:34; \"only at Cinema Paradiso\" at clip18 2:16; the film discussed at clip17 3:10, clip18 0:04 and clip19 0:20. Anime News Network, July 29, 2015 (US release from October 10, 2015). Meetup and Fort Lauderdale location confirmed by Sean, December 29, 2026; theater renamed Savor Cinema in 2016, per Visit Lauderdale and Cinema Treasures listings, as shown by web search on December 30, 2026"
       },
       {
@@ -211,16 +197,8 @@
   },
   "quarters": {
     "title": "2026 by quarter",
-    "sub": "2026 is the relaunch year. Each quarter lists what happened and the numbers we can stand behind; the community before it is in the History section.",
+    "sub": "2026 is the relaunch year. The relaunch has no activity on record before April 17, so Q1 is left out. Each quarter lists what happened and the numbers we can stand behind.",
     "list": [
-      {
-        "q": "Q1",
-        "dates": "Jan to Mar",
-        "name": "Before the relaunch",
-        "items": [],
-        "numbers": [],
-        "src": "The 2026 relaunch has no activity on record before April 17, 2026, in the database, the code history or the analytics, so nothing is reported for this quarter. GeekFon itself is older: see History."
-      },
       {
         "q": "Q2",
         "dates": "Apr to Jun",
@@ -289,7 +267,7 @@
           "Nov 5: the artist group chat starts (on hold for the holidays since Dec 18).",
           "Nov 18: first social post; video nearly every day from then on.",
           "Nov 30: GeekFon Christmas EP (4 songs) on streaming, confirmed on Apple Music Dec 1.",
-          "Dec 4: Shamanic Resin's Real Dream album out on geekfon.ai first; its streaming date was missed.",
+          "Dec 4: Shamanic Resin's Real Dream album out on geekfon.ai first; its streaming date was missed because the masters were not finished.",
           "Dec 7: 3 founder essays published.",
           "Dec 14: Apply to join and New Finds (outside artists send music to the radio) go live.",
           "Dec 16 to 17: app shell live; radio hearts and listener locations."
@@ -375,7 +353,7 @@
       "title": "Social video, by platform",
       "head": [
         "Platform",
-        "Posts measured",
+        "Placements measured",
         "Views",
         "Likes",
         "Shares",
@@ -415,7 +393,7 @@
           "2"
         ]
       ],
-      "src": "ve_social_slots, metrics as of Dec 28, 2026, on the 43 measured posts. One post can run on several platforms, so platform rows add up to more than 43. Instagram reach 874; YouTube watch time 134 minutes."
+      "src": "ve_social_slots, metrics as of Dec 28, 2026, on the 43 measured posts. One post can run on several platforms, so platform rows add up to more than 43. Instagram reach 874; YouTube watch time 134 minutes. Saves are reported for Instagram only (1 save across all GeekFon posts, read Dec 31); follows gained per post are not reported by the scheduler."
     }
   },
   "worked": {
@@ -433,13 +411,13 @@
         "src": "ve_social_slots"
       },
       {
-        "title": "A character host beats a plain clip",
-        "text": "The LoLA promo for GeekFon Christmas was the best post of the year at 561 views across platforms, with 335 on YouTube. Story-led video is where the brand is different.",
+        "title": "Early signal: a character host beat a plain clip",
+        "text": "The LoLA promo for GeekFon Christmas was the best post of the year at 561 views across platforms, with 335 on YouTube. One post is a signal, not yet a pattern; Q1 tests character-led video against plain snippets on shares, saves and skip rate.",
         "src": "ve_social_slots"
       },
       {
-        "title": "YouTube has a long tail",
-        "text": "Rustblood Prophets' Ego Death reached 448 YouTube views and 26 minutes of watch time, within 17 days of posting, the strongest single snippet of the year on views.",
+        "title": "Early signal: YouTube keeps finding viewers",
+        "text": "Rustblood Prophets' Ego Death reached 448 YouTube views and 26 minutes of watch time within 17 days of posting, the strongest single snippet of the year on views. One post over 17 days; Q1 checks whether older posts keep growing.",
         "src": "ve_social_slots"
       },
       {
@@ -448,8 +426,8 @@
         "src": "song_release_briefs; Dec 1 Apple Music check"
       },
       {
-        "title": "Measurement is in place",
-        "text": "Google Analytics since Aug 2, a Meta pixel since Nov 30, per-post metrics, and radio listening with hearts and location since Dec 17. In 2027 every number can be counted.",
+        "title": "Most measurement is in place",
+        "text": "Google Analytics since Aug 2, a Meta pixel since Nov 30, per-post metrics, tagged links since Dec 18, and radio listening with hearts and location since Dec 17. Most numbers can now be counted; Facebook results, streaming plays, page-level visits and separating team visits are still open.",
         "src": "analytics_connections; playbook gfs-marketing-launch"
       }
     ]
@@ -460,8 +438,8 @@
     "items": [
       {
         "title": "There was nowhere to say yes",
-        "text": "Marketing ran for four weeks before Apply opened on Dec 14, and the paid checkout is still not live. Attention had nowhere to go, so the year ends with 0 applications and $0 outside revenue on record.",
-        "src": "gfs_society_applications; gfs_members; playbook gfs-marketing-launch"
+        "text": "Marketing ran for four weeks before Apply opened on Dec 14, and the paid checkout is still not live. Attention had nowhere to go, so the year ends with 0 applications and no GeekFon charge in Stripe. Guard for 2027: no push starts before the page it sends people to can take a yes.",
+        "src": "gfs_society_applications; gfs_members; gfs_artist_unlocks; Stripe (LESARUSS account, which geekfon.ai checkout uses), mirrored Dec 30; playbook gfs-marketing-launch"
       },
       {
         "title": "The offer kept changing",
@@ -470,13 +448,13 @@
       },
       {
         "title": "Releases slipped",
-        "text": "Real Dream missed its Dec 4 streaming date and the Dec 26 target; 37 of 44 tracked songs are not yet submitted to streaming services.",
-        "src": "song_release_briefs"
+        "text": "Real Dream missed its Dec 4 streaming date and the Dec 26 target because the masters were not finished: on Dec 2, 9 of its 10 tracks were unmastered and none were on DistroKid, where uploads are a manual step in the founder's account. 37 of 44 tracked songs are not yet submitted. Guard for 2027: a streaming date is set only after the masters are done, and uploads go out in one weekly batch.",
+        "src": "song_release_briefs; playbook gfs-marketing-launch, Dec 2 and Dec 5"
       },
       {
-        "title": "Finished work waited on approval",
-        "text": "The founder posts, the LoLA why-join video script, the Apply ad and 10 outreach pitches were all drafted and none went out. 50 outreach contacts sit uncontacted.",
-        "src": "ve_social_slots; gfs_outreach_contacts; playbook gfs-marketing-launch"
+        "title": "Finished work sat unpublished",
+        "text": "The founder posts, the LoLA why-join video script, the Apply ad and 10 outreach pitches were all drafted and none went out: each waited on the founder's approval, and in late December they were parked while the offer moved to TalentVangelist. 50 outreach contacts sit uncontacted. Guard for 2027: every draft goes to Sean with a 48-hour window and a stated default.",
+        "src": "ve_social_slots; gfs_outreach_contacts; playbook gfs-marketing-launch, Dec 18 and Dec 29"
       },
       {
         "title": "Views without conversation",
@@ -485,35 +463,53 @@
       },
       {
         "title": "Distribution broke and we could not see the source",
-        "text": "9 posts missed Facebook and Instagram, the two were disconnected from the scheduler from Dec 14 to Dec 21, and links carried no tracking tags until Dec 18, so no visit can be tied to a post.",
-        "src": "ve_social_slots; playbook gfs-marketing-launch"
+        "text": "9 posts missed Facebook and Instagram: the scheduler's Meta login expired or was revoked on Dec 14 and the break was found a week later, reconnected Dec 21. Links carried no tracking tags until Dec 18, so no visit can be tied to a post. Guard for 2027: a daily check of failed posts alerts Sean the same day.",
+        "src": "ve_social_slots; error_registry GFS-METRICOOL-META-DISCONNECTED; playbook gfs-marketing-launch"
       }
     ]
   },
   "plan": {
     "navLabel": "Q1 2027",
     "title": "First quarter of 2027: get heard, cheaply",
-    "sub": "Anything marked Proposed is not decided. Sean decides each one.",
+    "sub": "Anything marked Proposed is not decided, dates included: Sean decides each one. Each item names its owner, date and channel, and the scorecard row it should move.",
     "items": [
       {
         "title": "One story, one offer, before any push",
         "status": "Proposed",
-        "text": "Lock the TalentVangelist story and a single offer for artists and fans in one page, then open the paid checkout so every post has a place to say yes."
+        "text": "Lock the TalentVangelist story and a single offer for artists and fans in one page, then open the paid checkout so every post has a place to say yes.",
+        "points": [
+          "Owner: Sean decides; Logan builds the page and opens checkout.",
+          "Proposed dates: offer locked by Fri Jan 8; checkout live by Fri Jan 15.",
+          "Channel: geekfon.ai Apply and checkout.",
+          "Moves: Society applications, paying artist communities."
+        ]
       },
       {
         "title": "Artist plan fees",
         "status": "Locked",
-        "text": "Plan A: $111 a quarter, the artist keeps 100% of fan dues, 5% on every other sale. Plan B: nothing upfront, GeekFon keeps 50% of fan dues plus 5% on every other sale. Fee terms decided by Sean, Dec 18, 2026. The wider model is still open, including the Dec 28 direction of deals based on each artist's numbers."
+        "text": "Plan A: $111 a quarter, the artist keeps 100% of fan dues, 5% on every other sale. Plan B: nothing upfront, GeekFon keeps 50% of fan dues plus 5% on every other sale. Fee terms decided by Sean, Dec 18, 2026."
+      },
+      {
+        "title": "The wider artist model",
+        "status": "Proposed",
+        "text": "Still open: whether plans move under TalentVangelist, and the Dec 28 direction of deals based on each artist's numbers (a big artist could pay 5% and no plan fee).",
+        "points": [
+          "Owner: Sean decides; Logan writes the one-page options.",
+          "Proposed date: decided with the offer, Fri Jan 8."
+        ]
       },
       {
         "title": "PR push out of the holidays",
         "status": "Proposed",
-        "text": "Pitch publications in the first weeks of January with the angle nobody is covering.",
+        "text": "Pitch publications in January with the angle nobody is covering, every pitch with its own tagged link.",
         "points": [
           "Hook: everyone talks about AI production; nobody talks about AI marketing for artists.",
           "Proof: one person gave an animated roster the resources of a record label, and here are the honest numbers.",
           "Difference: a fully animated universe, not realistic AI.",
-          "Start from the drafted pitches: music business press, an op-ed and AI music communities. Even critical coverage puts it on the radar."
+          "Owner: Logan drafts from the 10 pitches on file; Sean approves within 48 hours.",
+          "Proposed date: first pitches out by Fri Jan 15.",
+          "Channel: music business press, an op-ed and AI music communities.",
+          "Moves: press pieces, visits and applications from press links."
         ]
       },
       {
@@ -521,62 +517,122 @@
         "status": "Proposed",
         "text": "Spend time before money.",
         "points": [
-          "Tag every link so each visit traces to its post.",
-          "Keep daily video, led by characters and story, not plain snippets.",
-          "A 24-hour GeekFon Radio stream on YouTube.",
-          "Post in AI music communities and build our own playlists.",
-          "Use New Finds: free submissions bring outside artists, and their fans, in."
+          "Fix the leaks first: a daily check of failed posts, and Facebook results captured (owner Logan, by Fri Jan 8).",
+          "Tag every link so each visit traces to its post (owner Logan, ongoing).",
+          "Daily video on TikTok, YouTube Shorts and Instagram, testing character-led clips against plain snippets (owner Logan, posts approved weekly by Sean).",
+          "Invite the Geekfon Society meetup members (683 listed) and Sean's own network to the relaunch (owner Sean, message drafted by Logan, by Fri Jan 22).",
+          "Post in AI music communities and build our own playlists (owner Logan, from Jan 11).",
+          "Use New Finds: free submissions bring outside artists, and their fans, in.",
+          "Moves: shares per 100 views, comments, visits from tagged links, Apply page visits."
         ]
       },
       {
         "title": "Label conversations",
         "status": "Proposed",
-        "text": "Reach out to record labels for their pulse; even conversations count. Position TalentVangelist as their discovery engine and vetted A&R, and test three ways to earn: access to the vetted roster and its listening data, a placement fee when a label signs an artist, and a license of the platform for a label's own roster."
+        "text": "Reach out to record labels for their pulse; even conversations count. Position TalentVangelist as their discovery engine and vetted A&R, and test three ways to earn: access to the vetted roster and its listening data, a placement fee when a label signs an artist, and a license of the platform for a label's own roster.",
+        "points": [
+          "Owner: Sean holds the conversations; Logan builds the list and the one-pager.",
+          "Proposed date: first 10 labels contacted by Fri Jan 29.",
+          "Channel: direct email and introductions.",
+          "Moves: label conversations held."
+        ]
       },
       {
         "title": "Finish what is built",
         "status": "Proposed",
-        "text": "Real Dream and the rest of the catalog to streaming; Episode 1 of the animated series; the app through store review."
+        "text": "Real Dream and the rest of the catalog to streaming; Episode 1 of the animated series; the app through store review.",
+        "points": [
+          "Real Dream to streaming once the masters are done: proposed date Fri Jan 29 (owner Sean for DistroKid upload, Logan for masters and briefs).",
+          "Episode 1 of the animated series (owner Logan, date set once casting starts).",
+          "The app through store review (owner Logan, after Sean approves the in-app purchase branch).",
+          "Moves: songs on streaming."
+        ]
+      },
+      {
+        "title": "Monday review",
+        "status": "Proposed",
+        "text": "Every Monday Logan sends Sean the scorecard: what shipped, what slipped and why, and the one decision that needs him.",
+        "points": [
+          "Owner: Logan.",
+          "Proposed start: Mon Jan 4.",
+          "Channel: the GeekFon playbook and a message to Sean."
+        ]
       }
     ],
     "scorecard": {
       "title": "What we will count every week",
-      "sub": "Joins, not views. Today's number is measured; targets are for Sean to set.",
+      "sub": "Joins, not views, and the steps in between. Today's number is measured; every target is Proposed for Sean to change, read each Monday, due by Mar 31.",
       "rows": [
         [
           "Society applications",
           "0",
-          "Sean to set",
+          "25 by Mar 31 (Proposed)",
           "gfs_society_applications"
         ],
         [
           "Paying artist communities",
           "0",
-          "Sean to set",
+          "3 by Mar 31 (Proposed)",
           "Stripe and gfs_members"
         ],
         [
           "Outside New Finds submissions",
           "0",
-          "Sean to set",
+          "30 by Mar 31 (Proposed)",
           "gfs_new_talent_submissions"
+        ],
+        [
+          "Apply page visits",
+          "Not measured yet",
+          "50 a week (Proposed)",
+          "Google Analytics 4, page report (to be stored)"
+        ],
+        [
+          "Visits from tagged links",
+          "Not measured yet",
+          "100 a week (Proposed)",
+          "Google Analytics 4, campaign report (to be stored)"
+        ],
+        [
+          "Shares per 100 views",
+          "0.4",
+          "1.5 (Proposed)",
+          "ve_social_slots"
+        ],
+        [
+          "Comments",
+          "2 since Nov 18",
+          "10 a week (Proposed)",
+          "ve_social_slots"
+        ],
+        [
+          "Posts shipped vs planned",
+          "Not measured yet",
+          "95% (Proposed)",
+          "ve_social_slots"
         ],
         [
           "Label conversations held",
           "0 on record",
-          "Sean to set",
+          "10 by Mar 31 (Proposed)",
           "Playbook gfs-marketing-launch"
         ],
         [
           "Press pieces published",
           "0 on record",
-          "Sean to set",
+          "3 by Mar 31 (Proposed)",
           "Playbook gfs-marketing-launch"
         ],
         [
+          "Visits and applications from press links",
+          "0",
+          "300 visits, 5 applications by Mar 31 (Proposed)",
+          "Google Analytics 4 tagged links; gfs_society_applications"
+        ],
+        [
           "Website users, 30 days",
-          "195",
-          "Sean to set",
+          "195 (includes team)",
+          "500 by Mar 31 (Proposed)",
           "Google Analytics 4"
         ]
       ]
@@ -589,33 +645,35 @@
       {
         "title": "Label and A&R introductions",
         "status": "Proposed",
-        "text": "Conversations with labels and A&R teams who want a vetted discovery engine for artists, human or AI."
+        "text": "Five introductions in Q1 to labels and A&R teams who want a vetted discovery engine for artists, human or AI. In return: a first look at the roster and its listening data."
       },
       {
         "title": "Press introductions",
         "status": "Proposed",
-        "text": "Editors and writers covering music business, creator tools or AI who want the story of AI marketing for artists."
+        "text": "Ten introductions to editors and writers covering music business, creator tools or AI. In return: the first interview on AI marketing for artists, with the honest numbers."
       },
       {
         "title": "Sponsors and production partners",
         "status": "Proposed",
-        "text": "Sponsors for the weekly GeekFon Society show, and partners to bring the animated series to a wider audience."
+        "text": "Sponsors for the weekly GeekFon Society show, launching in January, and partners to bring the animated series to a wider audience. In return: a sponsor read with its own tagged link and a weekly count of the visits it sends."
       }
     ]
   },
   "data": {
     "title": "Data and sources",
-    "sub": "Every number in this report was taken from the source on December 28, 2026, except the History section, taken December 29. Where a number does not exist, we say so here rather than estimate it.",
+    "sub": "Every number in this report was taken from the source on December 28, 2026, except the History (December 29 and 30) and the Stripe and saves checks (December 31). Where a number does not exist, we say so here rather than estimate it.",
     "gaps": [
       "Q1 2026: no activity for the relaunch is on record before April 17, 2026. GeekFon's earlier history is not in our systems; the History section gives what is sourced and what is per Sean.",
       "Website: Vercel Web Analytics is not switched on for geekfon.ai, so Google Analytics 4 is the source, live from August 2. It stores rolling 30-day windows, so quarter totals cannot be added up, and team visits cannot be separated out.",
       "9 posts that reached TikTok and YouTube but missed Facebook and Instagram (Nov 21, Dec 14 to 21) have no measured results, so social views are a minimum.",
       "Facebook post results are not captured. Instagram, TikTok and YouTube are.",
       "Streaming play counts (Spotify, Apple Music) and DistroKid earnings are not in our systems yet.",
-      "Stripe was not pulled for this draft. GeekFon's own member and purchase tables show no outside purchase.",
+      "Stripe: geekfon.ai checkout runs on the LESARUSS Stripe account. Its mirror (synced December 30) shows no GeekFon charge in 2026, and gfs_artist_unlocks, written by the Stripe webhook, has 0 rows. Other LESARUSS brands' charges on that account are left out.",
       "Followers: only Instagram is recorded (90 on December 21). TikTok and YouTube follower counts are not.",
       "Radio listening is tracked from November 27. The outside listener count is from the December 18 review of listening devices with team devices removed, so it is stated as about 6.",
-      "Song play logging on artist pages ran only from July 3 to September 27 and was mostly the team account, so it is left out."
+      "Song play logging on artist pages ran only from July 3 to September 27 and was mostly the team account, so it is left out.",
+      "Our analytics store keeps only 30-day totals for geekfon.ai, so weekly users, Apply page visits and visits from tagged links are not stored yet; the scorecard rows for them start at Not measured yet.",
+      "Saves are reported for Instagram only, and follows gained per post are not reported, so the social table has no Saves or Follows column."
     ],
     "sources": [
       [
@@ -671,6 +729,12 @@
         "gfs_society_applications, gfs_members, gfs_new_talent_submissions",
         "Rows, team and test rows identified",
         "Dec 28, 2026"
+      ],
+      [
+        "Revenue",
+        "Stripe, LESARUSS account (finance_stripe_txns mirror); gfs_artist_unlocks; gfs_members",
+        "Charges in 2026 tied to GeekFon; unlock and paid member rows",
+        "Dec 31, 2026"
       ],
       [
         "Radio listeners",
