@@ -62,12 +62,13 @@ export const ARTIST_CSS = `
 .gfr .ahead.mini .amini{flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;background:var(--surface-2);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .gfr .ahead.mini .amini img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .gfr .ahead.mini .atext{flex:1}
-.gfr .ahead.mini .crumbs{margin:0 0 4px}
+.gfr .ahead.mini .acrow{margin:0 0 4px}
 .gfr .ahead.mini .aname{font-size:clamp(26px,3vw,36px)!important;line-height:1;letter-spacing:-.03em}
 .gfr .ahead.mini .atag,.gfr .ahead.mini .apills{display:none}
-.gfr .atoggle{position:absolute;right:28px;top:76px;z-index:3;display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--text);font-weight:700;font-size:12.5px}
+.gfr .acrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.gfr .acrow .crumbs{margin:0}
+.gfr .atoggle{flex:none;display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--text);font-weight:700;font-size:12.5px}
 .gfr .atoggle:hover,.gfr .atoggle:focus-visible{background:rgba(0,0,0,.5)}
-.gfr .ahead.mini .atoggle{position:static;flex:none}
 .gfr .ahead.mini + .atabs,.gfr .ahead.mini ~ .atabs{margin-top:12px}
 .gfr .atabs{position:sticky;top:54px;z-index:4;display:flex;gap:8px;margin:20px -28px 0;padding:10px 28px;background:var(--surface);overflow-x:auto;scrollbar-width:none}
 .gfr .atabs::-webkit-scrollbar{display:none}
@@ -324,7 +325,6 @@ export const ARTIST_CSS = `
   .gfr .ahead.mini .amini{width:52px;height:52px;border-radius:8px}
   .gfr .ahead.mini .aname{font-size:24px!important}
   .gfr .ahead.mini .crumbs{font-size:10.5px}
-  .gfr .atoggle{right:16px;top:64px}
   .gfr .atabs{top:54px;margin:16px -16px 0;padding:10px 16px}
   .gfr .sng .sx.lk{display:none}
   .gfr .mlock{display:inline-flex;align-items:center}

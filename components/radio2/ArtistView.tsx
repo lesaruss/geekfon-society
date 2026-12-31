@@ -573,7 +573,10 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
       <section className={"ahead" + (mini ? " mini" : "")}>
         {mini && (A.avatar || A.portrait) ? <span className="amini"><img src={(A.avatar || A.portrait)!} alt="" /></span> : null}
         <div className="atext">
-          <nav className="crumbs" aria-label={t("artist.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><Link href="/roster">{t("artist.artists")}</Link></nav>
+          <div className="acrow">
+            <nav className="crumbs" aria-label={t("artist.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><Link href="/roster">{t("artist.artists")}</Link></nav>
+            {canMini && !mini ? <button type="button" className="atoggle" onClick={() => setExpanded(false)} aria-expanded={true}>{t("artist.collapseHeader")}<span aria-hidden="true">▴</span></button> : null}
+          </div>
           <h1 className="aname" ref={nameRef} style={nameSize ? { fontSize: nameSize } : undefined}>{A.name}</h1>
           {A.tagline ? <p className="atag">{A.tagline}</p> : null}
           <div className="apills">
@@ -582,7 +585,7 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
           </div>
         </div>
         {art && !mini ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
-        {canMini ? <button type="button" className="atoggle" onClick={() => setExpanded(x => !x)} aria-expanded={!mini}>{t(mini ? "artist.expandHeader" : "artist.collapseHeader")}<span aria-hidden="true">{mini ? "▾" : "▴"}</span></button> : null}
+        {mini ? <button type="button" className="atoggle" onClick={() => setExpanded(true)} aria-expanded={false}>{t("artist.expandHeader")}<span aria-hidden="true">▾</span></button> : null}
       </section>
       {mini ? null : <>
       <div className="aact">
