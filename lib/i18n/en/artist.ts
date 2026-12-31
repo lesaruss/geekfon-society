@@ -128,6 +128,8 @@ const artist = {
   // Press
   read: "Read",
   noPress: "No press yet. Articles about {name} show up here as they are published.",
+  allPress: "All press",
+  moreFrom: "More from {name}",
 
   // Gallery
   openPicture: "Open picture",

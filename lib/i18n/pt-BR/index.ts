@@ -178,6 +178,8 @@ const d: Dict = {
     lyricsFor: "Letra de {title}, grátis",
     read: "Ler",
     noPress: "Nada na imprensa ainda. As matérias sobre {name} aparecem aqui assim que forem publicadas.",
+    allPress: "Toda a imprensa",
+    moreFrom: "Mais de {name}",
     openPicture: "Abrir imagem",
     lockedPictureLabel: "Imagem só para apoiadores. Desbloqueie {name}",
     supportersOnly: "Só para apoiadores",

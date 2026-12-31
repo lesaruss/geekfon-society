@@ -178,6 +178,8 @@ const d: Dict = {
     lyricsFor: "{title} 가사, 무료",
     read: "읽기",
     noPress: "아직 기사가 없어요. {name} 관련 기사가 나오면 여기에 표시돼요.",
+    allPress: "전체 기사",
+    moreFrom: "{name}의 기사 더 보기",
     openPicture: "사진 열기",
     lockedPictureLabel: "서포터 전용 사진이에요. {name} 잠금 해제",
     supportersOnly: "서포터 전용",

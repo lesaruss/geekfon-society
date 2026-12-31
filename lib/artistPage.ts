@@ -32,7 +32,8 @@ export type ArtistSong = {
   publicUrl: string | null;
 };
 
-export type PressItem = { slug: string | null; title: string; tag: string | null; date: string | null; blurb: string | null; thumb: string | null; href: string | null };
+/** A press article; content and videoUrl let it open inside the artist page's Press tab (Sean, 2026-12-31). */
+export type PressItem = { slug: string | null; title: string; tag: string | null; date: string | null; blurb: string | null; thumb: string | null; href: string | null; content: string | null; videoUrl: string | null };
 
 /** A social post on an artist's Social tab. media is null on a locked (members-only) card. */
 export type SocialPost = { id: string; kind: "video" | "photo"; date: string | null; text: string | null; media: string | null; thumb: string | null; locked?: boolean };
