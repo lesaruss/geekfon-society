@@ -126,6 +126,7 @@ export default function SocietyView({ test }: { test: boolean }) {
             </div>
             {err ? <p className="err" role="alert">{err}</p> : null}
             <p style={{ fontSize: 14 }}>Payments are handled securely by Stripe. Already a member? <Link href="/login">Sign in</Link>.</p>
+            <p style={{ fontSize: 14 }}>Are you an artist, a label or a manager? <Link href="/apply">See what we can build for you</Link>.</p>
           </>
         )}
       </section>

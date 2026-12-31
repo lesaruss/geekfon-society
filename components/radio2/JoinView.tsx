@@ -130,7 +130,7 @@ export default function JoinView({ token, state, test }: { token: string; state:
         {head("This link isn't active", "It may have been used already, or it isn't the link from your approval email.")}
         <section>
           <div className="cta">
-            <Link className="pill" href="/apply">Apply to join</Link>
+            <Link className="pill" href="/society">Join the Society</Link>
             <Link className="pill gh" href="/login">Sign in</Link>
           </div>
         </section>
