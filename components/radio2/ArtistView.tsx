@@ -388,36 +388,41 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
   /* ---------- Press ---------- */
   // Tabs and article sit right under the header; bring them into view when an article opens or closes.
   const tabsRef = useRef<HTMLDivElement | null>(null);
-  // The tabs are sticky, so measure the panel under them: "when" decides from the panel's top edge.
-  const toPanel = (when: (top: number, under: number) => boolean) => {
-    const tabs = tabsRef.current, panel = document.getElementById("apanel");
-    if (!tabs || !panel) return;
-    const under = (parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight + 8;
-    const top = panel.getBoundingClientRect().top;
-    if (when(top, under)) window.scrollTo({ top: window.scrollY + top - under });
+  // The page scrolls in the shell's main column on desktop and in the window on phones, and the shell
+  // scrolls to the top whenever the address changes; so this runs just after that, and lets
+  // scrollIntoView pick the scroller. The tabs are sticky: the panel lines up just under them.
+  const toPanel = (when: (panelTop: number, tabsBottom: number) => boolean) => {
+    window.setTimeout(() => {
+      const tabs = tabsRef.current, panel = document.getElementById("apanel");
+      if (!tabs || !panel) return;
+      if (!when(panel.getBoundingClientRect().top, tabs.getBoundingClientRect().bottom)) return;
+      panel.style.scrollMarginTop = `${(parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight + 8}px`;
+      panel.scrollIntoView({ block: "start" });
+    }, 60);
   };
-  const toTabs = () => toPanel((top, under) => top < under);
+  // Only when the article's start is hidden: under the sticky tabs, or low on the screen (a phone, after the shell's reset).
+  const toTabs = () => toPanel((top, tabsBottom) => top < tabsBottom || top > window.innerHeight * 0.75);
   const openArticle = (e: React.MouseEvent, p: PressItem) => {
     if (!p.slug || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // new-tab clicks keep the link
     e.preventDefault();
     setReading(p.slug);
     setTab("press");
     try { window.history.pushState(null, "", `/${A.slug}/news/${encodeURIComponent(p.slug)}`); } catch { /* ignore */ }
-    requestAnimationFrame(toTabs);
+    toTabs();
   };
   const allPress = (e?: React.MouseEvent) => {
     e?.preventDefault();
     setReading(null);
     setTab("press");
     try { window.history.pushState(null, "", `/${A.slug}?tab=press`); } catch { /* ignore */ }
-    requestAnimationFrame(toTabs);
+    toTabs();
   };
   const current = reading ? A.press.find(p => p.slug === reading) ?? null : null;
   // A shared article link (/<artist>/news/<slug>) on a phone: the article starts below the header, so
   // bring the tabs and article up once on arrival when they would open off screen.
   useEffect(() => {
     if (!article) return;
-    toPanel(top => top > window.innerHeight * 0.6);
+    toTabs();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
