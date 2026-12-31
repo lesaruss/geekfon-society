@@ -19,6 +19,7 @@ export const YOU_CSS = `
 .gfr .yic{width:64px;height:64px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--surface-3);color:var(--muted)}
 .gfr .yface{width:72px;height:72px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--surface-3);font-family:var(--display);font-weight:800;font-size:30px}
 .gfr .yface img{width:100%;height:100%;object-fit:cover}
+.gfr .yface svg{width:100%;height:100%;border-radius:0!important}
 .gfr .ymail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gfr .ytag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:var(--surface-3);color:var(--text)}
 .gfr .yact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}

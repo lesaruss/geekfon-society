@@ -113,7 +113,7 @@ export default function HomeView() {
             <p>{t(noBuy ? "home.joinBodyApp" : "home.joinBody")}</p>
           </div>
           <div className="hjoin-a">
-            <Link className="pill" href="/apply">{t("home.joinApply")}</Link>
+            <Link className="pill" href="/society">{t("home.joinApply")}</Link>
             <Link className="pill ghost" href="/about">{t("home.joinAbout")}</Link>
             <Link className="hjoin-in" href="/login">{t("home.joinSignIn")}</Link>
           </div>

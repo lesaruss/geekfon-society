@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { isStaffAccount } from "@/lib/postAuth";
 import type { YouData } from "@/app/api/you/route";
+import { cleanAvatar } from "@/components/avatar/GeekAvatar";
 
 export type SignedIn = Extract<YouData, { signedIn: true }>;
 export type Me = { state: "loading" } | { state: "out" } | ({ state: "in" } & SignedIn);
@@ -47,6 +48,7 @@ export function useMe(): { me: Me; signOut: () => Promise<void> } {
       setMe({
         state: "in", signedIn: true, name, firstName: name.split(/\s+/)[0] || name, email: u.email ?? null,
         avatar: (typeof meta.avatar_url === "string" && meta.avatar_url) || null,
+        avatarConfig: meta.gfs_avatar ? cleanAvatar(meta.gfs_avatar) : null,
         staff, allArtists: staff, plan: staff ? "Staff" : null, unlocked: [], manageBilling: false,
       });
     } catch {

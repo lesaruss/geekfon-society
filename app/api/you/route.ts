@@ -10,6 +10,7 @@
 // the browser signs the page out at once.
 
 import { NextRequest, NextResponse } from "next/server";
+import { cleanAvatar, type AvatarConfig } from "@/components/avatar/GeekAvatar";
 import { serviceClient } from "@/lib/server/supabaseAdmin";
 import { isStaffAccount } from "@/lib/postAuth";
 
@@ -27,6 +28,8 @@ export type YouData =
       firstName: string;
       email: string | null;
       avatar: string | null;
+      /** The member's GeekFon avatar (components/avatar/GeekAvatar.tsx), or null if never built. */
+      avatarConfig: AvatarConfig | null;
       staff: boolean;
       /** Every artist in full (Lifetime, All Access, Pro or staff). */
       allArtists: boolean;
@@ -67,6 +70,7 @@ export async function GET(req: NextRequest) {
     firstName: name.split(/\s+/)[0] || name,
     email: user.email ?? null,
     avatar: str(meta.avatar_url) || str(meta.picture),
+    avatarConfig: meta.gfs_avatar ? cleanAvatar(meta.gfs_avatar) : null,
     staff,
     allArtists: !!plan,
     plan,

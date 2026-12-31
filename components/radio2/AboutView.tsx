@@ -86,7 +86,7 @@ export default function AboutView() {
         <p>You don&apos;t have to love AI. You just have to decide where you want to stand when things settle.</p>
         <p>If you want to stand with people who are leveling up without losing who they are, join us.</p>
         <div className="cta">
-          <Link className="pill" href="/apply">Apply to join</Link>
+          <Link className="pill" href="/society">Join the Society</Link>
           <Link className="pill gh" href="/pulse">Read the Pulse</Link>
           <Link className="pill gh" href="/roster">Meet the artists</Link>
         </div>

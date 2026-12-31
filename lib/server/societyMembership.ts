@@ -12,6 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSocietyPlan, SOCIETY_PLANS } from "@/lib/societyPlans";
 import { findOrCreateUserIdByEmail } from "./stripeUsers";
 import { sendSocietyEmail, easternDate } from "./societyPay";
+import { payInviteBonus } from "./societyInvite";
 
 const PERMANENT = new Set(["founding", "lifetime"]);
 const KEEPS_ACCESS = new Set(["active", "trialing", "past_due"]);
@@ -21,9 +22,34 @@ type Result = { ok: true; note?: string } | { ok: false; error: string };
 
 export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, session: Stripe.Checkout.Session): Promise<Result> {
   const plan = session.metadata?.plan;
-  const appId = session.metadata?.application_id;
-  if (!isSocietyPlan(plan) || !appId) return { ok: true, note: "not a society checkout" };
+  let appId = session.metadata?.application_id;
+  const openJoin = session.metadata?.open_join === "1";
+  if (!isSocietyPlan(plan) || (!appId && !openJoin)) return { ok: true, note: "not a society checkout" };
   if (session.payment_status !== "paid") return { ok: true, note: `payment_status ${session.payment_status}, waiting` };
+
+  // Open join (Sean, 2026-12-31): no application exists yet, so record one as the
+  // membership's row. That keeps the welcome and cancel emails, the dashboard list
+  // and Stripe retries on the same path as approved applicants. Found again by
+  // subscription id on a retry, so a retry never makes a second row.
+  if (!appId) {
+    const subIdOpen = idOf(session.subscription);
+    const emailOpen = session.customer_details?.email || session.customer_email;
+    if (!emailOpen) return { ok: false, error: "no email on open-join checkout" };
+    const { data: existing } = subIdOpen
+      ? await sb.from("gfs_society_applications").select("id").eq("stripe_subscription_id", subIdOpen).maybeSingle()
+      : { data: null };
+    if (existing) appId = existing.id;
+    else {
+      const nameOpen = (session.customer_details?.name || emailOpen.split("@")[0]).slice(0, 120);
+      const { data: row, error: insErr } = await sb.from("gfs_society_applications").insert({
+        name: nameOpen, email: emailOpen, makes: "listen", reason: "Joined at geekfon.ai/society",
+        rules_agreed_at: new Date().toISOString(), rules_version: "open-join-2026-12-31",
+        status: "approved", src: "open-join", stripe_subscription_id: subIdOpen,
+      }).select("id").single();
+      if (insErr || !row) return { ok: false, error: `open-join row failed: ${insErr?.message}` };
+      appId = row.id;
+    }
+  }
 
   const { data: app, error: appErr } = await sb.from("gfs_society_applications").select("id, email, name, status, welcome_email_id").eq("id", appId).maybeSingle();
   if (appErr || !app) return { ok: false, error: `application ${appId} not found` };
@@ -32,7 +58,7 @@ export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, 
 
   let userId: string;
   try {
-    userId = await findOrCreateUserIdByEmail(sb, email);
+    userId = session.metadata?.user_id || await findOrCreateUserIdByEmail(sb, email);
   } catch (e) {
     return { ok: false, error: `user provisioning failed: ${(e as Error).message}` };
   }
@@ -72,6 +98,10 @@ export async function handleSocietyCheckout(stripe: Stripe, sb: SupabaseClient, 
     stripe_subscription_id: subId, amount_cents: session.amount_total ?? spec.cents,
   }).eq("id", app.id);
   if (paidErr) return { ok: false, error: `application paid write failed: ${paidErr.message}` };
+
+  // 150 points to whoever invited this member (lib/server/societyInvite.ts).
+  const invite = await payInviteBonus(sb, userId, session.metadata?.ref_code);
+  if (!invite.ok) return invite;
 
   // Confirmation email with the renewal terms (Fla. Stat. 501.165, ROSCA). Sent
   // once; a failure is logged and never fails the webhook (the membership is

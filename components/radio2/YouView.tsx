@@ -17,6 +17,9 @@ import type { RosterData, RosterArtist } from "@/lib/artistPage";
 import { useT } from "@/components/i18n/I18n";
 import { supabase } from "@/lib/supabase";
 import DeleteAccount from "./DeleteAccount";
+import InviteCard from "./InviteCard";
+import AvatarBuilder from "@/components/avatar/AvatarBuilder";
+import GeekAvatar, { type AvatarConfig } from "@/components/avatar/GeekAvatar";
 import { useAppHidesPurchases, useIsApp } from "@/lib/appMode";
 
 function titleCase(slug: string): string {
@@ -30,6 +33,8 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
   const inApp = useIsApp();
   const [roster, setRoster] = useState<RosterData>(initial);
   const [busy, setBusy] = useState<"google" | "out" | null>(null);
+  const [saved, setSaved] = useState<AvatarConfig | null>(null);
+  const avatar = saved ?? (me.state === "in" ? me.avatarConfig : null);
 
   useEffect(() => { setBaseTitle(t("you.title")); }, [setBaseTitle, t]);
   const app = useIsApp(); // Stripe billing is web only (App Store 3.1.1): members manage it at geekfon.ai/you in a browser
@@ -113,7 +118,7 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
         <>
           <section className="ycard yme" aria-label={t("you.account")}>
             <span className="yface" aria-hidden="true">
-              {me.avatar ? <img src={me.avatar} alt="" referrerPolicy="no-referrer" /> : me.firstName.charAt(0).toUpperCase()}
+              {avatar ? <GeekAvatar config={avatar} size={72} /> : me.avatar ? <img src={me.avatar} alt="" referrerPolicy="no-referrer" /> : me.firstName.charAt(0).toUpperCase()}
             </span>
             <div className="ybody">
               <h2>{me.name}</h2>
@@ -126,6 +131,10 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
               <button type="button" className="pill ghost" onClick={out} disabled={busy !== null}>{busy === "out" ? t("you.signingOut") : t("you.signOut")}</button>
             </div>
           </section>
+
+          {/* Custom avatar (Sean, 2026-12-31): web only in app 1.0, where the membership is not sold. */}
+          {!inApp ? <AvatarBuilder initial={avatar} canSave={!!me.plan} onSaved={setSaved} /> : null}
+          {!inApp ? <InviteCard /> : null}
 
           {!me.staff ? <DeleteAccount onDeleted={signOut} /> : null}
 
