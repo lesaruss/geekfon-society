@@ -45,11 +45,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const { data: referral } = await admin
+    let { data: referral } = await admin
       .from("referrals")
       .select("referrer_id, ref_code, window_expires_at")
       .eq("ref_code", code)
+      .limit(1)
       .maybeSingle();
+    // A Society member's own invite code (gfs_invite_codes, 2026-12-31): no window.
+    if (!referral) {
+      const { data: m } = await admin.from("gfs_invite_codes").select("user_id").eq("code", code).maybeSingle();
+      if (m) referral = { referrer_id: m.user_id, ref_code: code, window_expires_at: null };
+    }
 
     if (!referral) return NextResponse.json({ ok: true });
 

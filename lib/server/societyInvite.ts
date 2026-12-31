@@ -4,10 +4,10 @@
 // keeps the code for 90 days). When someone who came through that link joins and
 // pays their first $11, the inviter gets INVITE_BONUS_POINTS (150, one song).
 //
-// Reuses the Pro program's referrals table:
-//   - a code row:   referrer_id + ref_code (commission_rate 0 for plain members)
-//   - award rows:   referrer_id + referred_id + points_awarded, no ref_code.
-//     referrals_unique (referred_id) means one award per new member, ever.
+// Codes live in gfs_invite_codes (one per member). A Pro or Promoter code in
+// referrals.ref_code also counts. Awards are rows in referrals (referrer_id,
+// referred_id, points_awarded); referrals_unique (referred_id) means one award
+// per new member, ever.
 // The lesars_ledger row (reference_id invite:<new member id>) is checked first,
 // so a Stripe retry never pays twice.
 import { randomBytes } from "crypto";
@@ -20,17 +20,24 @@ const newCode = () => randomBytes(6).toString("base64").replace(/[^A-Za-z0-9]/g,
 
 // The member's own invite code, made on first ask.
 export async function inviteCodeFor(sb: SupabaseClient, userId: string): Promise<string | null> {
-  const { data: rows } = await sb.from("referrals").select("ref_code").eq("referrer_id", userId).not("ref_code", "is", null).limit(1);
-  if (rows?.[0]?.ref_code) return rows[0].ref_code as string;
-  for (let i = 0; i < 3; i++) {
+  const { data: mine } = await sb.from("gfs_invite_codes").select("code").eq("user_id", userId).maybeSingle();
+  if (mine?.code) return mine.code as string;
+  for (let i = 0; i < 4; i++) {
     const code = newCode();
-    const { data: taken } = await sb.from("referrals").select("id").eq("ref_code", code).limit(1);
-    if (taken?.length) continue;
-    const { error } = await sb.from("referrals").insert({ referrer_id: userId, ref_code: code, commission_rate: 0, total_earned_cents: 0, pending_earned_cents: 0 });
+    const { error } = await sb.from("gfs_invite_codes").insert({ user_id: userId, code });
     if (!error) return code;
-    console.error("[invite] code insert failed", error.message);
+    const { data: again } = await sb.from("gfs_invite_codes").select("code").eq("user_id", userId).maybeSingle();
+    if (again?.code) return again.code as string; // made by a parallel request
   }
   return null;
+}
+
+// Who owns an invite code: a member's own code, or a Pro/Promoter code.
+export async function inviterFor(sb: SupabaseClient, code: string): Promise<string | null> {
+  const { data: m } = await sb.from("gfs_invite_codes").select("user_id").eq("code", code).maybeSingle();
+  if (m?.user_id) return m.user_id as string;
+  const { data: r } = await sb.from("referrals").select("referrer_id").eq("ref_code", code).limit(1).maybeSingle();
+  return (r?.referrer_id as string) || null;
 }
 
 // Called by the Stripe webhook once a Society membership is paid.
@@ -39,9 +46,8 @@ export async function payInviteBonus(sb: SupabaseClient, newUserId: string, refF
   const code = (member?.referred_by_ref_code || refFromCheckout || "").trim().toUpperCase();
   if (!code) return { ok: true, note: "no invite code" };
 
-  const { data: holder } = await sb.from("referrals").select("referrer_id").eq("ref_code", code).limit(1).maybeSingle();
-  if (!holder?.referrer_id) return { ok: true, note: "unknown invite code" };
-  const referrerId = holder.referrer_id as string;
+  const referrerId = await inviterFor(sb, code);
+  if (!referrerId) return { ok: true, note: "unknown invite code" };
   if (referrerId === newUserId) return { ok: true, note: "self invite" };
 
   // First touch wins: record who brought this member in, if nothing is recorded yet.

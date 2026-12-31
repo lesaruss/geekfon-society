@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
 
   const code = await inviteCodeFor(sb, user.id);
   if (!code) return NextResponse.json({ error: "Couldn't make your invite link. Try again soon." }, { status: 500 });
-  const { data: awards } = await sb.from("referrals").select("points_awarded").eq("referrer_id", user.id).not("referred_id", "is", null);
+  const { data: awards } = await sb.from("referrals").select("points_awarded").eq("referrer_id", user.id).not("converted_at", "is", null);
   const joined = awards?.length || 0;
   const points = (awards || []).reduce((n, a) => n + (a.points_awarded || 0), 0);
   return NextResponse.json({ code, url: `https://geekfon.ai/join?ref=${code}`, joined, points });
