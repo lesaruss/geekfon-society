@@ -1,5 +1,15 @@
 # GeekFon Society payments
 
+## Update 2026-12-31: open join (Sean)
+
+- Offer (Sean, 2026-12-31): $11 a month is the only membership. Founding ($111) is not sold (`FOUNDING_FOR_SALE = false`, lib/societyPlans.ts). Anyone can join at geekfon.ai/society, signed in or as a guest; no approval needed. Approved applicants' /start/<token> links still work.
+- What members get, as shown on /society: every song first, profile and custom avatar, library (own songs with points), 150 points per paid invite. "Coming to the Society": concerts, focus groups, languages, karaoke (teased, not built).
+- Open-join checkouts carry `open_join=1` (and `user_id` if signed in, `ref_code` if invited). The webhook writes a `gfs_society_applications` row with `src = open-join` so emails, the dashboard and retries share one path.
+- Invite points: codes in `gfs_invite_codes` (migration 20261231), link geekfon.ai/join?ref=CODE (kept 90 days, then on to /society). On the first paid checkout the inviter gets 150 points once per new member (`lesars_ledger` bonus, reference `invite:<member id>`; award row in `referrals`). lib/server/societyInvite.ts.
+- Avatar: components/avatar (GeekAvatar, AvatarBuilder) on /you, saved to user_metadata.gfs_avatar (ids only, cleaned on read). Saving is for members. Web only in app 1.0.
+- Buyer lookup now uses the `get_auth_user_id_by_email` RPC; the old listUsers scan failed on preview.
+- Proof (preview, Stripe TEST, 2026-12-31): guest join through /join?ref=TESTDOOR, card 4242. Application paid ($11, src open-join), tier society, welcome email sent, referred_by TESTDOOR, inviter 111 to 261 points with one ledger bonus row.
+
 Workstream 2 of the Jan 1 2027 launch (2026-12-12). Locked pricing: canon-geekfon-album-model v23/v24 (Sean, marketing room 2026-12-05).
 
 ## How it works
