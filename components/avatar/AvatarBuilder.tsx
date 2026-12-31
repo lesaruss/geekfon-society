@@ -59,7 +59,7 @@ export default function AvatarBuilder({ initial, canSave, onSaved }: { initial: 
     const { error } = await supabase.auth.updateUser({ data: { gfs_avatar: c } });
     setSaving(false);
     if (error) { setMsg("Couldn't save right now. Please try again."); return; }
-    setMsg("Saved. This is you on GeekFon now.");
+    setMsg("Saved. This is your profile picture now.");
     onSaved(c);
   }
 

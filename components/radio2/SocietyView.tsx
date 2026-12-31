@@ -96,7 +96,7 @@ export default function SocietyView({ test }: { test: boolean }) {
         <h2>What you get</h2>
         <ul className="lv">
           <li><b>Every song first</b>Every song from every GeekFon artist, in full, before it&apos;s in stores.</li>
-          <li><b>Your profile and custom avatar</b>Build your own GeekFon-style avatar. It&apos;s you everywhere on GeekFon.</li>
+          <li><b>Your profile and custom avatar</b>Build your own GeekFon-style avatar. It becomes your profile picture.</li>
           <li><b>Your library</b>Own songs with points. What you own stays in your library.</li>
           <li><b>Points for inviting</b>Share your invite link. Earn {INVITE_BONUS_POINTS} points, one song, for every friend who joins.</li>
         </ul>
