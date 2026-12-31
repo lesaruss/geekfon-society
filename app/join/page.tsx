@@ -11,7 +11,7 @@ import SiteChrome from "@/components/SiteChrome";
 //
 // This page just captures the ref code client-side (localStorage, 90-day
 // window matching a typical attribution window) and sends the visitor on to
-// registration. The actual server-side claim (writing referred_by_ref_code
+// /society (open join, 2026-12-31; was /register). The actual server-side claim (writing referred_by_ref_code
 // onto the new member's gfs_members row) happens once, after they finish
 // signing up and land on /dashboard - see app/api/referral/claim/route.ts
 // and the effect in app/dashboard/layout.tsx that calls it.
@@ -34,7 +34,7 @@ function JoinPageInner() {
       }
     }
     const timer = setTimeout(() => {
-      router.replace("/register");
+      router.replace("/society");
     }, 900);
     return () => clearTimeout(timer);
   }, [searchParams, router]);

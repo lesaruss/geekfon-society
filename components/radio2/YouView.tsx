@@ -15,7 +15,11 @@ import { startLesaruss } from "@/lib/lesarussClient";
 import { STAFF_HOME, onStaffHomeClick } from "@/lib/postAuth";
 import type { RosterData, RosterArtist } from "@/lib/artistPage";
 import { useT } from "@/components/i18n/I18n";
+import { supabase } from "@/lib/supabase";
 import DeleteAccount from "./DeleteAccount";
+import InviteCard from "./InviteCard";
+import AvatarBuilder from "@/components/avatar/AvatarBuilder";
+import GeekAvatar, { type AvatarConfig } from "@/components/avatar/GeekAvatar";
 import { useAppHidesPurchases, useIsApp } from "@/lib/appMode";
 
 function titleCase(slug: string): string {
@@ -29,8 +33,19 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
   const inApp = useIsApp();
   const [roster, setRoster] = useState<RosterData>(initial);
   const [busy, setBusy] = useState<"google" | "out" | null>(null);
+  const [saved, setSaved] = useState<AvatarConfig | null>(null);
+  const avatar = saved ?? (me.state === "in" ? me.avatarConfig : null);
 
   useEffect(() => { setBaseTitle(t("you.title")); }, [setBaseTitle, t]);
+  const app = useIsApp(); // Stripe billing is web only (App Store 3.1.1): members manage it at geekfon.ai/you in a browser
+  // Society monthly members manage or cancel billing in Stripe's portal (2026-12-12).
+  async function manageBilling() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    const r = await fetch("/api/society/portal", { method: "POST", headers: { Authorization: `Bearer ${session.access_token}` } });
+    const d = await r.json().catch(() => ({}));
+    if (d.url) window.location.href = d.url; else showToast(d.error || "Couldn't open billing right now.");
+  }
   // The server could not reach the catalog (no service key): ask the API.
   useEffect(() => {
     if (initial.complete) return;
@@ -103,7 +118,7 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
         <>
           <section className="ycard yme" aria-label={t("you.account")}>
             <span className="yface" aria-hidden="true">
-              {me.avatar ? <img src={me.avatar} alt="" referrerPolicy="no-referrer" /> : me.firstName.charAt(0).toUpperCase()}
+              {avatar ? <GeekAvatar config={avatar} size={72} /> : me.avatar ? <img src={me.avatar} alt="" referrerPolicy="no-referrer" /> : me.firstName.charAt(0).toUpperCase()}
             </span>
             <div className="ybody">
               <h2>{me.name}</h2>
@@ -112,9 +127,14 @@ export default function YouView({ roster: initial }: { roster: RosterData }) {
             </div>
             <div className="yact">
               {me.staff ? <a className="pill" href={STAFF_HOME} onClick={onStaffHomeClick}>{t("you.openBrandDesk")}<IcOut size={14} /></a> : null}
+              {me.manageBilling && !app ? <button type="button" className="pill ghost" onClick={manageBilling} disabled={busy !== null}>Manage membership</button> : null}
               <button type="button" className="pill ghost" onClick={out} disabled={busy !== null}>{busy === "out" ? t("you.signingOut") : t("you.signOut")}</button>
             </div>
           </section>
+
+          {/* Custom avatar (Sean, 2026-12-31): web only in app 1.0, where the membership is not sold. */}
+          {!inApp ? <AvatarBuilder initial={avatar} canSave={!!me.plan} onSaved={setSaved} /> : null}
+          {!inApp ? <InviteCard /> : null}
 
           {!me.staff ? <DeleteAccount onDeleted={signOut} /> : null}
 

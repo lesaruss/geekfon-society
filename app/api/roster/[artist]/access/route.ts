@@ -61,13 +61,24 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
     const songIds = new Set((tracks ?? []).map((t: { song_id: string }) => t.song_id));
     onOwnedAlbum = id => songIds.has(id);
   }
+  // Society members stream every song but download only songs on albums they bought.
+  let canDownload: (id: string) => boolean = () => ent.download;
+  if (ent.reason === "society") {
+    const own = ent.ownedAlbumIds;
+    if (!own || !ent.download) canDownload = () => false;
+    else if (own !== "all") {
+      const { data: tracks } = await serviceClient()!.from("gfs_album_tracks").select("song_id").in("album_id", [...own]);
+      const ownedSongs = new Set((tracks ?? []).map((t: { song_id: string }) => t.song_id));
+      canDownload = id => ownedSongs.has(id);
+    }
+  }
   const grantRows = rows.filter(r => {
     if (!r.src_path || accessOf(r, rule) === "single") return false;
     return (ent.supporter && onOwnedAlbum(r.id)) || ent.ownedTitles.has(r.title);
   });
 
   // Downloads of public singles for supporters with download rights.
-  const singleRows = ent.download ? rows.filter(r => r.src_path && accessOf(r, rule) === "single") : [];
+  const singleRows = ent.download ? rows.filter(r => r.src_path && accessOf(r, rule) === "single" && canDownload(r.id)) : [];
   // Every URL this viewer gets, signed in one storage request.
   const signed = await signStreams([...grantRows, ...singleRows].map(r => r.src_path!), STREAM_TTL_SECONDS);
 
@@ -78,7 +89,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
     const owned = ent.ownedTitles.has(r.title);
     songs[r.id] = {
       stream,
-      ...(ent.download || owned ? { download: asDownload(stream, fileName(artist, r.title)) } : {}),
+      ...((ent.download && canDownload(r.id)) || owned ? { download: asDownload(stream, fileName(artist, r.title)) } : {}),
       lyricsEn: r.lyrics_en,
       lyricsOriginal: r.lyrics_original,
       lyricsOriginalLang: r.lyrics_original_lang,
@@ -123,7 +134,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ arti
       staff: ent.reason === "staff",
       // Which albums this viewer owns (2026-11-17, albums as their own $11
       // purchases): "all" for staff, Lifetime, Pro and artist-wide unlocks.
-      ownedAlbums: ent.supporter ? (ent.albumIds ? [...ent.albumIds] : "all") : [],
+      // Society members (streaming) own only what they bought, so Buy album stays on the rest.
+      ownedAlbums: ent.reason === "society"
+        ? (ent.ownedAlbumIds === "all" ? "all" : ent.ownedAlbumIds ? [...ent.ownedAlbumIds] : [])
+        : ent.supporter ? (ent.albumIds ? [...ent.albumIds] : "all") : [],
       ...(bible ? { bible } : {}),
       ...(gallery ? { gallery } : {}),
       ...(await memberExtras),

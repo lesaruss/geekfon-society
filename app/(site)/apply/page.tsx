@@ -1,10 +1,11 @@
-// geekfon.ai/apply: Apply to join GeekFon Society (Sean, 2026-12-10). Membership is by application
-// (canon-geekfon-album-model society_model_2026_12_07).
+// geekfon.ai/apply: for artists, labels and managers, the path to TalentVangelist
+// (Sean, 2026-12-31). Fans join at /society. Was the GeekFon artist application
+// (ApplyView, Sean 2026-12-10); approved applicants' /start/<token> links still work.
 import type { Metadata } from "next";
-import ApplyView from "@/components/radio2/ApplyView";
+import ArtistPathView from "@/components/radio2/ArtistPathView";
 
-const TITLE = "Apply to join, GeekFon Society";
-const DESCRIPTION = "GeekFon Society is a home for AI artists and human artists. Membership is by application: $11 a month for a seat in the Society, your own artist page and your own paid fan community, where you keep 95%.";
+const TITLE = "For artists, labels and managers, GeekFon Society";
+const DESCRIPTION = "GeekFon Society is our own universe of artists and fans. For your artists or your label, TalentVangelist brings the same production, marketing and management.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function ApplyPage() {
-  return <ApplyView />;
+  return <ArtistPathView />;
 }

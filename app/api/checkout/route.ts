@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAppRequest, APP_CHECKOUT_REFUSAL } from "@/lib/server/appRequest";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import { SOCIETY_PLANS, isSocietyPlan, foundingOpen, SOCIETY_RENEWAL_TERMS } from "@/lib/societyPlans";
 
 const PRICE_MAP: Record<string, string | undefined> = {
   "pack-starter":  process.env.STRIPE_PRICE_LESARS_STARTER,
@@ -42,7 +43,82 @@ export async function POST(req: NextRequest) {
   );
 
   try {
-    const { plan, userId, returnUrl, artistSlug, season, albumId, packAmount: rawPackAmount } = await req.json();
+    const { plan, userId, returnUrl, artistSlug, season, albumId, packAmount: rawPackAmount, payToken, refCode } = await req.json();
+
+    // GeekFon Society membership. Open join (Sean, 2026-12-31): anyone can join
+    // for $11 a month at geekfon.ai/society, signed in or not; Stripe collects the
+    // email of a visitor who is not signed in, and the webhook makes their account.
+    // An approved applicant's private token (/start/<token>) still works. Founding
+    // ($111) is not sold. Price comes from Stripe by lookup_key, never the client.
+    // The webhook sets gfs_members.tier and pays the inviter 150 points.
+    if (isSocietyPlan(plan)) {
+      if (plan === "society-founding" && !foundingOpen()) {
+        return NextResponse.json({ error: "Membership is $11 a month." }, { status: 410 });
+      }
+      const spec = SOCIETY_PLANS[plan];
+      const origin = req.headers.get("origin") || "https://geekfon.ai";
+      const ref = typeof refCode === "string" && /^[A-Za-z0-9]{4,16}$/.test(refCode.trim()) ? refCode.trim().toUpperCase() : "";
+
+      let email: string | undefined;
+      let meta: Record<string, string> = { plan };
+      let back = `${origin}/society`;
+      if (payToken) {
+        if (typeof payToken !== "string") return NextResponse.json({ error: "This link isn't valid." }, { status: 400 });
+        const { data: app } = await supabase
+          .from("gfs_society_applications")
+          .select("id, email, name, status")
+          .eq("pay_token", payToken)
+          .maybeSingle();
+        if (!app) return NextResponse.json({ error: "We couldn't find this invitation." }, { status: 404 });
+        if (app.status === "paid") return NextResponse.json({ error: "You're already a member. Welcome back." }, { status: 409 });
+        if (app.status !== "approved") return NextResponse.json({ error: "This invitation isn't active." }, { status: 403 });
+        email = app.email;
+        meta = { ...meta, application_id: app.id, pay_token_tail: payToken.slice(-6) };
+        back = `${origin}/start/${encodeURIComponent(payToken)}`;
+      } else {
+        // Signed in: bill that account. Not signed in: Stripe asks for an email.
+        const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+        if (bearer) {
+          const { data: u } = await supabase.auth.getUser(bearer);
+          if (u?.user?.email) {
+            const { data: m } = await supabase.from("gfs_members").select("tier, subscription_status").eq("user_id", u.user.id).maybeSingle();
+            if (m && (m.tier === "founding" || m.tier === "lifetime" || (m.tier === "society" && m.subscription_status !== "canceled"))) {
+              return NextResponse.json({ error: "You're already a member. Welcome back." }, { status: 409 });
+            }
+            email = u.user.email;
+            meta.user_id = u.user.id;
+          }
+        }
+        meta.open_join = "1";
+      }
+      if (ref) meta.ref_code = ref;
+
+      const prices = await stripe.prices.list({ lookup_keys: [spec.lookupKey], active: true, limit: 1 });
+      const price = prices.data[0];
+      if (!price || price.unit_amount !== spec.cents) {
+        console.error("[checkout] society price missing or wrong amount", spec.lookupKey, price?.id, price?.unit_amount);
+        return NextResponse.json({ error: "Checkout is not set up yet. Please try again soon." }, { status: 503 });
+      }
+
+      const session = await stripe.checkout.sessions.create({
+        mode: plan === "society-monthly" ? "subscription" : "payment",
+        line_items: [{ price: price.id, quantity: 1 }],
+        ...(email ? { customer_email: email } : {}),
+        success_url: `${back}?checkout=success`,
+        cancel_url: `${back}?checkout=cancelled`,
+        metadata: meta,
+        ...(meta.application_id ? { client_reference_id: meta.application_id } : meta.user_id ? { client_reference_id: meta.user_id } : {}),
+        // Renewal terms beside Stripe's pay button, where the card is entered
+        // (ROSCA: disclose before taking billing details; Fla. Stat. 501.165).
+        custom_text: { submit: { message: plan === "society-monthly"
+          ? SOCIETY_RENEWAL_TERMS
+          : "One payment of $111. Your Founding Membership never renews and you will not be charged for it again." } },
+        ...(plan === "society-monthly"
+          ? { subscription_data: { metadata: meta } }
+          : { customer_creation: "always" as const, payment_intent_data: { metadata: meta } }),
+      });
+      return NextResponse.json({ url: session.url });
+    }
 
     // Album (added 2026-09-27, playbook geekfon-album-model, canon
     // canon-geekfon-album-model): the $11 album - finished or pre-order - is

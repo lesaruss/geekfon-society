@@ -1,7 +1,7 @@
 "use client";
 // Society applications (Sean, 2026-12-10: "Go ahead with Apply to join"). Copied from
-// app/dashboard/pro-applications/page.tsx. Sean reviews here; approve marks the application, and the
-// membership starts when the $11 a month payment lands (the payment link is the next build step).
+// app/dashboard/pro-applications/page.tsx. Sean reviews here; approve emails the applicant a private pay
+// link (geekfon.ai/start/<token>), and the membership starts when the payment lands (Stripe webhook).
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -12,7 +12,11 @@ type Application = {
   id: string; name: string; email: string; city: string | null; artist_name: string | null; artist_url: string | null; makes: string;
   genres: string | null; links: string | null; reason: string; rules_version: string; status: string;
   created_at: string; decision_note: string | null;
+  pay_token: string | null; pay_link_sent_at: string | null; plan: string | null; paid_at: string | null;
 };
+
+const PLAN: Record<string, string> = { "society-monthly": "$11 a month", "society-founding": "Founding $111" };
+const when = (iso: string) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
 
 const linkify = (s: string) => s.split(/\s+|,\s*/).filter(Boolean).map((u, i) => {
   const href = /^https?:\/\//.test(u) ? u : /\./.test(u) ? "https://" + u : "";
@@ -26,6 +30,7 @@ export default function SocietyApplicationsPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [errorMsg, setErrorMsg] = useState("");
+  const [infoMsg, setInfoMsg] = useState("");
 
   async function loadApps() {
     const { data: { session } } = await supabase.auth.getSession();
@@ -37,8 +42,8 @@ export default function SocietyApplicationsPage() {
   }
   useEffect(() => { loadApps(); }, []);
 
-  async function act(id: string, action: "approve" | "decline") {
-    setErrorMsg(""); setBusyId(id);
+  async function act(id: string, action: "approve" | "decline" | "resend") {
+    setErrorMsg(""); setInfoMsg(""); setBusyId(id);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
@@ -49,7 +54,15 @@ export default function SocietyApplicationsPage() {
       });
       const json = await res.json();
       if (!res.ok) { setErrorMsg(json.error || "Something went wrong."); return; }
-      setApps(prev => prev.map(a => (a.id === id ? { ...a, status: json.status, decision_note: notes[id] || null } : a)));
+      const token = json.payUrl ? String(json.payUrl).split("/start/")[1] : null;
+      setApps(prev => prev.map(a => (a.id === id ? {
+        ...a, status: json.status,
+        decision_note: action === "resend" ? a.decision_note : notes[id] || null,
+        pay_token: token || a.pay_token,
+        pay_link_sent_at: json.emailed ? new Date().toISOString() : a.pay_link_sent_at,
+      } : a)));
+      if (json.error) setErrorMsg(json.error);
+      else if (json.emailed) setInfoMsg("Pay link emailed.");
     } finally { setBusyId(null); }
   }
 
@@ -62,8 +75,9 @@ export default function SocietyApplicationsPage() {
       <style>{CSS}</style>
       <div className="pa-eyebrow">GeekFon Society</div>
       <h1 className="pa-title">Society Applications</h1>
-      <p className="pa-sub">People asking to join GeekFon Society. Approve or decline; an optional note stays with the application. Approved members pay $11 a month to start.</p>
+      <p className="pa-sub">People asking to join GeekFon Society. Approve or decline; an optional note stays with the application. Approving emails the person a private link to start: $11 a month, or Founding $111 through January 31, 2027.</p>
       {errorMsg && <div className="pa-error">{errorMsg}</div>}
+      {infoMsg && <div className="pa-info">{infoMsg}</div>}
       {loading ? <div className="pa-empty">Loading...</div> : pending.length === 0 ? <div className="pa-empty">No pending applications.</div> : (
         <div className="pa-list">
           {pending.map(a => (
@@ -94,7 +108,17 @@ export default function SocietyApplicationsPage() {
             {decided.map(a => (
               <div key={a.id} className="pa-decided-row">
                 <span className="pa-decided-name">{a.name}</span>
-                <span className="pa-decided-email">{a.email}{a.decision_note ? ` · ${a.decision_note}` : ""}</span>
+                <span className="pa-decided-email">
+                  {a.email}{a.decision_note ? ` · ${a.decision_note}` : ""}
+                  {a.status === "approved" ? (a.pay_link_sent_at ? ` · pay link sent ${when(a.pay_link_sent_at)}` : " · pay link not sent") : ""}
+                  {a.status === "paid" && a.plan ? ` · ${PLAN[a.plan] || a.plan}${a.paid_at ? `, paid ${when(a.paid_at)}` : ""}` : ""}
+                </span>
+                {a.status === "approved" && a.pay_token ? (
+                  <button className="pa-mini" onClick={() => { navigator.clipboard?.writeText(`${location.origin}/start/${a.pay_token}`); setInfoMsg("Pay link copied."); }}>Copy link</button>
+                ) : null}
+                {a.status === "approved" ? (
+                  <button className="pa-mini" disabled={busyId === a.id} onClick={() => act(a.id, "resend")}>{busyId === a.id ? "Sending..." : "Resend"}</button>
+                ) : null}
                 <span className={"pa-status pa-status-" + a.status}>{a.status}</span>
               </div>
             ))}
@@ -136,6 +160,9 @@ const CSS = `
 .pa-status{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:100px;flex-shrink:0;}
 .pa-status-approved,.pa-status-paid{background:rgba(0,215,95,.12);color:rgba(0,215,95,.9);}
 .pa-status-declined{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);}
+.pa-info{background:rgba(0,215,95,.08);border:1px solid rgba(0,215,95,.3);color:rgba(150,255,190,.95);font-size:13px;font-weight:600;padding:12px 16px;border-radius:10px;margin-bottom:20px;}
+.pa-mini{flex-shrink:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.75);font:inherit;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:100px;cursor:pointer;}
+.pa-mini:disabled{opacity:.5;cursor:wait;}
 .pa-links{font-size:12px;color:rgba(255,255,255,.55);margin:0 0 6px;word-break:break-word;}
 .pa-links a{color:#F69820;}
 .pa-note{width:100%;margin-top:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font:inherit;font-size:13px;padding:10px 12px;}

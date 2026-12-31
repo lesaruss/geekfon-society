@@ -10,6 +10,7 @@
 // the browser signs the page out at once.
 
 import { NextRequest, NextResponse } from "next/server";
+import { cleanAvatar, type AvatarConfig } from "@/components/avatar/GeekAvatar";
 import { serviceClient } from "@/lib/server/supabaseAdmin";
 import { isStaffAccount } from "@/lib/postAuth";
 
@@ -17,7 +18,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "private, no-store" };
-const ALL_ARTIST_TIERS: Record<string, string> = { lifetime: "Lifetime", "all-access": "All Access" };
+const ALL_ARTIST_TIERS: Record<string, string> = { lifetime: "Lifetime", founding: "Founding Member", society: "Society Member", "all-access": "All Access" };
 
 export type YouData =
   | { signedIn: false }
@@ -27,6 +28,8 @@ export type YouData =
       firstName: string;
       email: string | null;
       avatar: string | null;
+      /** The member's GeekFon avatar (components/avatar/GeekAvatar.tsx), or null if never built. */
+      avatarConfig: AvatarConfig | null;
       staff: boolean;
       /** Every artist in full (Lifetime, All Access, Pro or staff). */
       allArtists: boolean;
@@ -34,6 +37,8 @@ export type YouData =
       plan: string | null;
       /** Artist slugs unlocked one by one (page slugs, Riku as "riku"). */
       unlocked: string[];
+      /** A monthly Society member who can manage or cancel billing (/api/society/portal). */
+      manageBilling: boolean;
     };
 
 export async function GET(req: NextRequest) {
@@ -47,7 +52,7 @@ export async function GET(req: NextRequest) {
   if (error || !user) return NextResponse.json({ signedIn: false } satisfies YouData, { headers: NO_STORE });
 
   const [{ data: member }, { data: unlocks }] = await Promise.all([
-    sb.from("gfs_members").select("name, tier, role, is_pro").eq("user_id", user.id).maybeSingle(),
+    sb.from("gfs_members").select("name, tier, role, is_pro, stripe_subscription_id").eq("user_id", user.id).maybeSingle(),
     sb.from("gfs_artist_unlocks").select("artist_slug").eq("user_id", user.id),
   ]);
 
@@ -65,10 +70,12 @@ export async function GET(req: NextRequest) {
     firstName: name.split(/\s+/)[0] || name,
     email: user.email ?? null,
     avatar: str(meta.avatar_url) || str(meta.picture),
+    avatarConfig: meta.gfs_avatar ? cleanAvatar(meta.gfs_avatar) : null,
     staff,
     allArtists: !!plan,
     plan,
     unlocked,
+    manageBilling: !!member?.stripe_subscription_id,
   };
   return NextResponse.json(body, { headers: NO_STORE });
 }
