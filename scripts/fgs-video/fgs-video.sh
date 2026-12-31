@@ -49,15 +49,18 @@ adb shell screenrecord --time-limit 75 --bit-rate 8000000 /sdcard/fgs.mp4 &
 REC=$!
 sleep 3
 
-# Scroll to Roxanne's card and press its play button (falls back to any artist radio).
+# Press Roxanne's play button through the WebView's DevTools socket (a real mouse event, so it
+# counts as a user gesture), with a play() hook so the log shows whether audio really started.
+PID=$(adb shell pidof $PKG | tr -d '\r')
+adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
+CDP="node scripts/fgs-video/cdp.mjs 9222"
+$CDP eval "(() => { window.__gfm = []; const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function(){ window.__gfm.includes(this) || window.__gfm.push(this); const p = o.call(this); p && p.catch(e => (window.__gfmErr = String(e))); return p; }; return 'hooked'; })()" | tee -a "$OUT/cdp.txt"
 found=""
-for i in 1 2 3 4 5 6; do
-  if tap_node '^Play Roxanne Radio$'; then found=roxanne; break; fi
-  adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 600; sleep 2
-done
-[ -z "$found" ] && tap_node 'Play .* Radio' && found=any
+$CDP click '[aria-label="Play Roxanne Radio"]' | tee -a "$OUT/cdp.txt" | grep -q CLICKED && found=roxanne
 log "pressed play: ${found:-none}"
 sleep 9
+$CDP eval "JSON.stringify({err: window.__gfmErr || null, media: (window.__gfm||[]).map(m => ({src: (m.currentSrc||'').slice(0,60), paused: m.paused, t: m.currentTime, e: m.error && m.error.code}))})" | tee -a "$OUT/cdp.txt"
+adb shell dumpsys activity services $PKG | grep -i PlaybackService | tee -a "$OUT/cdp.txt"
 shot 02-playing
 
 log "home"
