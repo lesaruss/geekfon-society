@@ -57,6 +57,18 @@ export const ARTIST_CSS = `
 .gfr .pill[aria-pressed="true"] svg{color:var(--ac-l)}
 .gfr .pill.sup{background:color-mix(in srgb, var(--ac) 22%, var(--surface-3));color:var(--text)}
 .gfr .anote{font-size:12.5px;color:var(--faint);margin:10px 0 0}
+/* Slim header off the Music tab (2026-12-31): one row, a small square of the artist, Expand for the full header */
+.gfr .ahead.mini{min-height:0;padding:80px 28px 16px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+.gfr .ahead.mini .amini{flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;background:var(--surface-2);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.gfr .ahead.mini .amini img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.gfr .ahead.mini .atext{flex:1}
+.gfr .ahead.mini .crumbs{margin:0 0 4px}
+.gfr .ahead.mini .aname{font-size:clamp(26px,3vw,36px)!important;line-height:1;letter-spacing:-.03em}
+.gfr .ahead.mini .atag,.gfr .ahead.mini .apills{display:none}
+.gfr .atoggle{position:absolute;right:28px;top:76px;z-index:3;display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--text);font-weight:700;font-size:12.5px}
+.gfr .atoggle:hover,.gfr .atoggle:focus-visible{background:rgba(0,0,0,.5)}
+.gfr .ahead.mini .atoggle{position:static;flex:none}
+.gfr .ahead.mini + .atabs,.gfr .ahead.mini ~ .atabs{margin-top:12px}
 .gfr .atabs{position:sticky;top:54px;z-index:4;display:flex;gap:8px;margin:20px -28px 0;padding:10px 28px;background:var(--surface);overflow-x:auto;scrollbar-width:none}
 .gfr .atabs::-webkit-scrollbar{display:none}
 .gfr .atab{padding:8px 14px;border-radius:6px;background:var(--surface-3);font-weight:700;font-size:14px;white-space:nowrap}
@@ -308,6 +320,11 @@ export const ARTIST_CSS = `
   .gfr .atag{font-size:16px}
   .gfr .aact .acp{flex:1 1 100%;justify-content:center}
   .gfr .aact .pill:not(.acp){flex:1 1 0;justify-content:center;padding:10px 10px;font-size:13.5px}
+  .gfr .ahead.mini{padding:68px 16px 12px;gap:12px}
+  .gfr .ahead.mini .amini{width:52px;height:52px;border-radius:8px}
+  .gfr .ahead.mini .aname{font-size:24px!important}
+  .gfr .ahead.mini .crumbs{font-size:10.5px}
+  .gfr .atoggle{right:16px;top:64px}
   .gfr .atabs{top:54px;margin:16px -16px 0;padding:10px 16px}
   .gfr .sng .sx.lk{display:none}
   .gfr .mlock{display:inline-flex;align-items:center}

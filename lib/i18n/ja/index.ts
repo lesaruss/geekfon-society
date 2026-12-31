@@ -179,6 +179,8 @@ const d: Dict = {
     read: "読む",
     noPress: "記事はまだありません。{name}についての記事は公開されしだいここに表示されます。",
     allPress: "記事一覧",
+    expandHeader: "開く",
+    collapseHeader: "閉じる",
     moreFrom: "{name}の記事をもっと見る",
     openPicture: "画像を開く",
     lockedPictureLabel: "サポーター限定の画像です。{name}をアンロック",

@@ -64,6 +64,9 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
   const noBuy = useAppHidesPurchases(); // app 1.0: no prices, no buy buttons, no unlock sheet (lib/appMode.ts)
   const [tab, setTab] = useState<Tab>(article ? "press" : "music");
   const [reading, setReading] = useState<string | null>(article);
+  // Off the Music tab (and on an article) the header shrinks to one slim row with a small square of the
+  // artist, so the section starts higher up; Expand brings the full header back (Sean, 2026-12-31).
+  const [expanded, setExpanded] = useState(false);
   const [saved, setSaved] = useState(false);
   const access = useRosterAccess(A.slug);
   const supporter = access.supporter;
@@ -561,11 +564,14 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
     </>
   );
 
+  const canMini = tab !== "music" || !!reading;
+  const mini = canMini && !expanded;
   const body = tab === "music" ? tabMusic() : tab === "chat" ? <ArtistChat slug={A.slug} artistName={A.name} onUnlock={unlock} /> : tab === "social" ? tabSocial() : tab === "press" ? tabPress() : tab === "gallery" ? tabGallery() : tabAbout();
 
   return (
     <div className="aview" style={{ "--ac": A.accent, "--ac-ink": A.ink } as React.CSSProperties}>
-      <section className="ahead">
+      <section className={"ahead" + (mini ? " mini" : "")}>
+        {mini && (A.avatar || A.portrait) ? <span className="amini"><img src={(A.avatar || A.portrait)!} alt="" /></span> : null}
         <div className="atext">
           <nav className="crumbs" aria-label={t("artist.breadcrumb")}><Link href="/">GeekFon Society</Link><span aria-hidden="true">›</span><Link href="/roster">{t("artist.artists")}</Link></nav>
           <h1 className="aname" ref={nameRef} style={nameSize ? { fontSize: nameSize } : undefined}>{A.name}</h1>
@@ -575,8 +581,10 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
             {A.location ? <span><IcPin />{A.location}</span> : null}
           </div>
         </div>
-        {art ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
+        {art && !mini ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
+        {canMini ? <button type="button" className="atoggle" onClick={() => setExpanded(x => !x)} aria-expanded={!mini}>{t(mini ? "artist.expandHeader" : "artist.collapseHeader")}<span aria-hidden="true">{mini ? "▾" : "▴"}</span></button> : null}
       </section>
+      {mini ? null : <>
       <div className="aact">
         <button type="button" className="pill acp" onClick={() => tuneTo(myRadio)}>{radioPlaying ? <><IcPause />{t("artist.pauseRadio", { name: A.name })}</> : <><IcPlay />{t("artist.playRadio", { name: A.name })}</>}</button>
         <button type="button" className="pill ghost" onClick={toggleSave} aria-pressed={saved}><IcHeart on={saved} />{saved ? t("artist.saved") : t("artist.saveArtist")}</button>
@@ -592,6 +600,7 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
           : noBuy ? null : <button type="button" className="pill" onClick={unlock}><IcLock />{t("artist.unlockFor", { name: A.name, price: PRICE })}</button>}
       </div>
       <p className="anote">{t("artist.actionsNote", { name: A.name })}</p>
+      </>}
       <div className="atabs" ref={tabsRef} role="tablist" aria-label={t("artist.sections", { name: A.name })}>
         {TABS.map(k => (
           <button key={k} type="button" role="tab" id={`atab-${k}`} className="atab" aria-selected={k === tab} aria-controls="apanel" tabIndex={k === tab ? 0 : -1} onClick={() => pickTab(k)} onKeyDown={e => tabKey(e, k)}>{t(TAB_KEYS[k])}</button>

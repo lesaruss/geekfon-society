@@ -129,6 +129,8 @@ const artist = {
   read: "Read",
   noPress: "No press yet. Articles about {name} show up here as they are published.",
   allPress: "All press",
+  expandHeader: "Expand",
+  collapseHeader: "Collapse",
   moreFrom: "More from {name}",
 
   // Gallery

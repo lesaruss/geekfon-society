@@ -179,6 +179,8 @@ const d: Dict = {
     read: "Leer",
     noPress: "Todavía no hay prensa. Los artículos sobre {name} aparecen aquí a medida que se publican.",
     allPress: "Toda la prensa",
+    expandHeader: "Ampliar",
+    collapseHeader: "Reducir",
     moreFrom: "Más de {name}",
     openPicture: "Abrir imagen",
     lockedPictureLabel: "Imagen solo para quienes apoyan. Desbloquea a {name}",
