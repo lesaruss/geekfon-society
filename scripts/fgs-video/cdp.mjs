@@ -2,7 +2,8 @@
 // Usage: node cdp.mjs <port> eval "<js expression>"   -> prints the JSON result
 //        node cdp.mjs <port> click "<css selector>"   -> scrolls it into view, real mouse click at its centre
 const [port, cmd, arg] = process.argv.slice(2);
-const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+setTimeout(() => { console.log("TIMEOUT"); process.exit(4); }, 20000);
+const list = await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json();
 const page = list.find((t) => t.type === "page" && /geekfon/.test(t.url)) || list.find((t) => t.type === "page");
 if (!page) { console.log("NO_PAGE " + JSON.stringify(list)); process.exit(2); }
 const ws = new WebSocket(page.webSocketDebuggerUrl);
