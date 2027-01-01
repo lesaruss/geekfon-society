@@ -49,6 +49,7 @@ export const ARTIST_CSS = `
 .gfr .aart.cut img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 .gfr .ahead.wideart{padding-right:496px}
 .gfr .ahead.wideart .aart{width:440px;right:28px}
+.gfr .ahead.wideart .aart.cut img{height:160%;object-fit:contain;object-position:center top}
 .gfr .aart.sq{top:auto;bottom:26px;width:200px;height:200px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .gfr .aart.sq img{width:100%;height:100%;object-fit:cover}
 .gfr .aact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
@@ -310,6 +311,7 @@ export const ARTIST_CSS = `
   .gfr .aart{width:200px;right:20px}
   .gfr .ahead.wideart{padding-right:360px}
   .gfr .ahead.wideart .aart{width:330px;right:16px}
+  .gfr .ahead.wideart .aart.cut img{height:auto}
 }
 @media (max-width:760px){
   .gfr .agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -320,8 +322,9 @@ export const ARTIST_CSS = `
   .gfr .aair{left:8px;top:8px}
   .gfr .ahead{margin:-62px -16px 0;padding:74px 146px 20px 16px;min-height:340px}
   .gfr .aart.cut{right:4px;top:52px;width:150px}
-  .gfr .ahead.wideart{padding-right:186px}
-  .gfr .ahead.wideart .aart.cut{width:196px;right:0}
+  .gfr .ahead.wideart{padding-right:178px}
+  .gfr .ahead.wideart .aart.cut{width:172px;right:0}
+  .gfr .ahead.wideart .aart.cut img{height:auto}
   .gfr .aart.sq{right:16px;width:110px;height:110px;bottom:auto;top:76px}
   .gfr .aname{font-size:clamp(40px,12vw,54px)}
   .gfr .atag{font-size:16px}
