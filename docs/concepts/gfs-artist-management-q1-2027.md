@@ -25,6 +25,7 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 | 2027-01-01 | Avatar merch: artists sell band merch as digital avatar items through the Humble Cabbage store, 95% to the artist, 5% to the platform. The artist supplies a design to our spec and uploads it themselves. Positioned as the replacement for CD and merch-table income. | Sean |
 | 2027-01-01 | TalentVangelist gets its own free underground radio station, run like GeekFon Radio. Every signed-up artist's music goes into it. GeekFon Radio stays GeekFon-only. The free station is how fans discover artists before joining an artist's community. | Sean |
 | 2027-01-01 | Build TalentVangelist from the GeekFon template and open artist sign-ups at $11 a month. Queued to the Overview session as a separate session (out of GFS 3 scope). Repos: lesaruss/talentvangelist-com, lesaruss/talentvangelist. | Sean |
+| 2027-01-01 | Headline number for every artist and the public quarterly ranking: paying members. Streams, saves and curator playlist adds are supporting numbers. | Sean |
 | 2027-01-01 | Managed TalentVangelist tier: $250 a month. Community managers follow the blueprint built on the GeekFon artists. | Sean |
 
 ## The positioning Sean stated (2027-01-01, condensed from his words)
@@ -85,3 +86,77 @@ Also on streaming: GeekFon Christmas EP (4 songs, Nov 30). gfs_artists also list
 4. Curators: 50 curators researched (gfs_outreach_contacts), about 25 accept AI music. 0 contacted, 0 approved by Sean. The step-5 routine from the swipe has never run.
 5. Visuals: 2 trailers released, both Dec 31, both only on geekfon.ai news. No lyric videos or interviews yet.
 6. Social numbers are per brand, not per artist. Per-artist social tracking does not exist yet.
+
+## The management model (draft for Sean's review)
+
+**Manager of record: Logan, for all 13.** Logan owns each artist's plan, targets, weekly log and monthly report. Sean approves the plan once and the standing rules; after that the system runs without him.
+
+**The team behind every artist (existing bench, no new composites):**
+
+| Job | Bench member | Lens |
+|---|---|---|
+| Release calendar: every release has a date, an owner, a channel | Elena Hartwell | Nothing ships without a date, an owner and a channel |
+| Curator and playlist outreach, tagged links | Simone Moreau | A placement only counts if its tagged link sends people to us |
+| Social for each artist | Marisol Vance | Numbers first; people share people |
+| Measurement: plays, replays, members attributed per artist | Noor Whitaker | Count what is real |
+| Test and read: which formats earn more | Jonah Pike | Test it, read it, double down |
+| In-character press interviews and clips | Desmond Okoro | Every episode leaves a clip someone sends |
+| Musical television: songs tied to series episodes | Priya Raman, Gabriel Soto | Every scene opens a question |
+| Trailers and animation | Hana Ishida | Sheets before motion, judged in motion |
+| Lyric videos | Mira Solberg | Every hit lands on the beat |
+
+Each call is logged to bench_calls when it runs (canon-lesaruss-expert-bench).
+
+**Each artist's file (the product an outside artist buys):** current release, release plan with dates, Q1 targets, a weekly log of what was done, and the monthly report.
+
+**Weekly cadence:**
+- Monday: Logan sets the week for each artist (Elena checks dates).
+- Daily: Simone sends 10 curator pitches, rotating artists (needs Sean's standing yes, see open question).
+- Daily: Marisol posts per the calendar; the artist in release week leads.
+- Friday: Noor pulls the numbers; Logan updates each artist's log.
+
+**Monthly:** a report to each artist by the 3rd business day: what we did, what moved, what did not, next month. **Quarterly:** public ranking on paying members.
+
+**Every release follows the same five steps (Sean's version of the swipe):**
+1. Preview on the artist's page: 30 seconds free, full song for members, before DistroKid.
+2. Trailer 2 to 4 weeks before release (Hana); the full music video after release. Tie to a series episode where one exists.
+3. Replay analytics read in release week: which part people replay (Noor; BOSS before build).
+4. After release: lyric video (Mira) and an in-character interview with 3 clips (Desmond).
+5. Curator pitches to the AI-accepting list (Simone), tagged links.
+
+## Q1 2027 plan: 13 artists, 13 weeks
+
+One artist leads each week (release week). Week 1 starts Monday Jan 4; Q1 ends Mar 31. Artists with finished projects go first; in-progress projects get dates once masters are confirmed (Elena).
+
+| Week of | Lead artist | Release | Notes |
+|---|---|---|---|
+| Jan 4 | Shamanic Resin | Real Dream to streaming (verify in DistroKid) | Trailer exists |
+| Jan 11 | Roxanne | Being You, Being Me to streaming | Trailer exists |
+| Jan 18 | Lex from Brixton | Brixton Baby to streaming | Musical TV thread with Mad Tings |
+| Jan 25 | Mad Tings | Never Broke Us to streaming | Same story thread |
+| Feb 1 | Mr. Russell | Built That to streaming | |
+| Feb 8 | Straight & Narrow | Hearts Wide Open | Dead Broke already on streaming |
+| Feb 15 | Riku Hayasaka | Chasing the Horizon | |
+| Feb 22 | Nilo Wave | De Borinquen pa' Jamaica | |
+| Mar 1 | Vuka | Fall Into Rhythm | |
+| Mar 8 | Rustblood Prophets | Beyond Space and Time | |
+| Mar 15 | Likkle Sis | Pasaporte Ready | |
+| Mar 22 | Likkle Bro | High Vibe Life | |
+| Mar 29 | VOW | VOW | |
+
+Week 1 also: Logan fixes play tracking (radio and artist pages, anonymous listeners) and per-artist member attribution, so targets can be measured. The year-end video and trailers are used in the Jan 4 to Jan 18 posts.
+
+### Q1 targets
+
+Headline, paying members attributed to each artist (joined through the artist's page or link). Until artist communities are built (TalentVangelist, TV 1), GeekFon Society's $11 membership is counted by the artist whose page or link brought the member in.
+
+| Tier | Artists | Paying members each | Subtotal |
+|---|---|---|---|
+| A (released, trailer ready) | Shamanic Resin, Roxanne | 15 | 30 |
+| B (released) | Lex from Brixton, Mad Tings, Mr. Russell | 10 | 30 |
+| C (in progress) | Straight & Narrow, Riku, Nilo Wave, Vuka, Rustblood Prophets, Likkle Sis, Likkle Bro, VOW | 5 | 40 |
+| | | **Q1 total** | **100** |
+
+Supporting, every artist: 1 project on streaming with a date, 1 trailer, 1 lyric video, 1 interview with 3 clips, pitched to every AI-accepting curator on the list. Brand-level: 5 curator playlist adds across the roster (about 1 in 65 pitches, near the swipe's 1 in 100).
+
+Baseline for the targets: 0 paid members today; 195 site users a month. 100 members is about a 17% lift on a quarter's traffic at current levels, so it depends on the release weeks and curator links bringing new people. Ambitious on purpose; the monthly report says plainly if we are behind.
