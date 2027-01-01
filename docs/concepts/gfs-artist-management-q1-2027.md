@@ -47,3 +47,41 @@ Interviews can feel real and have edge, but never pass the artists off as human 
 ## Inputs queued for the baseline
 
 - Anime 3000 legacy mailing or member list search (read-only; no sends without Sean's explicit yes plus a consent and unsubscribe check).
+
+## Baseline, as of 2027-01-01 (honest read)
+
+Sources: Supabase gfs_artists, gfs_albums, gfs_album_tracks, gfs_track_plays, gfs_radio_hearts, gfs_members, gfs_track_purchases, gfs_trailers, gfs_outreach_contacts (read 2027-01-01), and the 2026 year-end report (docs/reports/year-end, metrics as of Dec 28).
+
+### Brand level (year-end report)
+- 52 social posts since Nov 18; 43 measured: 4,263 views (about 100 a post), 65 likes, 18 shares, 2 comments. Instagram skip rate about 78%. 90 Instagram followers (Dec 21). No paid promotion.
+- geekfon.ai: 195 users in the last 30 days; best 30 days 256 users.
+- Radio: about 6 outside listeners, about 42 minutes combined (Nov 27 to Dec 17), 1 heart.
+- Best post: LoLA Christmas promo, 561 views.
+
+### Per artist
+
+| Artist | Project (status) | Tracks | On streaming | Tracked site plays (all time) | Trailer |
+|---|---|---|---|---|---|
+| Roxanne | Being You, Being Me (released); Stronger Together (in progress) | 14 + 5 | Life's Tough (Sep 22) | 79 | The Next One, released Dec 31 on geekfon.ai news |
+| Lex from Brixton | Brixton Baby (released) | 15 | none found | 56 | none |
+| Riku Hayasaka | Chasing the Horizon (in progress) | 7 | none found | 26 | none |
+| Shamanic Resin | Real Dream (released on geekfon.ai Dec 4); Hasta La Vista Maybe (in progress) | 16 + 2 | Report says the streaming date was missed (masters unfinished); gfs_albums says dsp 2026-12-04. Conflict to verify in DistroKid. | 18 | Trailer released Dec 31 on geekfon.ai news |
+| Straight & Narrow | Hearts Wide Open (in progress) | 7 | Dead Broke (Oct 30) | 18 | none |
+| Nilo Wave | De Borinquen pa' Jamaica (in progress) | 7 | none found | 11 | none |
+| Rustblood Prophets | Beyond Space and Time (in progress) | 6 | none found | 10 | none |
+| Mr. Russell | Built That (released) | 15 | none found | 10 | none |
+| Vuka | Fall Into Rhythm (in progress) | 6 | none found | 9 | none |
+| Mad Tings | Never Broke Us (released) | 12 | none found | 9 | none |
+| Likkle Sis | Pasaporte Ready (in progress) | 5 | none found | 3 | none |
+| Likkle Bro | High Vibe Life (in progress) | 7 | none found | 0 | none |
+| VOW | VOW (in progress) | 12 | none found | 0 | none |
+
+Also on streaming: GeekFon Christmas EP (4 songs, Nov 30). gfs_artists also lists V and Lord Zorlot with no projects (not counted in the 13).
+
+### What the baseline says
+1. We are not measuring the audience. Site plays are only logged from artist pages, nearly all from one signed-in account, and none since Sep 27, 2026. The radio, where most listening happens, logs no plays at all. Every per-artist number above is close to zero because the system is blind, not only because nobody listened. This has to be fixed before any target means anything.
+2. Money: 0 paid members, 6 member accounts, 3 song purchases (all August).
+3. Distribution: 5 released projects on geekfon.ai; 2 single songs plus the Christmas EP on streaming. 8 of 13 artists have nothing on streaming. 0 release dates set in gfs_albums.
+4. Curators: 50 curators researched (gfs_outreach_contacts), about 25 accept AI music. 0 contacted, 0 approved by Sean. The step-5 routine from the swipe has never run.
+5. Visuals: 2 trailers released, both Dec 31, both only on geekfon.ai news. No lyric videos or interviews yet.
+6. Social numbers are per brand, not per artist. Per-artist social tracking does not exist yet.
