@@ -23,6 +23,8 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 | 2027-01-01 | Artist community price: the artist sets it; $11 a month is the floor. Platform take: flat $5 per member or 50% (open, see question 1). | Sean |
 | 2027-01-01 | Artists pay $11 a month for TalentVangelist; with that they decide per song how it is heard (free is fine). | Sean |
 | 2027-01-01 | Avatar merch: artists sell band merch as digital avatar items through the Humble Cabbage store, 95% to the artist, 5% to the platform. The artist supplies a design to our spec and uploads it themselves. Positioned as the replacement for CD and merch-table income. | Sean |
+| 2027-01-01 | TalentVangelist gets its own free underground radio station, run like GeekFon Radio. Every signed-up artist's music goes into it. GeekFon Radio stays GeekFon-only. The free station is how fans discover artists before joining an artist's community. | Sean |
+| 2027-01-01 | Build TalentVangelist from the GeekFon template and open artist sign-ups at $11 a month. Queued to the Overview session as a separate session (out of GFS 3 scope). Repos: lesaruss/talentvangelist-com, lesaruss/talentvangelist. | Sean |
 | 2027-01-01 | Managed TalentVangelist tier: $250 a month. Community managers follow the blueprint built on the GeekFon artists. | Sean |
 
 ## The positioning Sean stated (2027-01-01, condensed from his words)
