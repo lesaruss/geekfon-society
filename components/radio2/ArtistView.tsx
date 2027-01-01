@@ -191,6 +191,16 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
   const radioPlaying = radioOn && R.live;
   const company = A.homeStation?.name || "GeekFon Radio";
   const art = A.cutout || A.portrait;
+  // Group and wide cutouts get a wider art column (Sean, 2026-12-31: "more of a mid
+  // shot like everybody else ... occupy more space on the right"). The column is
+  // fixed-width and the image fills its width, so a tall single figure already
+  // runs past the header bottom as a mid shot, while a wide group fitted whole and
+  // read tiny. A wider column scales the group up and the header crops it the same way.
+  const [wideArt, setWideArt] = useState(false);
+  useEffect(() => { setWideArt(false); }, [art]);
+  const measureArt = (img: HTMLImageElement | null) => {
+    if (img && img.complete && img.naturalHeight) setWideArt(img.naturalWidth / img.naturalHeight > 0.55);
+  };
 
   const song = (s: ArtistSong): Song => ({ songId: s.id, title: s.title, artist: A.name, slug: A.slug, coverUrl: s.coverUrl, durationSeconds: s.durationSeconds ?? undefined });
   const fullUrl = (s: ArtistSong): string | null => access.songs[s.id]?.stream ?? (supporter && s.single ? s.publicUrl : null);
@@ -570,7 +580,7 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
 
   return (
     <div className="aview" style={{ "--ac": A.accent, "--ac-ink": A.ink } as React.CSSProperties}>
-      <section className={"ahead" + (mini ? " mini" : "")}>
+      <section className={"ahead" + (mini ? " mini" : "") + (wideArt && A.cutout && !mini ? " wideart" : "")}>
         {mini && (A.avatar || A.portrait) ? <span className="amini"><img src={(A.avatar || A.portrait)!} alt="" /></span> : null}
         <div className="atext">
           <div className="acrow">
@@ -584,7 +594,7 @@ export default function ArtistView({ initial, article = null }: { initial: Artis
             {A.location ? <span><IcPin />{A.location}</span> : null}
           </div>
         </div>
-        {art && !mini ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
+        {art && !mini ? <div className={"aart " + (A.cutout ? "cut" : "sq")}><img src={art} ref={measureArt} onLoad={e => measureArt(e.currentTarget)} alt={t("artist.illustrationAlt", { name: A.name })} /></div> : null}
         {mini ? <button type="button" className="atoggle" onClick={() => setExpanded(true)} aria-expanded={false}>{t("artist.expandHeader")}<span aria-hidden="true">▾</span></button> : null}
       </section>
       {mini ? null : <>
