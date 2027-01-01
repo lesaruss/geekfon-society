@@ -9,6 +9,17 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 | 2027-01-01 | Every GeekFon artist is managed as their own individual signed artist. Whole roster, no focused slate. Rationale: an agent manager has no capacity ceiling; more at-bats means more chances to succeed and more proof the system works. | Sean |
 | 2027-01-01 | Logan is the manager of record for every artist. The management system is built so it can be offered to outside artists as a TalentVangelist membership. | Sean |
 | 2027-01-01 | The GeekFon Meetup group is not a channel (Sean no longer controls it). | Sean, via Overview |
+| 2027-01-01 | The private preview IS the platform. A fan hears a 30-second preview (song or video) on the artist's page before the song goes to DistroKid; joining through that page unlocks it. | Sean |
+| 2027-01-01 | Membership split: when someone joins through an artist's page or link, the artist gets 50% of that membership and the platform 50%. Fans can have user pages (favorite underground songs) and earn the same way through their link, without uploading music. | Sean |
+| 2027-01-01 | Song sales: 95% to the artist, 5% to the platform. No publishing, nothing off the top of bigger deals. The platform earns on memberships. | Sean |
+| 2027-01-01 | Per-song access toggle, the artist's call for each song: free to anyone, TalentVangelist members only, or the artist's own members only. | Sean |
+| 2027-01-01 | Build replay analytics (which part of a song people replay, SoundCloud-style) into the player. Run BOSS on best practice first. | Sean |
+| 2027-01-01 | Retire the 30-second sound-clip videos. New release visual standard: a trailer before release, the full music video after the song is out. | Sean |
+| 2027-01-01 | Musical television: songs are tied to the series. Shamanic Resin songs close their episodes; Mad Tings and Lex songs can form one intertwining story that plays as a musical. Expect fans to come in through the story, not just the music. | Sean |
+| 2027-01-01 | The "what the song is about" layer becomes in-character press interviews, with clips cut for social. It should feel real. | Sean |
+| 2027-01-01 | Curator outreach: research which curators accept AI music pitches; Simone pitches each artist; the bench works the plan in the background. No outreach goes out without Sean's explicit yes on the routine. | Sean |
+| 2027-01-01 | Monthly report per artist; the quarterly ranks every artist on results. The community sees the rankings (public), and artists see what TalentVangelist could do for them. | Sean |
+| 2027-01-01 | Managed TalentVangelist tier: $250 a month. Community managers follow the blueprint built on the GeekFon artists. | Sean |
 
 ## The positioning Sean stated (2027-01-01, condensed from his words)
 
@@ -17,6 +28,15 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 - Proof: Sean's pedigree in music and community building, plus a live stress test. 13 artists launched from scratch with no pre-existing audience, in an environment hostile to AI artists. Members watch the system applied in real time. Their only investment is $11.
 - The promise to members: everything needed to succeed as a musician. Interviews, workshops, information, resources to other creators and platforms (no gatekeeping), ways to generate revenue, bring their existing audience, live showcases, media kits, marketing, member-only tools. What would cost thousands, included in the membership.
 - GeekFon Society is the proof of concept. The music site and the anime site promote the platform. Later: open to animators and other artists. Music first.
+
+## Open questions (one at a time)
+
+1. One membership or stacked? Today geekfon.ai/society is one $11 membership that streams every artist (docs/society-payments.md, locked Dec 31). The "artist's own members" toggle could mean (a) members who joined through that artist's link, inside the one $11, or (b) a separate $11 per artist community. V recommends (a).
+2. Reconcile with queued offers: custom websites from $5,500, Record Label in a Box $25,000 plus $8,500 a month, the $250,000 label offer, now the $250 managed tier.
+
+## Guardrail noted by V
+
+Interviews can feel real and have edge, but never pass the artists off as human or invent real-world controversy about real people. Honest AI framing is part of the pitch.
 
 ## Inputs queued for the baseline
 
