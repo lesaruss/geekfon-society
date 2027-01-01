@@ -19,6 +19,10 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 | 2027-01-01 | The "what the song is about" layer becomes in-character press interviews, with clips cut for social. It should feel real. | Sean |
 | 2027-01-01 | Curator outreach: research which curators accept AI music pitches; Simone pitches each artist; the bench works the plan in the background. No outreach goes out without Sean's explicit yes on the routine. | Sean |
 | 2027-01-01 | Monthly report per artist; the quarterly ranks every artist on results. The community sees the rankings (public), and artists see what TalentVangelist could do for them. | Sean |
+| 2027-01-01 | Each artist page is its own society: a separate community with its own membership, on top of any other. Option (b). GeekFon Society's $11 is our house community across our 13 artists; an outside artist's fans pay that artist's community. Reason: one shared pass would let fans hear every artist without the artist earning. | Sean |
+| 2027-01-01 | Artist community price: the artist sets it; $11 a month is the floor. Platform take: flat $5 per member or 50% (open, see question 1). | Sean |
+| 2027-01-01 | Artists pay $11 a month for TalentVangelist; with that they decide per song how it is heard (free is fine). | Sean |
+| 2027-01-01 | Avatar merch: artists sell band merch as digital avatar items through the Humble Cabbage store, 95% to the artist, 5% to the platform. The artist supplies a design to our spec and uploads it themselves. Positioned as the replacement for CD and merch-table income. | Sean |
 | 2027-01-01 | Managed TalentVangelist tier: $250 a month. Community managers follow the blueprint built on the GeekFon artists. | Sean |
 
 ## The positioning Sean stated (2027-01-01, condensed from his words)
@@ -31,7 +35,7 @@ Session: GFS 3. Mode: Concept (V leads). Status: in progress, not locked as a pl
 
 ## Open questions (one at a time)
 
-1. One membership or stacked? Today geekfon.ai/society is one $11 membership that streams every artist (docs/society-payments.md, locked Dec 31). The "artist's own members" toggle could mean (a) members who joined through that artist's link, inside the one $11, or (b) a separate $11 per artist community. V recommends (a).
+1. RESOLVED (b), see log. NEXT: platform take on artist communities. Flat $5 per member per month (artist keeps everything above; $6 at $11, $25 at $30) or 50% of whatever the artist charges. V recommends flat $5.
 2. Reconcile with queued offers: custom websites from $5,500, Record Label in a Box $25,000 plus $8,500 a month, the $250,000 label offer, now the $250 managed tier.
 
 ## Guardrail noted by V
